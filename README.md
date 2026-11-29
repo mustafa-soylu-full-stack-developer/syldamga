@@ -2,31 +2,21 @@
 
 > PNG Stamps · QR Identity · dHash Camera Matching · Python · MIT
 
-Visual identity prototype with decorative PNG generation, QR embedding, and dHash matching.
-
 ## Live Site
 
-[mustafa-soylu-full-stack-developer.github.io/syldamga](https://mustafa-soylu-full-stack-developer.github.io/syldamga/)
-
-## dHash Algorithm
-
-```
-Image -> Resize 9x8 grayscale -> Compare adjacent pixels -> 64-bit hash -> Hamming distance
-```
-
-| Distance | Meaning |
-|----------|---------|
-| 0 | Identical |
-| 1-5 | Very similar |
-| 6-10 | Possibly same subject |
-| 11+ | Different |
+**[mustafa-soylu-full-stack-developer.github.io/syldamga](https://mustafa-soylu-full-stack-developer.github.io/syldamga/)**
 
 ## Features
+
 - PNG decorative stamp generation
-- QR code identity embedding
-- dHash perceptual image matching
-- Zero external dependencies
+- QR code identity embedding (offline)
+- dHash perceptual image matching (~0.1ms/comparison)
+- Zero external dependencies — Python stdlib only
 - MIT License
+
+## Languages
+
+English · Turkce · Arabic · Espanol · Portugues · Russian · Chinese · Deutsch · Francais · Japanese
 
 ## Developer
 
@@ -35,4 +25,4 @@ Image -> Resize 9x8 grayscale -> Compare adjacent pixels -> 64-bit hash -> Hammi
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Mustafa%20SOYLU-0077B5?style=flat&logo=linkedin)](https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/)
 [![X](https://img.shields.io/badge/X-mustafasoylu-000?style=flat&logo=x)](https://x.com/mustafasoylu)
 
-> Technology should serve people, not exploit them. Built for humanity. Free forever.
+> Technology should serve people, not exploit them. Free forever.
