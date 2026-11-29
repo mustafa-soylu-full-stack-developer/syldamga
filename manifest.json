@@ -1,10 +1,10 @@
 {
-  "name": "syldamga — Visual Identity Engine",
+  "name": "syldamga",
   "short_name": "syldamga",
-  "description": "Decorative PNG visual identity, QR identity codes, dHash camera matching. Python. Offline. MIT.",
+  "description": "Visual identity engine: PNG stamps, QR codes, dHash matching. Python. MIT.",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#0a0a0a",
+  "background_color": "#071624",
+  "theme_color": "#071624",
   "icons": []
 }
