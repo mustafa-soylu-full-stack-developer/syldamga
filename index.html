@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="syldamga — decorative PNG visual identity, QR codes, dHash camera matching. Python. Offline. Open source.">
+<meta name="keywords" content="syldamga, visual identity, PNG stamp, QR code, dHash, perceptual hash, camera matching, python, offline, open source">
+<meta name="author" content="Mustafa SOYLU">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json">
+<title>syldamga — Visual Identity Engine</title>
+<style>
+:root{--bg:#000;--surface:#0d0d0d;--border:#1a1a1a;--text:#e8e8e8;--muted:#888;--accent:#0ea5e9;--accent2:#38bdf8;--warn:#f4a261;--green:#2a9d8f;--radius:10px;--max:860px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:16px}
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:16px 20px;position:sticky;top:0;z-index:100}
+.header-top{display:flex;align-items:center;justify-content:space-between;max-width:var(--max);margin:0 auto 12px}
+.site-title{font-size:1.1rem;font-weight:700;color:var(--accent2)}
+.offline-badge{font-size:.75rem;background:#1a1a1a;border:1px solid var(--green);color:var(--green);padding:3px 10px;border-radius:20px}
+.lang-bar{display:flex;flex-wrap:wrap;gap:6px;max-width:var(--max);margin:0 auto}
+.lang-btn{background:var(--border);border:1px solid #2a2a2a;color:var(--text);padding:5px 12px;border-radius:20px;cursor:pointer;font-size:.82rem;transition:all .2s}
+.lang-btn:hover{background:#222;border-color:var(--accent2)}.lang-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+main{max-width:var(--max);margin:0 auto;padding:24px 20px 60px}
+.hero{text-align:center;padding:40px 0 32px;border-bottom:1px solid var(--border);margin-bottom:28px}
+.badge{display:inline-block;background:#0a1a2a;border:1px solid var(--accent);color:var(--accent2);font-size:.78rem;padding:4px 14px;border-radius:20px;margin-bottom:14px}
+.hero h1{font-size:clamp(1.6rem,5vw,2.5rem);font-weight:800;color:var(--accent2);margin-bottom:10px}
+.subtitle{font-size:1.05rem;color:var(--warn);margin-bottom:12px;font-weight:500}
+.intro{color:var(--muted);font-size:.93rem;max-width:640px;margin:0 auto 20px}
+.cta-row{display:flex;gap:12px;justify-content:center}
+.btn-primary{background:var(--accent);color:#fff;border:none;padding:11px 28px;border-radius:var(--radius);font-size:.95rem;font-weight:600;text-decoration:none;transition:all .2s}
+.btn-primary:hover{background:#0284c7}
+.dhash-demo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.demo-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.demo-title{background:#0a1a2a;border-bottom:1px solid var(--border);padding:10px 16px;font-size:.82rem;color:var(--accent2);font-weight:600}
+.steps{padding:16px;display:flex;flex-direction:column;gap:8px}
+.step{display:flex;align-items:center;gap:12px;font-size:.85rem}
+.step-n{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;flex-shrink:0}
+.step-result .step-n{background:var(--green)}
+.scale{padding:16px;display:flex;flex-direction:column;gap:8px}
+.scale-row{display:flex;align-items:center;gap:12px;font-size:.85rem}
+.dist{width:40px;text-align:center;padding:3px 6px;border-radius:6px;font-weight:700;font-size:.8rem}
+.dist-0{background:#14532d;color:#4ade80}.dist-low{background:#1e3a5f;color:#60a5fa}
+.dist-mid{background:#3b1f0a;color:#f97316}.dist-high{background:#3b0a0a;color:#f87171}
+.section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-bottom:14px}
+.section h2{font-size:1rem;font-weight:700;margin-bottom:12px;color:var(--warn)}
+.section ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.section li{padding:7px 10px 7px 28px;background:var(--bg);border-radius:6px;border-left:3px solid var(--accent2);font-size:.88rem;position:relative}
+.section li::before{content:'▸';position:absolute;left:8px;color:var(--accent2)}
+footer{text-align:center;padding:28px 0 0;border-top:1px solid var(--border);margin-top:28px;color:var(--muted);font-size:.82rem}
+.credit{margin-top:8px}.credit a{color:var(--green);text-decoration:none}.credit a:hover{text-decoration:underline}
+@media(max-width:600px){.dhash-demo{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-top"><span class="site-title">🔖 syldamga</span><span class="offline-badge">✓ Open Source</span></div>
+  <div class="lang-bar"><button class="lang-btn" onclick="setLang('en')" title="English">🇬🇧 English</button>
+<button class="lang-btn" onclick="setLang('tr')" title="Türkçe">🇹🇷 Türkçe</button>
+<button class="lang-btn" onclick="setLang('ar')" title="العربية">🇸🇦 العربية</button>
+<button class="lang-btn" onclick="setLang('es')" title="Español">🇪🇸 Español</button>
+<button class="lang-btn" onclick="setLang('pt')" title="Português">🇧🇷 Português</button>
+<button class="lang-btn" onclick="setLang('ru')" title="Русский">🇷🇺 Русский</button>
+<button class="lang-btn" onclick="setLang('zh')" title="中文">🇨🇳 中文</button>
+<button class="lang-btn" onclick="setLang('de')" title="Deutsch">🇩🇪 Deutsch</button>
+<button class="lang-btn" onclick="setLang('fr')" title="Français">🇫🇷 Français</button>
+<button class="lang-btn" onclick="setLang('ja')" title="日本語">🇯🇵 日本語</button>
+</div>
+</header>
+<main>
+        <div class="lang-content" id="lang-en" style="display:none">
+          <div class="hero">
+            <div class="badge">🔖 open source · python · visual identity · MIT</div>
+            <h1>syldamga — Visual Identity Engine</h1>
+            <p class="subtitle">Decorative PNG stamps, QR identity codes, and dHash camera matching.</p>
+            <p class="intro">syldamga is a visual identity prototype that combines decorative PNG generation, QR code embedding, and perceptual hash (dHash) camera matching — all offline, no external APIs.</p>
+            <div class="cta-row">
+              <a class="btn-primary" href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" target="_blank" rel="noopener">⭐ View on GitHub</a>
+            </div>
+          </div>
+          <div class="dhash-demo">
+            <div class="demo-card">
+              <div class="demo-title">🔄 dHash Algorithm</div>
+              <div class="steps">
+                <div class="step"><span class="step-n">1</span><span>Load image</span></div>
+                <div class="step"><span class="step-n">2</span><span>Resize → 9×8 grayscale</span></div>
+                <div class="step"><span class="step-n">3</span><span>Compare adjacent pixels</span></div>
+                <div class="step"><span class="step-n">4</span><span>Generate 64-bit hash</span></div>
+                <div class="step"><span class="step-n">5</span><span>Hamming distance compare</span></div>
+                <div class="step step-result"><span class="step-n">✓</span><span>Match / No match</span></div>
+              </div>
+            </div>
+            <div class="demo-card">
+              <div class="demo-title">📐 Hash Distance Scale</div>
+              <div class="scale">
+                <div class="scale-row"><span class="dist dist-0">0</span><span>Identical images</span></div>
+                <div class="scale-row"><span class="dist dist-low">1-5</span><span>Very similar (minor edits)</span></div>
+                <div class="scale-row"><span class="dist dist-mid">6-10</span><span>Possibly same subject</span></div>
+                <div class="scale-row"><span class="dist dist-high">11+</span><span>Different images</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="section"><h2>🖼️ Core Components</h2><ul><li>PNG Stamp Generator: creates decorative identity stamps with customizable patterns</li><li>QR Identity Codes: embeds identity data into scannable QR codes</li><li>dHash Camera Matching: perceptual hash comparison for visual identity verification</li><li>Offline-first: all processing local — no cloud, no external service calls</li><li>Zero external dependencies: pure Python stdlib + optional Pillow for PNG</li></ul></div><div class="section"><h2>🔑 How dHash Works</h2><ul><li>Image is resized to 9×8 pixels (grayscale)</li><li>Each pixel is compared to its right neighbor — produces 64-bit hash</li><li>Two images match if Hamming distance < threshold (default: 10)</li><li>Fast: ~0.1ms per comparison — suitable for real-time camera use</li><li>Robust: works despite lighting changes, minor crops, slight rotations</li></ul></div><div class="section"><h2>📦 Use Cases</h2><ul><li>Visual watermarking and identity stamping for documents</li><li>QR-based identity verification without internet</li><li>Camera-based duplicate image detection</li><li>Offline visual asset fingerprinting</li><li>Personal digital identity toolkit</li></ul></div><div class="section"><h2>💻 Technical Stack</h2><ul><li>Language: Python 3.10+</li><li>Core: stdlib only (hashlib, struct, io)</li><li>Optional: Pillow for advanced PNG rendering</li><li>QR: pure Python QR generation (no qrcode library needed for basic use)</li><li>License: MIT</li></ul></div>
+          <footer>
+            <p>No ads · No tracking · No data collection · Works offline</p>
+            <p class="credit">Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
+              <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
+              <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
+              <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
+          </footer>
+        </div>
+        <div class="lang-content" id="lang-tr" style="display:none">
+          <div class="hero">
+            <div class="badge">🔖 open source · python · visual identity · MIT</div>
+            <h1>syldamga — Görsel Kimlik Motoru</h1>
+            <p class="subtitle">Dekoratif PNG damgaları, QR kimlik kodları ve dHash kamera eşleştirme.</p>
+            <p class="intro">syldamga, dekoratif PNG oluşturma, QR kod gömme ve algısal hash (dHash) kamera eşleştirmeyi birleştiren bir görsel kimlik prototipidir — tamamen çevrimdışı.</p>
+            <div class="cta-row">
+              <a class="btn-primary" href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" target="_blank" rel="noopener">⭐ View on GitHub</a>
+            </div>
+          </div>
+          <div class="dhash-demo">
+            <div class="demo-card">
+              <div class="demo-title">🔄 dHash Algorithm</div>
+              <div class="steps">
+                <div class="step"><span class="step-n">1</span><span>Load image</span></div>
+                <div class="step"><span class="step-n">2</span><span>Resize → 9×8 grayscale</span></div>
+                <div class="step"><span class="step-n">3</span><span>Compare adjacent pixels</span></div>
+                <div class="step"><span class="step-n">4</span><span>Generate 64-bit hash</span></div>
+                <div class="step"><span class="step-n">5</span><span>Hamming distance compare</span></div>
+                <div class="step step-result"><span class="step-n">✓</span><span>Match / No match</span></div>
+              </div>
+            </div>
+            <div class="demo-card">
+              <div class="demo-title">📐 Hash Distance Scale</div>
+              <div class="scale">
+                <div class="scale-row"><span class="dist dist-0">0</span><span>Identical images</span></div>
+                <div class="scale-row"><span class="dist dist-low">1-5</span><span>Very similar (minor edits)</span></div>
+                <div class="scale-row"><span class="dist dist-mid">6-10</span><span>Possibly same subject</span></div>
+                <div class="scale-row"><span class="dist dist-high">11+</span><span>Different images</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="section"><h2>🖼️ Temel Bileşenler</h2><ul><li>PNG Damga Oluşturucu: özelleştirilebilir desenlerle dekoratif kimlik damgaları</li><li>QR Kimlik Kodları: kimlik verilerini taranabilir QR kodlarına gömer</li><li>dHash Kamera Eşleştirme: görsel kimlik doğrulama için algısal hash karşılaştırması</li><li>Çevrimdışı öncelikli: tüm işleme yerel — bulut yok, harici servis yok</li><li>Sıfır harici bağımlılık: saf Python stdlib</li></ul></div><div class="section"><h2>🔑 dHash Nasıl Çalışır</h2><ul><li>Görüntü 9×8 piksel (gri tonlama) olarak yeniden boyutlandırılır</li><li>Her piksel sağ komşusuyla karşılaştırılır — 64 bitlik hash üretir</li><li>Hamming mesafesi eşik değerinin (varsayılan: 10) altındaysa eşleşme</li><li>Hızlı: karşılaştırma başına ~0.1ms — gerçek zamanlı kamera kullanımı için uygun</li><li>Güçlü: ışık değişikliklerine, küçük kırpmalara, hafif döndürmelere karşı dayanıklı</li></ul></div><div class="section"><h2>📦 Kullanım Alanları</h2><ul><li>Belgelerin görsel filigranı ve kimlik damgalanması</li><li>İnternetsiz QR tabanlı kimlik doğrulama</li><li>Kamera tabanlı kopya görüntü tespiti</li><li>Çevrimdışı görsel varlık parmak izi alma</li></ul></div>
+          <footer>
+            <p>Reklam yok · Takip yok · Veri toplama yok · Çevrimdışı çalışır</p>
+            <p class="credit">Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
+              <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
+              <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
+              <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
+          </footer>
+        </div>
+        <div class="lang-content" id="lang-ar" style="display:none">
+          <div class="hero">
+            <div class="badge">🔖 open source · python · visual identity · MIT</div>
+            <h1>syldamga — محرك الهوية البصرية</h1>
+            <p class="subtitle">طوابع PNG زخرفية ورموز QR ومطابقة كاميرا dHash.</p>
+            <p class="intro">syldamga نموذج أولي للهوية البصرية يجمع توليد PNG وتضمين QR ومطابقة التجزئة الإدراكية — بدون إنترنت.</p>
+            <div class="cta-row">
+              <a class="btn-primary" href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" target="_blank" rel="noopener">⭐ View on GitHub</a>
+            </div>
+          </div>
+          <div class="dhash-demo">
+            <div class="demo-card">
+              <div class="demo-title">🔄 dHash Algorithm</div>
+              <div class="steps">
+                <div class="step"><span class="step-n">1</span><span>Load image</span></div>
+                <div class="step"><span class="step-n">2</span><span>Resize → 9×8 grayscale</span></div>
+                <div class="step"><span class="step-n">3</span><span>Compare adjacent pixels</span></div>
+                <div class="step"><span class="step-n">4</span><span>Generate 64-bit hash</span></div>
+                <div class="step"><span class="step-n">5</span><span>Hamming distance compare</span></div>
+                <div class="step step-result"><span class="step-n">✓</span><span>Match / No match</span></div>
+              </div>
+            </div>
+            <div class="demo-card">
+              <div class="demo-title">📐 Hash Distance Scale</div>
+              <div class="scale">
+                <div class="scale-row"><span class="dist dist-0">0</span><span>Identical images</span></div>
+                <div class="scale-row"><span class="dist dist-low">1-5</span><span>Very similar (minor edits)</span></div>
+                <div class="scale-row"><span class="dist dist-mid">6-10</span><span>Possibly same subject</span></div>
+                <div class="scale-row"><span class="dist dist-high">11+</span><span>Different images</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="section"><h2>🖼️ المكونات الأساسية</h2><ul><li>مولد طوابع PNG</li><li>رموز هوية QR</li><li>مطابقة كاميرا dHash</li><li>يعمل دون إنترنت</li></ul></div>
+          <footer>
+            <p>بلا إعلانات · بلا تتبع · يعمل دون إنترنت</p>
+            <p class="credit">Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
+              <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
+              <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
+              <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
+          </footer>
+        </div>
+        <div class="lang-content" id="lang-es" style="display:none">
+          <div class="hero">
+            <div class="badge">🔖 open source · python · visual identity · MIT</div>
+            <h1>syldamga — Motor de Identidad Visual</h1>
+            <p class="subtitle">Sellos PNG decorativos, códigos QR y coincidencia de cámara dHash.</p>
+            <p class="intro">syldamga es un prototipo de identidad visual que combina PNG, QR y hash perceptual dHash — sin internet.</p>
+            <div class="cta-row">
+              <a class="btn-primary" href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" target="_blank" rel="noopener">⭐ View on GitHub</a>
+            </div>
+          </div>
+          <div class="dhash-demo">
+            <div class="demo-card">
+              <div class="demo-title">🔄 dHash Algorithm</div>
+              <div class="steps">
+                <div class="step"><span class="step-n">1</span><span>Load image</span></div>
+                <div class="step"><span class="step-n">2</span><span>Resize → 9×8 grayscale</span></div>
+                <div class="step"><span class="step-n">3</span><span>Compare adjacent pixels</span></div>
+                <div class="step"><span class="step-n">4</span><span>Generate 64-bit hash</span></div>
+                <div class="step"><span class="step-n">5</span><span>Hamming distance compare</span></div>
+                <div class="step step-result"><span class="step-n">✓</span><span>Match / No match</span></div>
+              </div>
+            </div>
+            <div class="demo-card">
+              <div class="demo-title">📐 Hash Distance Scale</div>
+              <div class="scale">
+                <div class="scale-row"><span class="dist dist-0">0</span><span>Identical images</span></div>
+                <div class="scale-row"><span class="dist dist-low">1-5</span><span>Very similar (minor edits)</span></div>
+                <div class="scale-row"><span class="dist dist-mid">6-10</span><span>Possibly same subject</span></div>
+                <div class="scale-row"><span class="dist dist-high">11+</span><span>Different images</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="section"><h2>🖼️ Componentes</h2><ul><li>Generador de sellos PNG</li><li>Códigos de identidad QR</li><li>Coincidencia de cámara dHash</li><li>Sin internet</li></ul></div>
+          <footer>
+            <p>Sin anuncios · Sin rastreo · Funciona sin internet</p>
+            <p class="credit">Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
+              <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
+              <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
+              <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
+          </footer>
+        </div>
+        <div class="lang-content" id="lang-pt" style="display:none">
+          <div class="hero">
+            <div class="badge">🔖 open source · python · visual identity · MIT</div>
+            <h1>syldamga — Motor de Identidade Visual</h1>
+            <p class="subtitle">Carimbos PNG decorativos, códigos QR e correspondência de câmera dHash.</p>
+            <p class="intro">syldamga é um protótipo de identidade visual offline com PNG, QR e hash perceptual dHash.</p>
+            <div class="cta-row">
+              <a class="btn-primary" href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" target="_blank" rel="noopener">⭐ View on GitHub</a>
+            </div>
+          </div>
+          <div class="dhash-demo">
+            <div class="demo-card">
+              <div class="demo-title">🔄 dHash Algorithm</div>
+              <div class="steps">
+                <div class="step"><span class="step-n">1</span><span>Load image</span></div>
+                <div class="step"><span class="step-n">2</span><span>Resize → 9×8 grayscale</span></div>
+                <div class="step"><span class="step-n">3</span><span>Compare adjacent pixels</span></div>
+                <div class="step"><span class="step-n">4</span><span>Generate 64-bit hash</span></div>
+                <div class="step"><span class="step-n">5</span><span>Hamming distance compare</span></div>
+                <div class="step step-result"><span class="step-n">✓</span><span>Match / No match</span></div>
+              </div>
+            </div>
+            <div class="demo-card">
+              <div class="demo-title">📐 Hash Distance Scale</div>
+              <div class="scale">
+                <div class="scale-row"><span class="dist dist-0">0</span><span>Identical images</span></div>
+                <div class="scale-row"><span class="dist dist-low">1-5</span><span>Very similar (minor edits)</span></div>
+                <div class="scale-row"><span class="dist dist-mid">6-10</span><span>Possibly same subject</span></div>
+                <div class="scale-row"><span class="dist dist-high">11+</span><span>Different images</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="section"><h2>🖼️ Componentes</h2><ul><li>Gerador de carimbos PNG</li><li>Códigos de identidade QR</li><li>Correspondência de câmera dHash</li><li>Sem internet</li></ul></div>
+          <footer>
+            <p>Sem anúncios · Sem rastreamento · Funciona offline</p>
+            <p class="credit">Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
+              <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
+              <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
+              <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
+          </footer>
+        </div>
+        <div class="lang-content" id="lang-ru" style="display:none">
+          <div class="hero">
+            <div class="badge">🔖 open source · python · visual identity · MIT</div>
+            <h1>syldamga — Движок Визуальной Идентичности</h1>
+            <p class="subtitle">Декоративные PNG-штампы, QR-коды и сопоставление камеры dHash.</p>
+            <p class="intro">syldamga — прототип визуальной идентичности с PNG, QR и перцептивным хешированием dHash.</p>
+            <div class="cta-row">
+              <a class="btn-primary" href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" target="_blank" rel="noopener">⭐ View on GitHub</a>
+            </div>
+          </div>
+          <div class="dhash-demo">
+            <div class="demo-card">
+              <div class="demo-title">🔄 dHash Algorithm</div>
+              <div class="steps">
+                <div class="step"><span class="step-n">1</span><span>Load image</span></div>
+                <div class="step"><span class="step-n">2</span><span>Resize → 9×8 grayscale</span></div>
+                <div class="step"><span class="step-n">3</span><span>Compare adjacent pixels</span></div>
+                <div class="step"><span class="step-n">4</span><span>Generate 64-bit hash</span></div>
+                <div class="step"><span class="step-n">5</span><span>Hamming distance compare</span></div>
+                <div class="step step-result"><span class="step-n">✓</span><span>Match / No match</span></div>
+              </div>
+            </div>
+            <div class="demo-card">
+              <div class="demo-title">📐 Hash Distance Scale</div>
+              <div class="scale">
+                <div class="scale-row"><span class="dist dist-0">0</span><span>Identical images</span></div>
+                <div class="scale-row"><span class="dist dist-low">1-5</span><span>Very similar (minor edits)</span></div>
+                <div class="scale-row"><span class="dist dist-mid">6-10</span><span>Possibly same subject</span></div>
+                <div class="scale-row"><span class="dist dist-high">11+</span><span>Different images</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="section"><h2>🖼️ Компоненты</h2><ul><li>Генератор PNG-штампов</li><li>QR-коды идентичности</li><li>Сопоставление камеры dHash</li><li>Работает офлайн</li></ul></div>
+          <footer>
+            <p>Без рекламы · Без отслеживания · Работает офлайн</p>
+            <p class="credit">Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
+              <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
+              <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
+              <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
+          </footer>
+        </div>
+        <div class="lang-content" id="lang-zh" style="display:none">
+          <div class="hero">
+            <div class="badge">🔖 open source · python · visual identity · MIT</div>
+            <h1>syldamga — 视觉身份引擎</h1>
+            <p class="subtitle">装饰性PNG印章、QR身份码和dHash相机匹配。</p>
+            <p class="intro">syldamga是一个结合PNG生成、QR嵌入和感知哈希dHash相机匹配的视觉身份原型。</p>
+            <div class="cta-row">
+              <a class="btn-primary" href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" target="_blank" rel="noopener">⭐ View on GitHub</a>
+            </div>
+          </div>
+          <div class="dhash-demo">
+            <div class="demo-card">
+              <div class="demo-title">🔄 dHash Algorithm</div>
+              <div class="steps">
+                <div class="step"><span class="step-n">1</span><span>Load image</span></div>
+                <div class="step"><span class="step-n">2</span><span>Resize → 9×8 grayscale</span></div>
+                <div class="step"><span class="step-n">3</span><span>Compare adjacent pixels</span></div>
+                <div class="step"><span class="step-n">4</span><span>Generate 64-bit hash</span></div>
+                <div class="step"><span class="step-n">5</span><span>Hamming distance compare</span></div>
+                <div class="step step-result"><span class="step-n">✓</span><span>Match / No match</span></div>
+              </div>
+            </div>
+            <div class="demo-card">
+              <div class="demo-title">📐 Hash Distance Scale</div>
+              <div class="scale">
+                <div class="scale-row"><span class="dist dist-0">0</span><span>Identical images</span></div>
+                <div class="scale-row"><span class="dist dist-low">1-5</span><span>Very similar (minor edits)</span></div>
+                <div class="scale-row"><span class="dist dist-mid">6-10</span><span>Possibly same subject</span></div>
+                <div class="scale-row"><span class="dist dist-high">11+</span><span>Different images</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="section"><h2>🖼️ 核心组件</h2><ul><li>PNG印章生成器</li><li>QR身份码</li><li>dHash相机匹配</li><li>离线工作</li></ul></div>
+          <footer>
+            <p>无广告 · 无追踪 · 离线可用</p>
+            <p class="credit">Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
+              <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
+              <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
+              <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
+          </footer>
+        </div>
+        <div class="lang-content" id="lang-de" style="display:none">
+          <div class="hero">
+            <div class="badge">🔖 open source · python · visual identity · MIT</div>
+            <h1>syldamga — Visuelle Identitäts-Engine</h1>
+            <p class="subtitle">Dekorative PNG-Stempel, QR-Identitätscodes und dHash-Kamera-Matching.</p>
+            <p class="intro">syldamga ist ein visuelles Identitätsprototyp mit PNG, QR und perceptual dHash-Hashing.</p>
+            <div class="cta-row">
+              <a class="btn-primary" href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" target="_blank" rel="noopener">⭐ View on GitHub</a>
+            </div>
+          </div>
+          <div class="dhash-demo">
+            <div class="demo-card">
+              <div class="demo-title">🔄 dHash Algorithm</div>
+              <div class="steps">
+                <div class="step"><span class="step-n">1</span><span>Load image</span></div>
+                <div class="step"><span class="step-n">2</span><span>Resize → 9×8 grayscale</span></div>
+                <div class="step"><span class="step-n">3</span><span>Compare adjacent pixels</span></div>
+                <div class="step"><span class="step-n">4</span><span>Generate 64-bit hash</span></div>
+                <div class="step"><span class="step-n">5</span><span>Hamming distance compare</span></div>
+                <div class="step step-result"><span class="step-n">✓</span><span>Match / No match</span></div>
+              </div>
+            </div>
+            <div class="demo-card">
+              <div class="demo-title">📐 Hash Distance Scale</div>
+              <div class="scale">
+                <div class="scale-row"><span class="dist dist-0">0</span><span>Identical images</span></div>
+                <div class="scale-row"><span class="dist dist-low">1-5</span><span>Very similar (minor edits)</span></div>
+                <div class="scale-row"><span class="dist dist-mid">6-10</span><span>Possibly same subject</span></div>
+                <div class="scale-row"><span class="dist dist-high">11+</span><span>Different images</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="section"><h2>🖼️ Komponenten</h2><ul><li>PNG-Stempel-Generator</li><li>QR-Identitätscodes</li><li>dHash-Kamera-Matching</li><li>Vollständig offline</li></ul></div>
+          <footer>
+            <p>Keine Werbung · Kein Tracking · Funktioniert offline</p>
+            <p class="credit">Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
+              <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
+              <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
+              <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
+          </footer>
+        </div>
+        <div class="lang-content" id="lang-fr" style="display:none">
+          <div class="hero">
+            <div class="badge">🔖 open source · python · visual identity · MIT</div>
+            <h1>syldamga — Moteur d'Identité Visuelle</h1>
+            <p class="subtitle">Tampons PNG décoratifs, codes QR et correspondance caméra dHash.</p>
+            <p class="intro">syldamga est un prototype d'identité visuelle avec PNG, QR et hachage perceptuel dHash.</p>
+            <div class="cta-row">
+              <a class="btn-primary" href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" target="_blank" rel="noopener">⭐ View on GitHub</a>
+            </div>
+          </div>
+          <div class="dhash-demo">
+            <div class="demo-card">
+              <div class="demo-title">🔄 dHash Algorithm</div>
+              <div class="steps">
+                <div class="step"><span class="step-n">1</span><span>Load image</span></div>
+                <div class="step"><span class="step-n">2</span><span>Resize → 9×8 grayscale</span></div>
+                <div class="step"><span class="step-n">3</span><span>Compare adjacent pixels</span></div>
+                <div class="step"><span class="step-n">4</span><span>Generate 64-bit hash</span></div>
+                <div class="step"><span class="step-n">5</span><span>Hamming distance compare</span></div>
+                <div class="step step-result"><span class="step-n">✓</span><span>Match / No match</span></div>
+              </div>
+            </div>
+            <div class="demo-card">
+              <div class="demo-title">📐 Hash Distance Scale</div>
+              <div class="scale">
+                <div class="scale-row"><span class="dist dist-0">0</span><span>Identical images</span></div>
+                <div class="scale-row"><span class="dist dist-low">1-5</span><span>Very similar (minor edits)</span></div>
+                <div class="scale-row"><span class="dist dist-mid">6-10</span><span>Possibly same subject</span></div>
+                <div class="scale-row"><span class="dist dist-high">11+</span><span>Different images</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="section"><h2>🖼️ Composants</h2><ul><li>Générateur de tampons PNG</li><li>Codes d'identité QR</li><li>Correspondance caméra dHash</li><li>Fonctionne hors ligne</li></ul></div>
+          <footer>
+            <p>Sans publicité · Sans tracking · Fonctionne hors ligne</p>
+            <p class="credit">Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
+              <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
+              <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
+              <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
+          </footer>
+        </div>
+        <div class="lang-content" id="lang-ja" style="display:none">
+          <div class="hero">
+            <div class="badge">🔖 open source · python · visual identity · MIT</div>
+            <h1>syldamga — ビジュアルアイデンティティエンジン</h1>
+            <p class="subtitle">装飾的なPNGスタンプ、QRコード、dHashカメラマッチング。</p>
+            <p class="intro">syldamgaはPNG生成、QR埋め込み、dHashカメラマッチングを組み合わせたビジュアルアイデンティティプロトタイプです。</p>
+            <div class="cta-row">
+              <a class="btn-primary" href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" target="_blank" rel="noopener">⭐ View on GitHub</a>
+            </div>
+          </div>
+          <div class="dhash-demo">
+            <div class="demo-card">
+              <div class="demo-title">🔄 dHash Algorithm</div>
+              <div class="steps">
+                <div class="step"><span class="step-n">1</span><span>Load image</span></div>
+                <div class="step"><span class="step-n">2</span><span>Resize → 9×8 grayscale</span></div>
+                <div class="step"><span class="step-n">3</span><span>Compare adjacent pixels</span></div>
+                <div class="step"><span class="step-n">4</span><span>Generate 64-bit hash</span></div>
+                <div class="step"><span class="step-n">5</span><span>Hamming distance compare</span></div>
+                <div class="step step-result"><span class="step-n">✓</span><span>Match / No match</span></div>
+              </div>
+            </div>
+            <div class="demo-card">
+              <div class="demo-title">📐 Hash Distance Scale</div>
+              <div class="scale">
+                <div class="scale-row"><span class="dist dist-0">0</span><span>Identical images</span></div>
+                <div class="scale-row"><span class="dist dist-low">1-5</span><span>Very similar (minor edits)</span></div>
+                <div class="scale-row"><span class="dist dist-mid">6-10</span><span>Possibly same subject</span></div>
+                <div class="scale-row"><span class="dist dist-high">11+</span><span>Different images</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="section"><h2>🖼️ コアコンポーネント</h2><ul><li>PNGスタンプジェネレーター</li><li>QRアイデンティティコード</li><li>dHashカメラマッチング</li><li>完全オフライン動作</li></ul></div>
+          <footer>
+            <p>広告なし · 追跡なし · オフライン動作</p>
+            <p class="credit">Developed by <strong>Mustafa SOYLU</strong> &nbsp;|&nbsp;
+              <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;|&nbsp;
+              <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp;
+              <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
+          </footer>
+        </div></main>
+<script>
+function setLang(code){
+  document.querySelectorAll('.lang-content').forEach(el=>el.style.display='none');
+  document.querySelectorAll('.lang-btn').forEach(el=>el.classList.remove('active'));
+  const t=document.getElementById('lang-'+code);if(t)t.style.display='block';
+  const b=document.querySelector('.lang-btn[onclick="setLang(''+code+'')"]');if(b)b.classList.add('active');
+  try{localStorage.setItem('syldamga-lang',code);}catch(e){}
+  document.documentElement.lang=code;
+}
+const sv=(()=>{try{return localStorage.getItem('syldamga-lang');}catch(e){return null;}})();
+const br=navigator.language?navigator.language.split('-')[0]:'en';
+const sp=['en', 'tr', 'ar', 'es', 'pt', 'ru', 'zh', 'de', 'fr', 'ja'];
+setLang(sp.includes(sv)?sv:(sp.includes(br)?br:'en'));
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
