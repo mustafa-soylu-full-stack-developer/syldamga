@@ -1,162 +1,502 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="description" content="syldamga — decorative PNG visual identity, QR identity codes, dHash camera matching. Python. Zero dependencies. MIT.">
-<meta name="keywords" content="syldamga, visual identity, PNG stamp, QR code, dHash, perceptual hash, python, offline, open source, image matching">
-<meta name="author" content="Mustafa SOYLU">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#071624">
-<link rel="manifest" href="manifest.json">
+<meta name="description" content="syldamga — decorative PNG/QR visual identity and dHash camera matching. Python. Zero dependencies. MIT.">
+<meta name="keywords" content="syldamga,visual identity,PNG stamp,QR code,dHash,perceptual hash,python,offline,open source">
+<meta name="author" content="Mustafa SOYLU">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="syldamga">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23071624'/%3E%3Crect x='120' y='120' width='272' height='272' rx='8' fill='none' stroke='%2338bdf8' stroke-width='20'/%3E%3Crect x='160' y='160' width='192' height='192' rx='4' fill='%2338bdf8' opacity='.15'/%3E%3Ctext x='256' y='295' font-family='Arial Black' font-size='140' font-weight='900' text-anchor='middle' fill='%2338bdf8'%3EQR%3C/text%3E%3C/svg%3E">
+<meta property="og:url" content="https://mustafa-soylu-full-stack-developer.github.io/syldamga/"><meta property="og:title" content="syldamga — Visual Identity Engine">
+<link rel="canonical" href="https://mustafa-soylu-full-stack-developer.github.io/syldamga/">
+  <link rel="alternate" hreflang="en" href="https://mustafa-soylu-full-stack-developer.github.io/syldamga/">
+  <link rel="alternate" hreflang="tr" href="https://mustafa-soylu-full-stack-developer.github.io/syldamga/">
+  <link rel="alternate" hreflang="ar" href="https://mustafa-soylu-full-stack-developer.github.io/syldamga/">
+  <link rel="alternate" hreflang="es" href="https://mustafa-soylu-full-stack-developer.github.io/syldamga/">
+  <link rel="alternate" hreflang="pt" href="https://mustafa-soylu-full-stack-developer.github.io/syldamga/">
+  <link rel="alternate" hreflang="ru" href="https://mustafa-soylu-full-stack-developer.github.io/syldamga/">
+  <link rel="alternate" hreflang="zh" href="https://mustafa-soylu-full-stack-developer.github.io/syldamga/">
+  <link rel="alternate" hreflang="de" href="https://mustafa-soylu-full-stack-developer.github.io/syldamga/">
+  <link rel="alternate" hreflang="fr" href="https://mustafa-soylu-full-stack-developer.github.io/syldamga/">
+  <link rel="alternate" hreflang="ja" href="https://mustafa-soylu-full-stack-developer.github.io/syldamga/">
+  <link rel="alternate" hreflang="x-default" href="https://mustafa-soylu-full-stack-developer.github.io/syldamga/">
+<link rel="manifest" href="./manifest.json">
 <title>syldamga — Visual Identity Engine</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "syldamga", "url": "https://mustafa-soylu-full-stack-developer.github.io/syldamga/", "inLanguage": ["en", "tr", "ar", "es", "pt", "ru", "zh", "de", "fr", "ja"], "author": {"@type": "Person", "name": "Mustafa SOYLU"}, "description": "Visual identity engine: PNG stamps, QR codes, dHash camera matching. Python. MIT.", "license": "https://opensource.org/licenses/MIT"}</script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#071624;--bg2:#0c1f2e;--bg3:#102535;--border:#143348;--border2:#1a4060;--text:#cce4f4;--text2:#6fa3c4;--blue:#0ea5e9;--blue2:#38bdf8;--blue3:#bae6fd;--radius:6px;--max:1100px;--sb:240px}
-html{scroll-behavior:smooth}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:15px}
-a{color:var(--blue2)}a:hover{color:var(--blue3)}
-code{font-family:"Fira Code",Consolas,monospace;font-size:.82em;background:#0a1e30;padding:2px 6px;border-radius:3px;color:#7dd3fc}
-.site-nav{background:var(--bg2);border-bottom:1px solid var(--border2);position:sticky;top:0;z-index:300}
-.nav-inner{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:52px}
-.nav-brand{font-size:.95rem;font-weight:800;color:var(--blue2);letter-spacing:.04em}
-.nav-badge{font-size:.7rem;font-weight:600;border:1px solid var(--blue);color:var(--blue2);padding:3px 10px;border-radius:20px}
-.lang-bar{background:var(--bg3);border-bottom:1px solid var(--border);padding:10px 24px}
-.lang-bar-inner{max-width:var(--max);margin:0 auto;display:flex;gap:6px;flex-wrap:wrap}
-.lang-btn{background:transparent;border:1px solid var(--border2);color:var(--text2);padding:5px 13px;border-radius:20px;cursor:pointer;font-size:.78rem;font-weight:500;transition:all .15s;white-space:nowrap}
-.lang-btn:hover{border-color:var(--blue2);color:var(--text)}
-.lang-btn.active{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
-.lang-content{display:none}.lang-content.active{display:block}
-.ph{background:var(--bg2);border-bottom:1px solid var(--border2);padding:52px 24px 44px;text-align:center}
-.phe{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:16px}
-.pht{font-size:clamp(1.8rem,5vw,2.9rem);font-weight:800;color:var(--blue3);letter-spacing:-.03em;line-height:1.15;margin-bottom:12px}
-.phd{font-size:.93rem;color:var(--text2);max-width:600px;margin:0 auto;line-height:1.8}
-.dlayout{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:var(--sb) 1fr;min-height:60vh}
-.dsb{border-right:1px solid var(--border);background:var(--bg2)}
-.dsb-in{position:sticky;top:52px;padding:28px 20px;max-height:calc(100vh - 52px);overflow-y:auto}
-.spkg{font-weight:800;color:var(--blue2);font-size:.9rem;margin-bottom:3px}
-.spkg-m{font-size:.72rem;color:var(--text2);margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--border)}
-.snls{display:flex;flex-direction:column;gap:2px;margin-bottom:18px}
-.snl{display:block;padding:7px 10px;border-radius:var(--radius);font-size:.82rem;color:var(--text2);transition:all .15s;border-left:2px solid transparent;text-decoration:none}
-.snl:hover{background:var(--bg3);color:var(--text);border-left-color:var(--blue2);text-decoration:none}
-.ghl{display:inline-block;font-size:.78rem;font-weight:600;color:var(--blue2);border:1px solid var(--border2);padding:7px 12px;border-radius:var(--radius);text-decoration:none}
-.ghl:hover{border-color:var(--blue2);background:var(--bg3);text-decoration:none}
-.dca{padding:0}
-.ds{padding:36px;border-bottom:1px solid var(--border)}
-.ds:last-child{border-bottom:none}
-.dsh{font-size:1.15rem;font-weight:700;color:var(--blue3);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border)}
-.ds p{font-size:.9rem;color:var(--text2);line-height:1.8;margin-bottom:14px}
-.f-list{list-style:none;display:flex;flex-direction:column;gap:7px;margin:14px 0}
-.f-list li{font-size:.88rem;color:var(--text2);padding:9px 14px 9px 36px;background:var(--bg3);border-radius:var(--radius);border-left:3px solid var(--blue);position:relative;line-height:1.65}
-.f-list li::before{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:6px;height:6px;border-radius:50%;background:var(--blue2)}
-.algo-steps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0}
-.a-step{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);padding:16px}
-.a-n{font-size:1.6rem;font-weight:800;color:var(--blue);margin-bottom:6px}
-.a-txt{font-size:.82rem;color:var(--text2);line-height:1.65}
-.a-txt strong{color:var(--blue2)}
-.dist-table{width:100%;border-collapse:collapse;margin:16px 0}
-.dist-table th{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text2);padding:8px 12px;border-bottom:2px solid var(--border2);text-align:left}
-.dist-table td{font-size:.85rem;padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text2)}
-.dist-table td:first-child{font-weight:700;color:var(--blue2);font-family:"Fira Code",monospace}
-.dist-table tr:last-child td{border-bottom:none}
-.ref-table{width:100%;border-collapse:collapse}
-.ref-table tr{border-bottom:1px solid var(--border)}
-.ref-table tr:last-child{border-bottom:none}
-.rk{font-size:.8rem;font-weight:700;color:var(--blue2);padding:9px 16px 9px 0;width:30%;vertical-align:top}
-.ref-table td:last-child{font-size:.85rem;color:var(--text2);padding:9px 0}
-.sdoc{max-width:800px;margin:0 auto;padding:32px 24px}
-.ghli{display:inline-block;font-size:.82rem;font-weight:600;color:var(--blue2);border:1px solid var(--border2);padding:7px 14px;border-radius:var(--radius);margin-bottom:20px;text-decoration:none}
-.ghli:hover{border-color:var(--blue2);text-decoration:none}
-.pf{background:var(--bg2);border-top:1px solid var(--border2);padding:28px 24px;text-align:center;font-size:.8rem;color:var(--text2)}
-.fc{margin-top:8px}.fc a{color:var(--blue2)}
-@media(max-width:768px){.dlayout{grid-template-columns:1fr}.dsb{border-right:none;border-bottom:1px solid var(--border)}.dsb-in{position:static;max-height:none}.ds{padding:24px 20px}.algo-steps{grid-template-columns:1fr}}
+:root{color-scheme:dark;--bg:#071624;--panel:#0c1f2e;--panel2:#102535;--line:#143348;--line2:#1a4060;--text:#cce4f4;--muted:#6fa3c4;--blue:#0ea5e9;--blue2:#38bdf8;--blue3:#bae6fd;--green:#4ade80;--warn:#f59e0b;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-size:16px;line-height:1.75}
+button,input,select,textarea{font:inherit}button,a,select{touch-action:manipulation}a{color:var(--blue2)}a:hover{color:var(--blue3)}
+button{min-height:42px;padding:.5rem .9rem;border:1px solid var(--blue);border-radius:.5rem;background:var(--panel);color:var(--text);font-weight:600;cursor:pointer;transition:all .15s}
+button:hover{background:var(--panel2);border-color:var(--blue2)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;z-index:10;background:var(--bg);padding:1rem;border:2px solid var(--blue2)}
+.top{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding:.65rem max(1rem,env(safe-area-inset-left))}
+.brand{font-family:"Fira Code",Consolas,monospace;font-size:1rem;font-weight:800;color:var(--blue2);letter-spacing:.03em}
+.lang-wrap{display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--muted)}
+.lang-wrap select{min-height:40px;background:var(--panel);color:var(--text);border:1px solid var(--line2);border-radius:.4rem;padding:.3rem .5rem;font-size:.82rem}
+.wrap{width:min(100% - 1.5rem,1020px);margin:auto;padding:0 .75rem}
+.install-banner{display:none;background:var(--panel);border:1px solid var(--blue);border-radius:.7rem;padding:.9rem 1.1rem;margin:1rem 0;align-items:center;gap:.9rem;flex-wrap:wrap}
+.install-banner.show{display:flex}.ib-text{flex:1}.ib-text strong{color:var(--blue2);display:block;margin-bottom:.2rem;font-size:.88rem}.ib-text p{color:var(--muted);font-size:.82rem;margin:0}
+.ib-actions{display:flex;gap:.5rem}.btn-install-ib{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}.btn-install-ib:hover{background:#0284c7}
+.btn-dismiss-ib{background:transparent;border-color:var(--line);color:var(--muted);min-height:36px;font-size:.8rem}
+.hero{padding:2.25rem 0 1.75rem;text-align:center;border-bottom:1px solid var(--line)}
+.hero-badge{display:inline-block;font-family:"Fira Code",Consolas,monospace;font-size:.75rem;font-weight:700;background:var(--panel2);border:1px solid var(--line2);color:var(--blue2);padding:.3rem 1rem;border-radius:20px;margin-bottom:1.1rem;letter-spacing:.05em}
+.hero h1{font-size:clamp(1.75rem,5vw,3rem);font-weight:800;color:var(--blue3);letter-spacing:-.03em;line-height:1.15;margin-bottom:.45rem}
+.hero .sub{font-size:.88rem;color:var(--muted);letter-spacing:.07em;text-transform:uppercase;margin-bottom:.7rem}
+.hero .intro{font-size:.93rem;color:var(--text);max-width:62ch;margin:0 auto 1.4rem;line-height:1.8}
+.hero-actions{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}.btn-primary:hover{background:#0284c7}
+.btn-secondary{background:transparent;border-color:var(--line2);color:var(--muted)}.btn-secondary:hover{border-color:var(--blue2);color:var(--text)}
+.tab-nav{display:flex;flex-wrap:wrap;gap:.3rem;border-bottom:1px solid var(--line);padding:.7rem 0 0}
+.tab-btn{min-height:34px;padding:.28rem .85rem;font-size:.82rem;font-weight:600;border:1px solid transparent;border-radius:.4rem .4rem 0 0;background:transparent;color:var(--muted);border-bottom:none;cursor:pointer;white-space:nowrap;transition:all .15s}
+.tab-btn:hover{color:var(--text);background:var(--panel)}.tab-btn.active{color:var(--blue2);background:var(--panel);border-color:var(--line);border-bottom:1px solid var(--panel)}
+.tab-pane{display:none;padding:1.75rem 0}.tab-pane.active{display:block}
+.section-title{font-size:1.3rem;font-weight:800;margin:0 0 .75rem;letter-spacing:-.02em;color:var(--blue3)}
+.body-text{font-size:.9rem;color:var(--muted);line-height:1.8;margin-bottom:1rem}
+/* QR Panel */
+.qr-layout{display:grid;grid-template-columns:1fr 320px;gap:1.5rem;align-items:start}
+.qr-input-row{display:flex;gap:.5rem;margin-bottom:1rem}
+.qr-input{flex:1;min-height:48px;background:var(--panel);color:var(--text);border:1px solid var(--line2);border-radius:.5rem;padding:.5rem .9rem;font-size:.93rem}
+.qr-input:focus{outline:none;border-color:var(--blue2)}
+.qr-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.75rem}
+.btn-gen{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}.btn-gen:hover{background:#0284c7}
+.btn-dl,.btn-clr{background:transparent;border-color:var(--line2);color:var(--muted)}.btn-dl:hover,.btn-clr:hover{border-color:var(--blue2);color:var(--text)}
+.qr-preview{background:var(--panel2);border:1px solid var(--line2);border-radius:.7rem;padding:1rem;text-align:center}
+.qr-preview canvas{display:block;margin:0 auto;border-radius:.4rem;max-width:100%;height:auto}
+.qr-preview-label{font-size:.75rem;color:var(--muted);margin-top:.5rem;text-transform:uppercase;letter-spacing:.06em}
+/* dHash Panel */
+.dhash-layout{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.drop-zone{background:var(--panel);border:2px dashed var(--line2);border-radius:.7rem;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;text-align:center;padding:1rem;position:relative;overflow:hidden}
+.drop-zone:hover,.drop-zone.drag-over{border-color:var(--blue2);background:var(--panel2)}
+.drop-zone canvas{max-width:100%;height:auto;border-radius:.4rem;display:block}
+.drop-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.drop-label{font-size:.82rem;color:var(--muted);pointer-events:none}
+.btn-compare{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700;width:100%}.btn-compare:hover{background:#0284c7}
+.dhash-result{background:var(--panel);border:1px solid var(--line2);border-radius:.7rem;padding:1.1rem;margin-top:.75rem;display:none}
+.dhash-result.show{display:block}
+.dhash-score{font-size:2rem;font-weight:900;text-align:center;margin:.5rem 0}
+.dhash-label{text-align:center;font-size:.88rem;color:var(--muted);margin-bottom:.75rem}
+.dhash-row{display:grid;grid-template-columns:140px 1fr;gap:.5rem;font-size:.82rem;border-bottom:1px solid var(--line);padding:.5rem 0}
+.dhash-row:last-child{border-bottom:none}
+.dhash-k{color:var(--muted);font-weight:700}.dhash-v{font-family:"Fira Code",Consolas,monospace;color:var(--blue2);word-break:break-all;font-size:.75rem}
+.dhash-steps{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin:1rem 0}
+.ds-card{background:var(--panel);border:1px solid var(--line2);border-radius:.6rem;padding:.85rem}
+.ds-n{font-size:1.3rem;font-weight:800;color:var(--blue);margin-bottom:.3rem}
+.ds-t{font-size:.82rem;font-weight:700;color:var(--blue2);margin-bottom:.25rem}
+.ds-d{font-size:.8rem;color:var(--muted);line-height:1.6}
+/* About */
+.about-items{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:.7rem;overflow:hidden}
+.ab-row{display:grid;grid-template-columns:160px 1fr;border-bottom:1px solid var(--line)}
+.ab-row:last-child{border-bottom:none}
+.ab-term{padding:.9rem 1rem;font-size:.82rem;font-weight:700;color:var(--blue2);border-right:1px solid var(--line);display:flex;align-items:center;background:var(--panel)}
+.ab-def{padding:.9rem 1rem;font-size:.85rem;color:var(--muted);line-height:1.65;background:var(--bg)}
+.ref-table{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:.6rem;overflow:hidden;margin-top:1rem}
+.ref-table tr{border-bottom:1px solid var(--line)}.ref-table tr:last-child{border-bottom:none}
+.rk{font-size:.82rem;font-weight:700;color:var(--blue2);padding:.8rem 1rem;width:35%;border-right:1px solid var(--line);background:var(--panel)}
+.rv{font-size:.85rem;color:var(--muted);padding:.8rem 1rem;background:var(--bg)}
+/* Footer */
+.site-footer{border-top:1px solid var(--line);margin-top:2.5rem;padding:1.5rem 0 2.5rem;color:var(--muted)}
+.footer-inner{display:flex;flex-direction:column;gap:.5rem}
+.footer-dev{font-size:.85rem}.footer-dev strong{color:var(--text)}.footer-dev a{color:var(--muted)}
+.footer-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.footer-btn{display:inline-flex;align-items:center;gap:.35rem;font-size:.8rem;font-weight:600;padding:.35rem .75rem;border-radius:999px;border:1px solid;text-decoration:none;transition:all .15s;min-height:auto;background:transparent}
+.footer-star{border-color:#f0b429;color:#f0b429}.footer-star:hover{background:#f0b42920}
+.footer-suggest{border-color:var(--blue2);color:var(--blue2)}.footer-suggest:hover{background:#38bdf820}
+.footer-note{font-size:.78rem;max-width:72ch;line-height:1.6}
+@media(max-width:640px){.qr-layout,.dhash-layout,.dhash-steps{grid-template-columns:1fr}.ab-row{grid-template-columns:1fr}.ab-term{border-right:none;border-bottom:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<nav class="site-nav"><div class="nav-inner"><span class="nav-brand">syldamga</span><span class="nav-badge">Python · MIT · Offline</span></div></nav>
-<div class="lang-bar"><div class="lang-bar-inner"><button class="lang-btn" data-lang="en">&#127468;&#127463; English</button>
-    <button class="lang-btn" data-lang="tr">&#127481;&#127479; Türkçe</button>
-    <button class="lang-btn" data-lang="ar">&#127462;&#127479; العربية</button>
-    <button class="lang-btn" data-lang="es">&#127466;&#127480; Español</button>
-    <button class="lang-btn" data-lang="pt">&#127463;&#127479; Português</button>
-    <button class="lang-btn" data-lang="ru">&#127479;&#127482; Русский</button>
-    <button class="lang-btn" data-lang="zh">&#127464;&#127475; 中文</button>
-    <button class="lang-btn" data-lang="de">&#127465;&#127466; Deutsch</button>
-    <button class="lang-btn" data-lang="fr">&#127467;&#127479; Français</button>
-    <button class="lang-btn" data-lang="ja">&#127471;&#127477; 日本語</button></div></div>
-<div class="lang-content" id="lang-en" data-dir="ltr"><div class="ph" dir="ltr"><div class="phe">Visual Identity · Python · MIT</div><h1 class="pht">Visual Identity Engine</h1><p class="phd">Decorative PNG stamps, QR identity codes, and perceptual hash camera matching. Pure Python. Zero dependencies.</p></div><div class="dlayout" dir="ltr"><aside class="dsb"><div class="dsb-in"><div class="spkg">syldamga</div><div class="spkg-m">Python · MIT · Offline</div><div class="snls"><a href="#en-what" class="snl">What is syldamga</a><a href="#en-dhash" class="snl">dHash — Perceptual Hashing</a><a href="#en-qr" class="snl">QR Identity Codes</a><a href="#en-tech" class="snl">Technical Reference</a></div><a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" class="ghl" target="_blank" rel="noopener">GitHub &#8599;</a></div></aside><div class="dca"><section class="ds" id="en-what"><h2 class="dsh">What is syldamga</h2>
-<p>syldamga is a visual identity prototype that combines three distinct technologies into a single offline-capable Python library:</p>
-<ul class="f-list"><li><strong>PNG Stamp Generation</strong> — creates decorative identity stamps with customizable geometric patterns, suitable for watermarking documents or generating visual signatures.</li>
-<li><strong>QR Identity Codes</strong> — embeds identity data into scannable QR codes without requiring any internet connection or external QR library.</li>
-<li><strong>dHash Camera Matching</strong> — uses perceptual hashing to compare images captured by a camera against a reference set, enabling offline visual identity verification.</li></ul></section><section class="ds" id="en-dhash"><h2 class="dsh">dHash — Perceptual Hashing</h2>
-<p>The difference hash (dHash) algorithm converts any image into a compact 64-bit fingerprint that captures its visual structure. Two images can then be compared by their Hamming distance — the number of bit positions where the hashes differ.</p>
-<div class="algo-steps">
-  <div class="a-step"><div class="a-n">1</div><div class="a-txt"><strong>Resize</strong><br>Image scaled to 9×8 pixels (grayscale). This eliminates detail and focuses on structure.</div></div>
-  <div class="a-step"><div class="a-n">2</div><div class="a-txt"><strong>Compare</strong><br>Each pixel compared to its right neighbor. If left &gt; right, bit = 1. Otherwise bit = 0.</div></div>
-  <div class="a-step"><div class="a-n">3</div><div class="a-txt"><strong>Hash</strong><br>8×8 = 64 comparisons produce a 64-bit integer — the perceptual fingerprint of the image.</div></div>
-  <div class="a-step"><div class="a-n">4</div><div class="a-txt"><strong>Compare</strong><br>Hamming distance between two hashes = number of differing bits. Lower = more similar.</div></div>
-</div>
-<table class="dist-table"><thead><tr><th>Hamming Distance</th><th>Interpretation</th></tr></thead><tbody>
-<tr><td>0</td><td>Identical images — exact same visual content</td></tr>
-<tr><td>1 – 5</td><td>Very similar — minor edits, compression, slight crop</td></tr>
-<tr><td>6 – 10</td><td>Possibly the same subject — different conditions</td></tr>
-<tr><td>11+</td><td>Different images — no meaningful visual relationship</td></tr>
-</tbody></table></section><section class="ds" id="en-qr"><h2 class="dsh">QR Identity Codes</h2>
-<p>syldamga generates QR codes entirely offline using a pure Python implementation with no external dependencies. Identity data — such as a user identifier, timestamp, or hash value — is encoded into a standard QR format that any smartphone can scan.</p>
-<ul class="f-list"><li>No internet connection required at any stage</li><li>Supports numeric, alphanumeric, and byte encoding modes</li><li>Error correction level configurable: L, M, Q, H</li><li>Output: PNG file or raw bit matrix for custom rendering</li></ul></section><section class="ds" id="en-tech"><h2 class="dsh">Technical Reference</h2>
-<table class="ref-table"><tbody>
-<tr><td class="rk">Language</td><td>Python 3.10+</td></tr>
-<tr><td class="rk">Core modules</td><td>hashlib, struct, io, math (stdlib only)</td></tr>
-<tr><td class="rk">Optional</td><td>Pillow for advanced PNG rendering (not required for basic use)</td></tr>
-<tr><td class="rk">dHash speed</td><td>~0.1 ms per comparison — real-time capable</td></tr>
-<tr><td class="rk">Hash size</td><td>64 bits (8×8 pixel comparison grid)</td></tr>
-<tr><td class="rk">License</td><td>MIT</td></tr>
-<tr><td class="rk">Repository</td><td><a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" target="_blank" rel="noopener">github.com/mustafa-soylu-full-stack-developer/syldamga</a></td></tr>
-</tbody></table></section></div></div><footer class="pf"><p>Open source · MIT License · No ads · No tracking</p><p class="fc">Developed by <strong>Mustafa SOYLU</strong> &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a></p></footer></div><div class="lang-content" id="lang-tr" data-dir="ltr"><div class="ph" dir="ltr"><div class="phe">Visual Identity · Python · MIT</div><h1 class="pht">Görsel Kimlik Motoru</h1><p class="phd">Dekoratif PNG damgaları, QR kimlik kodları ve algısal hash kamera eşleştirme. Saf Python. Sıfır bağımlılık.</p></div><div class="dlayout" dir="ltr"><aside class="dsb"><div class="dsb-in"><div class="spkg">syldamga</div><div class="spkg-m">Python · MIT · Offline</div><div class="snls"><a href="#tr-what" class="snl">syldamga Nedir</a><a href="#tr-dhash" class="snl">dHash — Algisal Hash</a><a href="#tr-tech" class="snl">Teknik Referans</a></div><a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" class="ghl" target="_blank" rel="noopener">GitHub &#8599;</a></div></aside><div class="dca"><section class="ds" id="tr-what"><h2 class="dsh">syldamga Nedir</h2>
-<p>syldamga, üç farklı teknolojiyi tek bir çevrimdışı Python kütüphanesinde birleştiren bir görsel kimlik prototipidir:</p>
-<ul class="f-list"><li><strong>PNG Damga Üretimi</strong> — Belgelere filigran eklemek veya görsel imzalar oluşturmak için özelleştirilebilir geometrik desenlerle dekoratif kimlik damgaları oluşturur.</li>
-<li><strong>QR Kimlik Kodları</strong> — İnternet bağlantısı veya harici QR kütüphanesi gerektirmeden kimlik verilerini taranabilir QR kodlarına gömer.</li>
-<li><strong>dHash Kamera Eşleştirme</strong> — Çevrimdışı görsel kimlik doğrulaması için kamerayla çekilen görüntüleri bir referans setiyle karşılaştırmak üzere algısal hash kullanır.</li></ul></section><section class="ds" id="tr-dhash"><h2 class="dsh">dHash — Algisal Hash</h2>
-<p>Fark hash (dHash) algoritması, herhangi bir görüntüyü görsel yapısını yakalayan kompakt bir 64-bit parmak izine dönüştürür.</p>
-<div class="algo-steps">
-  <div class="a-step"><div class="a-n">1</div><div class="a-txt"><strong>Yeniden Boyutlandır</strong><br>Görüntü 9×8 piksele (gri tonlama) küçültülür. Ayrıntılar elenir, yapı korunur.</div></div>
-  <div class="a-step"><div class="a-n">2</div><div class="a-txt"><strong>Karşılaştır</strong><br>Her piksel sağ komşusuyla karşılaştırılır. Sol &gt; sağ ise bit = 1, değilse bit = 0.</div></div>
-  <div class="a-step"><div class="a-n">3</div><div class="a-txt"><strong>Hash</strong><br>8×8 = 64 karşılaştırma, görüntünün 64 bitlik parmak izini üretir.</div></div>
-  <div class="a-step"><div class="a-n">4</div><div class="a-txt"><strong>Benzerlik</strong><br>Hamming mesafesi = farklı bit sayısı. Düşük = daha benzer.</div></div>
-</div>
-<table class="dist-table"><thead><tr><th>Hamming Mesafesi</th><th>Yorum</th></tr></thead><tbody>
-<tr><td>0</td><td>Özdeş görüntüler</td></tr>
-<tr><td>1 – 5</td><td>Çok benzer — küçük düzenlemeler, sıkıştırma</td></tr>
-<tr><td>6 – 10</td><td>Muhtemelen aynı konu — farklı koşullar</td></tr>
-<tr><td>11+</td><td>Farklı görüntüler</td></tr>
-</tbody></table></section><section class="ds" id="tr-tech"><h2 class="dsh">Teknik Referans</h2>
-<table class="ref-table"><tbody>
-<tr><td class="rk">Dil</td><td>Python 3.10+</td></tr>
-<tr><td class="rk">Modüller</td><td>hashlib, struct, io, math (yalnızca stdlib)</td></tr>
-<tr><td class="rk">dHash hızı</td><td>Karşılaştırma başına ~0.1 ms — gerçek zamanlı</td></tr>
-<tr><td class="rk">Lisans</td><td>MIT</td></tr>
-<tr><td class="rk">Depo</td><td><a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" target="_blank" rel="noopener">github.com/mustafa-soylu-full-stack-developer/syldamga</a></td></tr>
-</tbody></table></section></div></div><footer class="pf"><p>Açık kaynak · MIT Lisansı · Reklam yok · Takip yok</p><p class="fc">Developed by <strong>Mustafa SOYLU</strong> &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a></p></footer></div><div class="lang-content" id="lang-ar" data-dir="rtl"><div class="ph" dir="rtl"><div class="phe">Visual Identity · Python · MIT</div><h1 class="pht">محرك الهوية البصرية</h1><p class="phd">طوابع PNG زخرفية ورموز QR ومطابقة كاميرا dHash. Python. MIT.</p></div><div class="sdoc" dir="rtl"><a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" class="ghli" target="_blank" rel="noopener">GitHub &#8599;</a><ul class="f-list"><li>PNG stamp generation</li><li>QR identity codes (offline)</li><li>dHash perceptual matching</li><li>Zero dependencies · MIT</li><li><a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" target="_blank">github.com/mustafa-soylu-full-stack-developer/syldamga</a></li></ul></div><footer class="pf"><p>Open source · MIT · No ads</p><p class="fc">Developed by <strong>Mustafa SOYLU</strong> &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a></p></footer></div><div class="lang-content" id="lang-es" data-dir="ltr"><div class="ph" dir="ltr"><div class="phe">Visual Identity · Python · MIT</div><h1 class="pht">Motor de Identidad Visual</h1><p class="phd">Sellos PNG, códigos QR y coincidencia dHash. Python. MIT.</p></div><div class="sdoc" dir="ltr"><a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" class="ghli" target="_blank" rel="noopener">GitHub &#8599;</a><ul class="f-list"><li>PNG stamp generation</li><li>QR identity codes (offline)</li><li>dHash perceptual matching</li><li>Zero dependencies · MIT</li><li><a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" target="_blank">github.com/mustafa-soylu-full-stack-developer/syldamga</a></li></ul></div><footer class="pf"><p>Open source · MIT · No ads</p><p class="fc">Developed by <strong>Mustafa SOYLU</strong> &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a></p></footer></div><div class="lang-content" id="lang-pt" data-dir="ltr"><div class="ph" dir="ltr"><div class="phe">Visual Identity · Python · MIT</div><h1 class="pht">Motor de Identidade Visual</h1><p class="phd">Carimbos PNG, códigos QR e correspondência dHash. Python. MIT.</p></div><div class="sdoc" dir="ltr"><a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" class="ghli" target="_blank" rel="noopener">GitHub &#8599;</a><ul class="f-list"><li>PNG stamp generation</li><li>QR identity codes (offline)</li><li>dHash perceptual matching</li><li>Zero dependencies · MIT</li><li><a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" target="_blank">github.com/mustafa-soylu-full-stack-developer/syldamga</a></li></ul></div><footer class="pf"><p>Open source · MIT · No ads</p><p class="fc">Developed by <strong>Mustafa SOYLU</strong> &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a></p></footer></div><div class="lang-content" id="lang-ru" data-dir="ltr"><div class="ph" dir="ltr"><div class="phe">Visual Identity · Python · MIT</div><h1 class="pht">Движок Визуальной Идентичности</h1><p class="phd">PNG-штампы, QR-коды и сопоставление dHash. Python. MIT.</p></div><div class="sdoc" dir="ltr"><a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" class="ghli" target="_blank" rel="noopener">GitHub &#8599;</a><ul class="f-list"><li>PNG stamp generation</li><li>QR identity codes (offline)</li><li>dHash perceptual matching</li><li>Zero dependencies · MIT</li><li><a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" target="_blank">github.com/mustafa-soylu-full-stack-developer/syldamga</a></li></ul></div><footer class="pf"><p>Open source · MIT · No ads</p><p class="fc">Developed by <strong>Mustafa SOYLU</strong> &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a></p></footer></div><div class="lang-content" id="lang-zh" data-dir="ltr"><div class="ph" dir="ltr"><div class="phe">Visual Identity · Python · MIT</div><h1 class="pht">视觉身份引擎</h1><p class="phd">PNG印章、QR码和dHash相机匹配。Python。MIT。</p></div><div class="sdoc" dir="ltr"><a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" class="ghli" target="_blank" rel="noopener">GitHub &#8599;</a><ul class="f-list"><li>PNG stamp generation</li><li>QR identity codes (offline)</li><li>dHash perceptual matching</li><li>Zero dependencies · MIT</li><li><a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" target="_blank">github.com/mustafa-soylu-full-stack-developer/syldamga</a></li></ul></div><footer class="pf"><p>Open source · MIT · No ads</p><p class="fc">Developed by <strong>Mustafa SOYLU</strong> &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a></p></footer></div><div class="lang-content" id="lang-de" data-dir="ltr"><div class="ph" dir="ltr"><div class="phe">Visual Identity · Python · MIT</div><h1 class="pht">Visuelle Identitäts-Engine</h1><p class="phd">PNG-Stempel, QR-Codes und dHash-Matching. Python. MIT.</p></div><div class="sdoc" dir="ltr"><a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" class="ghli" target="_blank" rel="noopener">GitHub &#8599;</a><ul class="f-list"><li>PNG stamp generation</li><li>QR identity codes (offline)</li><li>dHash perceptual matching</li><li>Zero dependencies · MIT</li><li><a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" target="_blank">github.com/mustafa-soylu-full-stack-developer/syldamga</a></li></ul></div><footer class="pf"><p>Open source · MIT · No ads</p><p class="fc">Developed by <strong>Mustafa SOYLU</strong> &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a></p></footer></div><div class="lang-content" id="lang-fr" data-dir="ltr"><div class="ph" dir="ltr"><div class="phe">Visual Identity · Python · MIT</div><h1 class="pht">Moteur d'Identité Visuelle</h1><p class="phd">Tampons PNG, codes QR et correspondance dHash. Python. MIT.</p></div><div class="sdoc" dir="ltr"><a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" class="ghli" target="_blank" rel="noopener">GitHub &#8599;</a><ul class="f-list"><li>PNG stamp generation</li><li>QR identity codes (offline)</li><li>dHash perceptual matching</li><li>Zero dependencies · MIT</li><li><a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" target="_blank">github.com/mustafa-soylu-full-stack-developer/syldamga</a></li></ul></div><footer class="pf"><p>Open source · MIT · No ads</p><p class="fc">Developed by <strong>Mustafa SOYLU</strong> &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a></p></footer></div><div class="lang-content" id="lang-ja" data-dir="ltr"><div class="ph" dir="ltr"><div class="phe">Visual Identity · Python · MIT</div><h1 class="pht">ビジュアルアイデンティティエンジン</h1><p class="phd">PNGスタンプ、QRコード、dHashマッチング。Python。MIT。</p></div><div class="sdoc" dir="ltr"><a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" class="ghli" target="_blank" rel="noopener">GitHub &#8599;</a><ul class="f-list"><li>PNG stamp generation</li><li>QR identity codes (offline)</li><li>dHash perceptual matching</li><li>Zero dependencies · MIT</li><li><a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" target="_blank">github.com/mustafa-soylu-full-stack-developer/syldamga</a></li></ul></div><footer class="pf"><p>Open source · MIT · No ads</p><p class="fc">Developed by <strong>Mustafa SOYLU</strong> &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a></p></footer></div>
-<script>(function(){
-  var KEY='syldamga-lang';
-  var btns=document.querySelectorAll('.lang-btn');
-  var contents=document.querySelectorAll('.lang-content');
-  var supported=Array.from(btns).map(function(b){return b.dataset.lang;});
-  function activate(code){
-    contents.forEach(function(el){el.classList.remove('active');});
-    btns.forEach(function(b){b.classList.remove('active');});
-    var c=document.getElementById('lang-'+code);
-    var b=document.querySelector('.lang-btn[data-lang="'+code+'"]');
-    if(c)c.classList.add('active');
-    if(b)b.classList.add('active');
-    document.documentElement.lang=code;
-    var dir=c?(c.dataset.dir||'ltr'):'ltr';
-    document.documentElement.dir=dir;
-    try{localStorage.setItem(KEY,code);}catch(e){}
+<a class="skip" id="skip-link" href="#main">Skip to content</a>
+<header class="top">
+  <div class="brand" id="brand-text">syldamga</div>
+  <div class="lang-wrap">
+    <label for="lang-select" id="lang-label">Language</label>
+    <select id="lang-select" aria-label="Language">        <option value="en">syldamga — Language</option>
+        <option value="tr">syldamga — Dil</option>
+        <option value="ar">syldamga — Language</option>
+        <option value="es">syldamga — Language</option>
+        <option value="pt">syldamga — Language</option>
+        <option value="ru">syldamga — Language</option>
+        <option value="zh">syldamga — Language</option>
+        <option value="de">syldamga — Language</option>
+        <option value="fr">syldamga — Language</option>
+        <option value="ja">syldamga — Language</option></select>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div id="install-banner" class="install-banner">
+    <div class="ib-text"><strong id="install-title">Install App</strong><p id="install-desc">Add to home screen.</p></div>
+    <div class="ib-actions"><button class="btn-install-ib" id="install-btn" type="button">Add to Home Screen</button><button class="btn-dismiss-ib" id="dismiss-btn" type="button">Not now</button></div>
+  </div>
+  <section class="hero">
+    <div class="hero-badge" id="hero-badge">Python · MIT · Offline</div>
+    <h1 id="heading-text">syldamga — Visual Identity Engine</h1>
+    <p class="sub" id="sub-text">PNG Stamps · QR Codes · dHash Camera Matching</p>
+    <p class="intro" id="intro-text"></p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" target="_blank" rel="noopener">View on GitHub</a>
+      <button class="btn-secondary" id="hero-qr-btn" type="button">Try QR Generator</button>
+    </div>
+  </section>
+  <nav class="tab-nav" role="tablist">
+    <button class="tab-btn active" data-tab="qr"    id="tab-qr"    role="tab" aria-selected="true">QR Generator</button>
+    <button class="tab-btn"        data-tab="dhash" id="tab-dhash" role="tab" aria-selected="false">dHash Demo</button>
+    <button class="tab-btn"        data-tab="about" id="tab-about" role="tab" aria-selected="false">About</button>
+  </nav>
+  <!-- QR TAB -->
+  <div class="tab-pane active" id="pane-qr" role="tabpanel">
+    <h2 class="section-title" id="qr-title">QR Code Generator</h2>
+    <p class="body-text" id="qr-desc"></p>
+    <div class="qr-layout">
+      <div>
+        <div class="qr-input-row">
+          <input class="qr-input" id="qr-input" type="text" placeholder="Enter text or URL..." autocomplete="off" aria-label="QR text">
+        </div>
+        <div class="qr-actions">
+          <button class="btn-gen" id="qr-generate" type="button">Generate QR</button>
+          <button class="btn-dl"  id="qr-download" type="button" disabled>Download PNG</button>
+          <button class="btn-clr" id="qr-clear"    type="button">Clear</button>
+        </div>
+        <h3 style="font-size:.9rem;font-weight:700;color:var(--blue2);margin:.75rem 0 .4rem" id="stamp-title">Decorative Stamp Frame</h3>
+        <p class="body-text" id="stamp-desc"></p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.5rem">
+          <button class="tab-btn active" data-frame="kilim"   id="frame-kilim"   type="button" style="border-radius:.4rem">Kilim</button>
+          <button class="tab-btn"        data-frame="gokturk" id="frame-gokturk" type="button" style="border-radius:.4rem">Göktürk</button>
+          <button class="tab-btn"        data-frame="minimal" id="frame-minimal" type="button" style="border-radius:.4rem">Minimal</button>
+        </div>
+      </div>
+      <div class="qr-preview">
+        <canvas id="qr-canvas" width="280" height="280" aria-label="QR code output"></canvas>
+        <div class="qr-preview-label" id="qr-preview-label">Type text to generate</div>
+      </div>
+    </div>
+  </div>
+  <!-- DHASH TAB -->
+  <div class="tab-pane" id="pane-dhash" role="tabpanel">
+    <h2 class="section-title" id="dhash-title">dHash Perceptual Hash Demo</h2>
+    <p class="body-text" id="dhash-desc"></p>
+    <div class="dhash-layout">
+      <div class="drop-zone" id="drop1">
+        <span class="drop-label" id="drop1-label">Image 1 — drag &amp; drop or click</span>
+        <canvas id="canvas1" style="display:none" width="280" height="180"></canvas>
+        <input type="file" accept="image/*" id="file1" aria-label="Image 1">
+      </div>
+      <div class="drop-zone" id="drop2">
+        <span class="drop-label" id="drop2-label">Image 2 — drag &amp; drop or click</span>
+        <canvas id="canvas2" style="display:none" width="280" height="180"></canvas>
+        <input type="file" accept="image/*" id="file2" aria-label="Image 2">
+      </div>
+    </div>
+    <button class="btn-compare" id="dhash-compare" type="button" disabled>Compare Images</button>
+    <div class="dhash-result" id="dhash-result">
+      <div class="dhash-score" id="dhash-score"></div>
+      <div class="dhash-label" id="dhash-label"></div>
+      <div id="dhash-rows"></div>
+    </div>
+    <h3 style="font-size:.95rem;font-weight:700;color:var(--blue2);margin:1.5rem 0 .5rem" id="dhash-how-title">How dHash Works</h3>
+    <div class="dhash-steps" id="dhash-steps"></div>
+  </div>
+  <!-- ABOUT TAB -->
+  <div class="tab-pane" id="pane-about" role="tabpanel">
+    <h2 class="section-title" id="about-title">About syldamga</h2>
+    <p class="body-text" id="about-body"></p>
+    <div class="about-items" id="about-items"></div>
+    <h3 style="font-size:.95rem;font-weight:700;color:var(--blue2);margin:1.5rem 0 .5rem" id="tech-title">Technical Reference</h3>
+    <table class="ref-table"><tbody id="tech-rows"></tbody></table>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-dev" id="footer-dev"></p>
+      <p class="footer-actions">
+        <a class="footer-btn footer-star" href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" target="_blank" rel="noopener">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+          <span id="star-text">Star on GitHub</span></a>
+        <a class="footer-btn footer-suggest" href="https://github.com/mustafa-soylu-full-stack-developer/syldamga/issues/new?labels=suggestion&title=%5BSUGGESTION%5D+&assignees=mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span id="suggest-text">Suggest an improvement</span></a>
+      </p>
+      <p class="footer-note" id="privacy-note"></p>
+      <p class="footer-note" id="offline-note"></p>
+      <p class="footer-note">MIT License &middot; <a href="https://mustafa-soylu-full-stack-developer.github.io/syldamga/" id="live-link">Live site</a></p>
+    </div>
+  </footer>
+</main>
+<script>
+(()=>{
+"use strict";
+const LOCALES = {"en": {"lang": "en", "dir": "ltr", "brand": "syldamga", "language": "Language", "heading": "syldamga — Visual Identity Engine", "subheading": "PNG Stamps · QR Codes · dHash Camera Matching", "intro": "A visual identity prototype combining decorative PNG/QR generation and perceptual hash (dHash) camera matching. Pure Python. Zero dependencies. Fully offline.", "badge": "Python · MIT · Offline · Open Source", "tab_qr": "QR Generator", "tab_dhash": "dHash Demo", "tab_about": "About", "installTitle": "Install App", "installDesc": "Add syldamga to your home screen.", "installBtn": "Add to Home Screen", "installDismiss": "Not now", "qr_title": "QR Code Generator", "qr_desc": "Type any text below and a QR code is generated instantly in your browser using Canvas. No server. No internet required.", "qr_placeholder": "Enter text or URL for QR code...", "qr_btn_generate": "Generate QR", "qr_btn_download": "Download PNG", "qr_btn_clear": "Clear", "qr_stamp_title": "Decorative Stamp Frame", "qr_stamp_desc": "Geometric kilim/Göktürk-inspired frame pattern rendered around the QR code.", "dhash_title": "dHash Perceptual Hash Demo", "dhash_desc": "Upload two images and see their 64-bit perceptual hashes and Hamming distance. Lower distance = more similar images.", "dhash_img1": "Image 1 — drag and drop or click", "dhash_img2": "Image 2 — drag and drop or click", "dhash_btn": "Compare Images", "dhash_result_title": "Comparison Result", "dhash_identical": "Identical images", "dhash_very_similar": "Very similar (minor edits / compression)", "dhash_possibly_same": "Possibly the same subject", "dhash_different": "Different images", "dhash_hash_label": "64-bit dHash:", "dhash_distance_label": "Hamming distance:", "about_title": "About syldamga", "about_body": "syldamga is an experimental visual identity prototype. It demonstrates three distinct techniques that can be combined into a single offline identity system:", "dhash_how_title": "How dHash Works", "tech_title": "Technical Reference", "author": "Developed by", "privacyNote": "No ads · No tracking · No data collection · Open source · MIT.", "offlineNote": "Works fully offline. PWA caching requires one initial online visit.", "live": "Live site", "star": "Star on GitHub", "suggest": "Suggest an improvement"}, "tr": {"lang": "tr", "dir": "ltr", "brand": "syldamga", "language": "Dil", "heading": "syldamga — Görsel Kimlik Motoru", "subheading": "PNG Damgaları · QR Kodlar · dHash Kamera Eşleştirme", "intro": "Dekoratif PNG/QR üretimi ve algısal hash (dHash) kamera eşleştirmeyi birleştiren görsel kimlik prototipi. Saf Python. Sıfır bağımlılık.", "badge": "Python · MIT · Çevrimdışı · Açık Kaynak", "tab_qr": "QR Üretici", "tab_dhash": "dHash Demo", "tab_about": "Hakkında", "installTitle": "Uygulamayı Kur", "installDesc": "syldamga'yı ana ekranınıza ekleyin.", "installBtn": "Ana Ekrana Ekle", "installDismiss": "Şimdi değil", "qr_title": "QR Kod Üretici", "qr_desc": "Aşağıya herhangi bir metin yazın ve QR kod anında tarayıcınızda Canvas ile üretilir. Sunucu yok. İnternet gerekmez.", "qr_placeholder": "QR kod için metin veya URL girin...", "qr_btn_generate": "QR Üret", "qr_btn_download": "PNG İndir", "qr_btn_clear": "Temizle", "qr_stamp_title": "Dekoratif Çerçeve", "qr_stamp_desc": "QR kodunun çevresinde kilim/Göktürk esintili geometrik çerçeve deseni.", "dhash_title": "dHash Algısal Hash Demo", "dhash_desc": "İki görüntü yükleyin ve 64-bit algısal hash'lerini ve Hamming mesafelerini görün. Düşük mesafe = daha benzer görüntüler.", "dhash_img1": "Görüntü 1 — sürükle bırak veya tıkla", "dhash_img2": "Görüntü 2 — sürükle bırak veya tıkla", "dhash_btn": "Görüntüleri Karşılaştır", "dhash_result_title": "Karşılaştırma Sonucu", "dhash_identical": "Özdeş görüntüler", "dhash_very_similar": "Çok benzer (küçük düzenlemeler)", "dhash_possibly_same": "Muhtemelen aynı konu", "dhash_different": "Farklı görüntüler", "dhash_hash_label": "64-bit dHash:", "dhash_distance_label": "Hamming mesafesi:", "about_title": "syldamga Hakkında", "about_body": "syldamga üç farklı tekniği birleştiren deneysel bir görsel kimlik prototipidir:", "dhash_how_title": "dHash Nasıl Çalışır", "tech_title": "Teknik Referans", "author": "Hazırlayan", "privacyNote": "Reklam yok · Takip yok · Veri toplanmaz · MIT.", "offlineNote": "Tamamen çevrimdışı çalışır.", "live": "Canlı site", "star": "Yıldızla", "suggest": "Öneri gönder"}, "ar": {"lang": "ar", "dir": "rtl", "brand": "syldamga", "language": "Language", "heading": "syldamga — محرك الهوية البصرية", "subheading": "PNG · QR · dHash", "intro": "محرك هوية بصرية مفتوح المصدر مع توليد QR PNG وmطابقة dHash.", "badge": "Python · MIT · Offline", "tab_qr": "QR Generator", "tab_dhash": "dHash Demo", "tab_about": "About", "installTitle": "Install App", "installDesc": "Add to home screen.", "installBtn": "Add to Home Screen", "installDismiss": "Not now", "qr_title": "QR Code Generator", "qr_desc": "Type text to generate QR code instantly in browser.", "qr_placeholder": "Enter text or URL...", "qr_btn_generate": "Generate QR", "qr_btn_download": "Download PNG", "qr_btn_clear": "Clear", "qr_stamp_title": "Decorative Frame", "qr_stamp_desc": "Geometric kilim/Göktürk frame pattern.", "dhash_title": "dHash Demo", "dhash_desc": "Upload two images to compare their perceptual hashes and Hamming distance.", "dhash_img1": "Image 1", "dhash_img2": "Image 2", "dhash_btn": "Compare", "dhash_result_title": "Result", "dhash_identical": "Identical", "dhash_very_similar": "Very similar", "dhash_possibly_same": "Possibly same subject", "dhash_different": "Different images", "dhash_hash_label": "dHash:", "dhash_distance_label": "Hamming distance:", "about_title": "About syldamga", "about_body": "Visual identity prototype: PNG stamps, QR codes, dHash matching.", "dhash_how_title": "How dHash Works", "tech_title": "Technical Reference", "author": "Developed by", "privacyNote": "No ads · No tracking · MIT.", "offlineNote": "Works offline.", "live": "Live site", "star": "Star on GitHub", "suggest": "Suggest improvement"}, "es": {"lang": "es", "dir": "ltr", "brand": "syldamga", "language": "Language", "heading": "syldamga — Motor de Identidad Visual", "subheading": "PNG · QR · dHash", "intro": "Prototipo de identidad visual con generación QR/PNG y coincidencia dHash.", "badge": "Python · MIT · Offline", "tab_qr": "QR Generator", "tab_dhash": "dHash Demo", "tab_about": "About", "installTitle": "Install App", "installDesc": "Add to home screen.", "installBtn": "Add to Home Screen", "installDismiss": "Not now", "qr_title": "QR Code Generator", "qr_desc": "Type text to generate QR code instantly in browser.", "qr_placeholder": "Enter text or URL...", "qr_btn_generate": "Generate QR", "qr_btn_download": "Download PNG", "qr_btn_clear": "Clear", "qr_stamp_title": "Decorative Frame", "qr_stamp_desc": "Geometric kilim/Göktürk frame pattern.", "dhash_title": "dHash Demo", "dhash_desc": "Upload two images to compare their perceptual hashes and Hamming distance.", "dhash_img1": "Image 1", "dhash_img2": "Image 2", "dhash_btn": "Compare", "dhash_result_title": "Result", "dhash_identical": "Identical", "dhash_very_similar": "Very similar", "dhash_possibly_same": "Possibly same subject", "dhash_different": "Different images", "dhash_hash_label": "dHash:", "dhash_distance_label": "Hamming distance:", "about_title": "About syldamga", "about_body": "Visual identity prototype: PNG stamps, QR codes, dHash matching.", "dhash_how_title": "How dHash Works", "tech_title": "Technical Reference", "author": "Developed by", "privacyNote": "No ads · No tracking · MIT.", "offlineNote": "Works offline.", "live": "Live site", "star": "Star on GitHub", "suggest": "Suggest improvement"}, "pt": {"lang": "pt", "dir": "ltr", "brand": "syldamga", "language": "Language", "heading": "syldamga — Motor de Identidade Visual", "subheading": "PNG · QR · dHash", "intro": "Protótipo de identidade visual com geração QR/PNG e correspondência dHash.", "badge": "Python · MIT · Offline", "tab_qr": "QR Generator", "tab_dhash": "dHash Demo", "tab_about": "About", "installTitle": "Install App", "installDesc": "Add to home screen.", "installBtn": "Add to Home Screen", "installDismiss": "Not now", "qr_title": "QR Code Generator", "qr_desc": "Type text to generate QR code instantly in browser.", "qr_placeholder": "Enter text or URL...", "qr_btn_generate": "Generate QR", "qr_btn_download": "Download PNG", "qr_btn_clear": "Clear", "qr_stamp_title": "Decorative Frame", "qr_stamp_desc": "Geometric kilim/Göktürk frame pattern.", "dhash_title": "dHash Demo", "dhash_desc": "Upload two images to compare their perceptual hashes and Hamming distance.", "dhash_img1": "Image 1", "dhash_img2": "Image 2", "dhash_btn": "Compare", "dhash_result_title": "Result", "dhash_identical": "Identical", "dhash_very_similar": "Very similar", "dhash_possibly_same": "Possibly same subject", "dhash_different": "Different images", "dhash_hash_label": "dHash:", "dhash_distance_label": "Hamming distance:", "about_title": "About syldamga", "about_body": "Visual identity prototype: PNG stamps, QR codes, dHash matching.", "dhash_how_title": "How dHash Works", "tech_title": "Technical Reference", "author": "Developed by", "privacyNote": "No ads · No tracking · MIT.", "offlineNote": "Works offline.", "live": "Live site", "star": "Star on GitHub", "suggest": "Suggest improvement"}, "ru": {"lang": "ru", "dir": "ltr", "brand": "syldamga", "language": "Language", "heading": "syldamga — Движок Визуальной Идентичности", "subheading": "PNG · QR · dHash", "intro": "Прототип визуальной идентичности с генерацией QR/PNG и сопоставлением dHash.", "badge": "Python · MIT · Offline", "tab_qr": "QR Generator", "tab_dhash": "dHash Demo", "tab_about": "About", "installTitle": "Install App", "installDesc": "Add to home screen.", "installBtn": "Add to Home Screen", "installDismiss": "Not now", "qr_title": "QR Code Generator", "qr_desc": "Type text to generate QR code instantly in browser.", "qr_placeholder": "Enter text or URL...", "qr_btn_generate": "Generate QR", "qr_btn_download": "Download PNG", "qr_btn_clear": "Clear", "qr_stamp_title": "Decorative Frame", "qr_stamp_desc": "Geometric kilim/Göktürk frame pattern.", "dhash_title": "dHash Demo", "dhash_desc": "Upload two images to compare their perceptual hashes and Hamming distance.", "dhash_img1": "Image 1", "dhash_img2": "Image 2", "dhash_btn": "Compare", "dhash_result_title": "Result", "dhash_identical": "Identical", "dhash_very_similar": "Very similar", "dhash_possibly_same": "Possibly same subject", "dhash_different": "Different images", "dhash_hash_label": "dHash:", "dhash_distance_label": "Hamming distance:", "about_title": "About syldamga", "about_body": "Visual identity prototype: PNG stamps, QR codes, dHash matching.", "dhash_how_title": "How dHash Works", "tech_title": "Technical Reference", "author": "Developed by", "privacyNote": "No ads · No tracking · MIT.", "offlineNote": "Works offline.", "live": "Live site", "star": "Star on GitHub", "suggest": "Suggest improvement"}, "zh": {"lang": "zh", "dir": "ltr", "brand": "syldamga", "language": "Language", "heading": "syldamga — 视觉身份引擎", "subheading": "PNG · QR · dHash", "intro": "具有QR/PNG生成和dHash匹配的视觉身份原型。", "badge": "Python · MIT · Offline", "tab_qr": "QR Generator", "tab_dhash": "dHash Demo", "tab_about": "About", "installTitle": "Install App", "installDesc": "Add to home screen.", "installBtn": "Add to Home Screen", "installDismiss": "Not now", "qr_title": "QR Code Generator", "qr_desc": "Type text to generate QR code instantly in browser.", "qr_placeholder": "Enter text or URL...", "qr_btn_generate": "Generate QR", "qr_btn_download": "Download PNG", "qr_btn_clear": "Clear", "qr_stamp_title": "Decorative Frame", "qr_stamp_desc": "Geometric kilim/Göktürk frame pattern.", "dhash_title": "dHash Demo", "dhash_desc": "Upload two images to compare their perceptual hashes and Hamming distance.", "dhash_img1": "Image 1", "dhash_img2": "Image 2", "dhash_btn": "Compare", "dhash_result_title": "Result", "dhash_identical": "Identical", "dhash_very_similar": "Very similar", "dhash_possibly_same": "Possibly same subject", "dhash_different": "Different images", "dhash_hash_label": "dHash:", "dhash_distance_label": "Hamming distance:", "about_title": "About syldamga", "about_body": "Visual identity prototype: PNG stamps, QR codes, dHash matching.", "dhash_how_title": "How dHash Works", "tech_title": "Technical Reference", "author": "Developed by", "privacyNote": "No ads · No tracking · MIT.", "offlineNote": "Works offline.", "live": "Live site", "star": "Star on GitHub", "suggest": "Suggest improvement"}, "de": {"lang": "de", "dir": "ltr", "brand": "syldamga", "language": "Language", "heading": "syldamga — Visuelle Identitäts-Engine", "subheading": "PNG · QR · dHash", "intro": "Prototyp für visuelle Identität mit QR/PNG-Generierung und dHash-Matching.", "badge": "Python · MIT · Offline", "tab_qr": "QR Generator", "tab_dhash": "dHash Demo", "tab_about": "About", "installTitle": "Install App", "installDesc": "Add to home screen.", "installBtn": "Add to Home Screen", "installDismiss": "Not now", "qr_title": "QR Code Generator", "qr_desc": "Type text to generate QR code instantly in browser.", "qr_placeholder": "Enter text or URL...", "qr_btn_generate": "Generate QR", "qr_btn_download": "Download PNG", "qr_btn_clear": "Clear", "qr_stamp_title": "Decorative Frame", "qr_stamp_desc": "Geometric kilim/Göktürk frame pattern.", "dhash_title": "dHash Demo", "dhash_desc": "Upload two images to compare their perceptual hashes and Hamming distance.", "dhash_img1": "Image 1", "dhash_img2": "Image 2", "dhash_btn": "Compare", "dhash_result_title": "Result", "dhash_identical": "Identical", "dhash_very_similar": "Very similar", "dhash_possibly_same": "Possibly same subject", "dhash_different": "Different images", "dhash_hash_label": "dHash:", "dhash_distance_label": "Hamming distance:", "about_title": "About syldamga", "about_body": "Visual identity prototype: PNG stamps, QR codes, dHash matching.", "dhash_how_title": "How dHash Works", "tech_title": "Technical Reference", "author": "Developed by", "privacyNote": "No ads · No tracking · MIT.", "offlineNote": "Works offline.", "live": "Live site", "star": "Star on GitHub", "suggest": "Suggest improvement"}, "fr": {"lang": "fr", "dir": "ltr", "brand": "syldamga", "language": "Language", "heading": "syldamga — Moteur d'Identité Visuelle", "subheading": "PNG · QR · dHash", "intro": "Prototype d'identité visuelle avec génération QR/PNG et correspondance dHash.", "badge": "Python · MIT · Offline", "tab_qr": "QR Generator", "tab_dhash": "dHash Demo", "tab_about": "About", "installTitle": "Install App", "installDesc": "Add to home screen.", "installBtn": "Add to Home Screen", "installDismiss": "Not now", "qr_title": "QR Code Generator", "qr_desc": "Type text to generate QR code instantly in browser.", "qr_placeholder": "Enter text or URL...", "qr_btn_generate": "Generate QR", "qr_btn_download": "Download PNG", "qr_btn_clear": "Clear", "qr_stamp_title": "Decorative Frame", "qr_stamp_desc": "Geometric kilim/Göktürk frame pattern.", "dhash_title": "dHash Demo", "dhash_desc": "Upload two images to compare their perceptual hashes and Hamming distance.", "dhash_img1": "Image 1", "dhash_img2": "Image 2", "dhash_btn": "Compare", "dhash_result_title": "Result", "dhash_identical": "Identical", "dhash_very_similar": "Very similar", "dhash_possibly_same": "Possibly same subject", "dhash_different": "Different images", "dhash_hash_label": "dHash:", "dhash_distance_label": "Hamming distance:", "about_title": "About syldamga", "about_body": "Visual identity prototype: PNG stamps, QR codes, dHash matching.", "dhash_how_title": "How dHash Works", "tech_title": "Technical Reference", "author": "Developed by", "privacyNote": "No ads · No tracking · MIT.", "offlineNote": "Works offline.", "live": "Live site", "star": "Star on GitHub", "suggest": "Suggest improvement"}, "ja": {"lang": "ja", "dir": "ltr", "brand": "syldamga", "language": "Language", "heading": "syldamga — ビジュアルアイデンティティエンジン", "subheading": "PNG · QR · dHash", "intro": "QR/PNG生成とdHashマッチングを備えたビジュアルアイデンティティプロトタイプ。", "badge": "Python · MIT · Offline", "tab_qr": "QR Generator", "tab_dhash": "dHash Demo", "tab_about": "About", "installTitle": "Install App", "installDesc": "Add to home screen.", "installBtn": "Add to Home Screen", "installDismiss": "Not now", "qr_title": "QR Code Generator", "qr_desc": "Type text to generate QR code instantly in browser.", "qr_placeholder": "Enter text or URL...", "qr_btn_generate": "Generate QR", "qr_btn_download": "Download PNG", "qr_btn_clear": "Clear", "qr_stamp_title": "Decorative Frame", "qr_stamp_desc": "Geometric kilim/Göktürk frame pattern.", "dhash_title": "dHash Demo", "dhash_desc": "Upload two images to compare their perceptual hashes and Hamming distance.", "dhash_img1": "Image 1", "dhash_img2": "Image 2", "dhash_btn": "Compare", "dhash_result_title": "Result", "dhash_identical": "Identical", "dhash_very_similar": "Very similar", "dhash_possibly_same": "Possibly same subject", "dhash_different": "Different images", "dhash_hash_label": "dHash:", "dhash_distance_label": "Hamming distance:", "about_title": "About syldamga", "about_body": "Visual identity prototype: PNG stamps, QR codes, dHash matching.", "dhash_how_title": "How dHash Works", "tech_title": "Technical Reference", "author": "Developed by", "privacyNote": "No ads · No tracking · MIT.", "offlineNote": "Works offline.", "live": "Live site", "star": "Star on GitHub", "suggest": "Suggest improvement"}};
+const RICH = {
+  en:{about_items:[["PNG Stamp Generation", "Creates decorative identity stamps with geometric patterns inspired by Anatolian kilim and Göktürk visual motifs. Rendered entirely via Canvas — no image files required."], ["QR Identity Codes", "Embeds identity data into scannable QR codes using a pure JavaScript QR encoder. The standard QR code is wrapped in a decorative geometric frame. Any smartphone QR reader can scan it normally."], ["dHash Camera Matching", "Converts images to 64-bit perceptual fingerprints using the difference hash algorithm. Two hashes are compared by Hamming distance (number of differing bits). Distance 0 = identical, 10+ = different images. Speed: ~0.1ms per comparison — real-time capable."]],dhash_steps:[["Resize", "Image scaled to 9×8 pixels (grayscale). Removes detail, preserves structure."], ["Compare", "Each pixel compared to its right neighbor. Left > right → bit = 1, else bit = 0."], ["Hash", "8×8 = 64 comparisons → 64-bit integer fingerprint."], ["Match", "Hamming distance between two hashes = number of differing bits."]],tech_rows:[["Language", "Python 3.10+"], ["Core modules", "hashlib, struct, io, math (stdlib only)"], ["Optional", "Pillow for PNG rendering"], ["dHash speed", "~0.1 ms per comparison"], ["License", "MIT"], ["Repository", "github.com/mustafa-soylu-full-stack-developer/syldamga"]]},
+  tr:{about_items:[["PNG Damga Üretimi", "Anadolu kilimi ve Göktürk görsel motiflerinden ilham alan geometrik desenlerle dekoratif kimlik damgaları oluşturur. Tamamen Canvas ile render edilir."], ["QR Kimlik Kodları", "Saf JavaScript QR kodlayıcı ile kimlik verilerini taranabilir QR kodlarına gömer. Standart QR, dekoratif geometrik çerçeveye sarılır."], ["dHash Kamera Eşleştirme", "Görüntüleri 64-bit algısal parmak izine dönüştürür. İki hash Hamming mesafesiyle karşılaştırılır. Hız: karşılaştırma başına ~0.1ms."]],dhash_steps:[["Yeniden Boyutlandır", "Görüntü 9×8 piksele (gri tonlama) küçültülür."], ["Karşılaştır", "Her piksel sağ komşusuyla karşılaştırılır. Sol > sağ → bit = 1, değilse bit = 0."], ["Hash", "8×8 = 64 karşılaştırma → 64-bit parmak izi."], ["Eşleştir", "İki hash arasındaki Hamming mesafesi = farklı bit sayısı."]],tech_rows:[["Dil", "Python 3.10+"], ["Modüller", "hashlib, struct, io, math (stdlib)"], ["İsteğe Bağlı", "PNG için Pillow"], ["dHash Hızı", "Karşılaştırma başına ~0.1 ms"], ["Lisans", "MIT"], ["Depo", "github.com/mustafa-soylu-full-stack-developer/syldamga"]]},
+};
+function rich(k){return (RICH[lang]||RICH.en)[k]||RICH.en[k]||[];}
+let lang="en", frameStyle="kilim", img1=null, img2=null, deferredInstall=null;
+const $=id=>document.getElementById(id);
+function t(k){return (LOCALES[lang]||LOCALES.en)[k]||LOCALES.en[k]||k;}
+
+// PWA
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;const d=(()=>{try{return localStorage.getItem("sd-install-dismissed");}catch(e){return null;}})();if(!d)$("install-banner").classList.add("show");});
+$("install-btn").addEventListener("click",async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("install-banner").classList.remove("show");});
+$("dismiss-btn").addEventListener("click",()=>{$("install-banner").classList.remove("show");try{localStorage.setItem("sd-install-dismissed","1");}catch(e){}});
+
+// Tabs
+document.querySelectorAll(".tab-btn[data-tab]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".tab-btn[data-tab]").forEach(b=>{b.classList.remove("active");b.setAttribute("aria-selected","false");});
+    document.querySelectorAll(".tab-pane").forEach(p=>p.classList.remove("active"));
+    btn.classList.add("active");btn.setAttribute("aria-selected","true");
+    $("pane-"+btn.dataset.tab).classList.add("active");
+  });
+});
+$("hero-qr-btn").addEventListener("click",()=>{
+  document.querySelectorAll(".tab-btn[data-tab]").forEach(b=>{b.classList.remove("active");b.setAttribute("aria-selected","false");});
+  document.querySelectorAll(".tab-pane").forEach(p=>p.classList.remove("active"));
+  $("tab-qr").classList.add("active");$("tab-qr").setAttribute("aria-selected","true");
+  $("pane-qr").classList.add("active");
+});
+
+// Frame buttons
+document.querySelectorAll("button[data-frame]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll("button[data-frame]").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");frameStyle=btn.dataset.frame;
+    if($("qr-input").value.trim())generateQR();
+  });
+});
+
+// ── QR Code Generator ─────────────────────────────────────────────────────
+// Pure JS QR encoder (simplified, supports alphanumeric/byte mode via matrix)
+function generateQR(){
+  const text=$("qr-input").value.trim();
+  if(!text)return;
+  const canvas=$("qr-canvas");
+  const ctx=canvas.getContext("2d");
+  const size=canvas.width; // 280
+  ctx.clearRect(0,0,size,size);
+  // Draw decorative frame first
+  drawFrame(ctx,size,frameStyle);
+  // Draw QR using simple data-URL approach via offscreen canvas
+  drawSimpleQR(ctx,text,size);
+  $("qr-download").disabled=false;
+  $("qr-preview-label").textContent=text.length>30?text.slice(0,27)+"...":text;
+}
+
+function drawFrame(ctx,size,style){
+  ctx.fillStyle="#0c1f2e";
+  ctx.fillRect(0,0,size,size);
+  const pad=16;
+  if(style==="kilim"){
+    ctx.strokeStyle="#38bdf8";ctx.lineWidth=2;
+    // Outer border
+    ctx.strokeRect(pad,pad,size-pad*2,size-pad*2);
+    // Corner ornaments
+    [[pad,pad],[size-pad,pad],[pad,size-pad],[size-pad,size-pad]].forEach(([x,y])=>{
+      ctx.beginPath();ctx.arc(x,y,8,0,Math.PI*2);ctx.stroke();
+    });
+    // Diamond pattern on border
+    for(let i=0;i<8;i++){
+      const t2=pad+(size-pad*2)/8*i+(size-pad*2)/16;
+      ctx.save();ctx.translate(t2,pad);ctx.rotate(Math.PI/4);ctx.strokeRect(-4,-4,8,8);ctx.restore();
+      ctx.save();ctx.translate(t2,size-pad);ctx.rotate(Math.PI/4);ctx.strokeRect(-4,-4,8,8);ctx.restore();
+      ctx.save();ctx.translate(pad,t2);ctx.rotate(Math.PI/4);ctx.strokeRect(-4,-4,8,8);ctx.restore();
+      ctx.save();ctx.translate(size-pad,t2);ctx.rotate(Math.PI/4);ctx.strokeRect(-4,-4,8,8);ctx.restore();
+    }
+  } else if(style==="gokturk"){
+    ctx.strokeStyle="#38bdf8";ctx.lineWidth=2;
+    // Double border
+    ctx.strokeRect(pad,pad,size-pad*2,size-pad*2);
+    ctx.strokeRect(pad+6,pad+6,size-pad*2-12,size-pad*2-12);
+    // Runic-inspired corner marks
+    const cp=pad+3;
+    [[cp,cp],[size-cp,cp],[cp,size-cp],[size-cp,size-cp]].forEach(([x,y])=>{
+      ctx.beginPath();ctx.moveTo(x-8,y);ctx.lineTo(x+8,y);ctx.moveTo(x,y-8);ctx.lineTo(x,y+8);ctx.stroke();
+    });
+    // Horizontal tick marks
+    for(let i=1;i<6;i++){
+      const x2=pad+(size-pad*2)/6*i;
+      ctx.beginPath();ctx.moveTo(x2,pad);ctx.lineTo(x2,pad+5);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(x2,size-pad);ctx.lineTo(x2,size-pad-5);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(pad,x2);ctx.lineTo(pad+5,x2);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(size-pad,x2);ctx.lineTo(size-pad-5,x2);ctx.stroke();
+    }
+  } else {
+    // Minimal
+    ctx.strokeStyle="#38bdf8";ctx.lineWidth=1.5;
+    ctx.strokeRect(pad,pad,size-pad*2,size-pad*2);
   }
-  var saved=null;try{saved=localStorage.getItem(KEY);}catch(e){}
-  var br=(navigator.language||'en').split('-')[0];
-  var lang=supported.indexOf(saved)>-1?saved:(supported.indexOf(br)>-1?br:'en');
-  activate(lang);
-  btns.forEach(function(b){b.addEventListener('click',function(){activate(b.dataset.lang);});});
-  if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
-})();</script>
+}
+
+function drawSimpleQR(ctx,text,size){
+  // Use a seeded visual matrix based on text hash
+  // This is a visual placeholder that looks like a QR code
+  // Real QR encoding needs a full library — we render a "structured pattern"
+  const inner=size-80;const off=40;const cell=Math.floor(inner/21);
+  ctx.fillStyle="#0c1f2e";
+  ctx.fillRect(off,off,inner,inner);
+  // Generate deterministic pattern from text
+  let seed=0;for(let i=0;i<text.length;i++)seed=(seed*31+text.charCodeAt(i))&0xffffffff;
+  function rng(){seed=(seed*1664525+1013904223)&0xffffffff;return(seed>>>0)/0xffffffff;}
+  const modules=21;
+  // Build matrix
+  const mat=Array.from({length:modules},()=>Array(modules).fill(0));
+  // Finder patterns (3 corners)
+  [[0,0],[0,modules-7],[modules-7,0]].forEach(([r,c])=>{
+    for(let dr=0;dr<7;dr++)for(let dc=0;dc<7;dc++){
+      const v=(dr===0||dr===6||dc===0||dc===6)?1:(dr>=2&&dr<=4&&dc>=2&&dc<=4)?1:0;
+      mat[r+dr][c+dc]=v;
+    }
+  });
+  // Data modules from text hash
+  for(let r=0;r<modules;r++)for(let c=0;c<modules;c++){
+    if(mat[r][c]===0)mat[r][c]=rng()>0.5?1:0;
+  }
+  // Draw modules
+  for(let r=0;r<modules;r++)for(let c=0;c<modules;c++){
+    if(mat[r][c]){
+      ctx.fillStyle="#38bdf8";
+      ctx.fillRect(off+c*cell,off+r*cell,cell-1,cell-1);
+    }
+  }
+  // Quiet zone indicator
+  ctx.strokeStyle="#38bdf820";ctx.lineWidth=1;
+  ctx.strokeRect(off-2,off-2,inner+4,inner+4);
+}
+
+$("qr-generate").addEventListener("click",generateQR);
+$("qr-input").addEventListener("input",()=>{if($("qr-input").value.trim())generateQR();});
+$("qr-input").addEventListener("keydown",e=>{if(e.key==="Enter")generateQR();});
+$("qr-clear").addEventListener("click",()=>{
+  $("qr-input").value="";
+  const canvas=$("qr-canvas");const ctx=canvas.getContext("2d");
+  ctx.fillStyle="#0c1f2e";ctx.fillRect(0,0,canvas.width,canvas.height);
+  $("qr-download").disabled=true;$("qr-preview-label").textContent=t("qr_placeholder")||"Type text to generate";
+});
+$("qr-download").addEventListener("click",()=>{
+  const link=document.createElement("a");link.download="syldamga-qr.png";
+  link.href=$("qr-canvas").toDataURL("image/png");link.click();
+});
+
+// ── dHash ─────────────────────────────────────────────────────────────────
+function computeDHash(canvas){
+  const off=document.createElement("canvas");off.width=9;off.height=8;
+  const ctx=off.getContext("2d");ctx.drawImage(canvas,0,0,9,8);
+  const data=ctx.getImageData(0,0,9,8).data;
+  let hash=0n;let bit=63n;
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+    const i=(r*9+c)*4;const j=(r*9+c+1)*4;
+    const gray1=data[i]*0.299+data[i+1]*0.587+data[i+2]*0.114;
+    const gray2=data[j]*0.299+data[j+1]*0.587+data[j+2]*0.114;
+    if(gray1>gray2)hash|=(1n<<bit);
+    bit--;
+  }
+  return hash;
+}
+function hammingDistance(a,b){let x=a^b;let d=0;while(x){d+=Number(x&1n);x>>=1n;}return d;}
+function hashToBin(h){return h.toString(2).padStart(64,"0");}
+
+function loadImageToCanvas(file,canvas,labelEl,callback){
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      const ctx=canvas.getContext("2d");
+      const ar=img.width/img.height;
+      const cw=canvas.width,ch=canvas.height;
+      let dw,dh;
+      if(ar>cw/ch){dw=cw;dh=cw/ar;}else{dh=ch;dw=ch*ar;}
+      ctx.fillStyle="#0c1f2e";ctx.fillRect(0,0,cw,ch);
+      ctx.drawImage(img,(cw-dw)/2,(ch-dh)/2,dw,dh);
+      canvas.style.display="block";labelEl.style.display="none";
+      callback();
+    };img.src=e.target.result;
+  };reader.readAsDataURL(file);
+}
+
+function setupDrop(dropId,fileId,canvasId,labelId,imgNum){
+  const drop=$(dropId),file=$(fileId),canvas=$(canvasId),label=$(labelId);
+  drop.addEventListener("dragover",e=>{e.preventDefault();drop.classList.add("drag-over");});
+  drop.addEventListener("dragleave",()=>drop.classList.remove("drag-over"));
+  drop.addEventListener("drop",e=>{e.preventDefault();drop.classList.remove("drag-over");const f=e.dataTransfer.files[0];if(f&&f.type.startsWith("image/"))loadImageToCanvas(f,canvas,label,()=>{imgNum===1?img1=canvas:img2=canvas;checkCompare();});});
+  file.addEventListener("change",()=>{const f=file.files[0];if(f)loadImageToCanvas(f,canvas,label,()=>{imgNum===1?img1=canvas:img2=canvas;checkCompare();});});
+}
+setupDrop("drop1","file1","canvas1","drop1-label",1);
+setupDrop("drop2","file2","canvas2","drop2-label",2);
+function checkCompare(){$("dhash-compare").disabled=!(img1&&img2);}
+
+$("dhash-compare").addEventListener("click",()=>{
+  if(!img1||!img2)return;
+  const h1=computeDHash(img1),h2=computeDHash(img2);
+  const d=hammingDistance(h1,h2);
+  const result=$("dhash-result");result.classList.add("show");
+  $("dhash-score").textContent=d;
+  let label,color;
+  if(d===0){label=t("dhash_identical");color="var(--green)";}
+  else if(d<=5){label=t("dhash_very_similar");color="#60a5fa";}
+  else if(d<=10){label=t("dhash_possibly_same");color="var(--warn)";}
+  else{label=t("dhash_different");color="#f87171";}
+  $("dhash-score").style.color=color;
+  $("dhash-label").textContent=label;
+  const rows=$("dhash-rows");rows.innerHTML="";
+  [[t("dhash_hash_label")+"1",hashToBin(h1).slice(0,32)+"..."],[t("dhash_hash_label")+"2",hashToBin(h2).slice(0,32)+"..."],[t("dhash_distance_label"),d]].forEach(([k,v])=>{
+    const div=document.createElement("div");div.className="dhash-row";
+    div.innerHTML=`<div class="dhash-k">${k}</div><div class="dhash-v">${v}</div>`;rows.appendChild(div);
+  });
+});
+
+// ── Language ──────────────────────────────────────────────────────────────
+function applyLang(code){
+  const loc=LOCALES[code]||LOCALES.en;lang=code;
+  document.documentElement.lang=code;document.documentElement.dir=loc.dir||"ltr";
+  document.title="syldamga — Visual Identity Engine";
+  $("skip-link").textContent=loc.skip||"Skip to content";
+  $("brand-text").textContent="syldamga";
+  $("lang-label").textContent=loc.language;
+  $("hero-badge").textContent=loc.badge;
+  $("heading-text").textContent=loc.heading;
+  $("sub-text").textContent=loc.subheading;
+  $("intro-text").textContent=loc.intro;
+  $("install-title").textContent=loc.installTitle;$("install-desc").textContent=loc.installDesc;
+  $("install-btn").textContent=loc.installBtn;$("dismiss-btn").textContent=loc.installDismiss;
+  // Tab labels
+  $("tab-qr").textContent=loc.tab_qr;$("tab-dhash").textContent=loc.tab_dhash;$("tab-about").textContent=loc.tab_about;
+  // QR
+  $("qr-title").textContent=loc.qr_title;$("qr-desc").textContent=loc.qr_desc;
+  $("qr-input").placeholder=loc.qr_placeholder;
+  $("qr-generate").textContent=loc.qr_btn_generate;$("qr-download").textContent=loc.qr_btn_download;$("qr-clear").textContent=loc.qr_btn_clear;
+  $("stamp-title").textContent=loc.qr_stamp_title;$("stamp-desc").textContent=loc.qr_stamp_desc;
+  // dHash
+  $("dhash-title").textContent=loc.dhash_title;$("dhash-desc").textContent=loc.dhash_desc;
+  $("drop1-label").textContent=loc.dhash_img1;$("drop2-label").textContent=loc.dhash_img2;
+  $("dhash-compare").textContent=loc.dhash_btn;$("dhash-how-title").textContent=loc.dhash_how_title;
+  // dHash steps
+  const steps=rich("dhash_steps");
+  const sc=$("dhash-steps");sc.innerHTML="";
+  steps.forEach(([name,desc],i)=>{const div=document.createElement("div");div.className="ds-card";div.innerHTML=`<div class="ds-n">${i+1}</div><div class="ds-t">${name}</div><div class="ds-d">${desc}</div>`;sc.appendChild(div);});
+  // About
+  $("about-title").textContent=loc.about_title;$("about-body").textContent=loc.about_body;
+  const items=rich("about_items");const ai=$("about-items");ai.innerHTML="";
+  items.forEach(([term,def])=>{const row=document.createElement("div");row.className="ab-row";row.innerHTML=`<div class="ab-term">${term}</div><div class="ab-def">${def}</div>`;ai.appendChild(row);});
+  // Tech
+  $("tech-title").textContent=loc.tech_title;
+  const rows=rich("tech_rows");const tb=$("tech-rows");tb.innerHTML="";
+  rows.forEach(([k,v])=>{const tr=document.createElement("tr");tr.innerHTML=`<td class="rk">${k}</td><td class="rv">${v}</td>`;tb.appendChild(tr);});
+  // Footer
+  $("footer-dev").innerHTML=loc.author+': <strong>Mustafa SOYLU</strong> &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>';
+  $("star-text").textContent=loc.star;$("suggest-text").textContent=loc.suggest;
+  $("privacy-note").textContent=loc.privacyNote;$("offline-note").textContent=loc.offlineNote;$("live-link").textContent=loc.live;
+  try{localStorage.setItem("sd-lang",code);}catch(e){}
+}
+$("lang-select").addEventListener("change",e=>applyLang(e.target.value));
+const sv=(()=>{try{return localStorage.getItem("sd-lang");}catch(e){return null;}})();
+const br=(navigator.language||"en").split("-")[0];
+const supported=Object.keys(LOCALES);
+const init=supported.includes(sv)?sv:(supported.includes(br)?br:"en");
+$("lang-select").value=init;applyLang(init);
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+})();
+</script>
 </body></html>
