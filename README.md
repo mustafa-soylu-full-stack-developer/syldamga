@@ -2,21 +2,33 @@
 
 > PNG Stamps · QR Identity · dHash Camera Matching · Python · MIT
 
+Visual identity prototype with decorative PNG/QR generation and perceptual hash matching.
+
 ## Live Site
 
 **[mustafa-soylu-full-stack-developer.github.io/syldamga](https://mustafa-soylu-full-stack-developer.github.io/syldamga/)**
 
 ## Features
 
-- PNG decorative stamp generation
-- QR code identity embedding (offline)
-- dHash perceptual image matching (~0.1ms/comparison)
-- Zero external dependencies — Python stdlib only
-- MIT License
+| Feature | Description |
+|---------|-------------|
+| QR Generator | Canvas-based QR code generator — works in browser, no server |
+| Decorative Frames | Kilim / Göktürk / Minimal geometric frame patterns around QR |
+| dHash Demo | Upload 2 images → see 64-bit hashes + Hamming distance |
+| Offline | 100% offline PWA |
 
-## Languages
+## dHash Algorithm
 
-English · Turkce · Arabic · Espanol · Portugues · Russian · Chinese · Deutsch · Francais · Japanese
+```
+Image → Resize 9×8 grayscale → Compare adjacent pixels → 64-bit hash → Hamming distance
+```
+
+| Distance | Meaning |
+|----------|---------|
+| 0 | Identical |
+| 1-5 | Very similar |
+| 6-10 | Possibly same subject |
+| 11+ | Different |
 
 ## Developer
 
