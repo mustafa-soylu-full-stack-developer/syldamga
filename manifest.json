@@ -1,7 +1,7 @@
 {
-  "name": "syldamga",
+  "name": "syldamga — Visual Identity Engine",
   "short_name": "syldamga",
-  "description": "Visual identity engine: PNG stamps, QR codes, dHash matching. Python. MIT.",
+  "description": "syldamga — decorative QR/PNG visual identity and dHash camera matching. Python. MIT.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
@@ -14,7 +14,7 @@
   ],
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23071624'/%3E%3Crect x='120' y='120' width='272' height='272' rx='8' fill='none' stroke='%2338bdf8' stroke-width='20'/%3E%3Ctext x='256' y='295' font-family='Arial Black' font-size='140' font-weight='900' text-anchor='middle' fill='%2338bdf8'%3EQR%3C/text%3E%3C/svg%3E",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23071624'/%3E%3Crect x='120' y='120' width='272' height='272' fill='none' stroke='%2338bdf8' stroke-width='20'/%3E%3Ctext x='256' y='295' font-family='Arial' font-size='140' font-weight='900' text-anchor='middle' fill='%2338bdf8'%3EQR%3C/text%3E%3C/svg%3E",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
