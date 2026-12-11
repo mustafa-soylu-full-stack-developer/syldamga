@@ -1,0 +1,4 @@
+# LSB Steganografi ornegi
+# Gorsel icine gizli mesaj gom
+YAZDIR("Stegografi: gizli mesaj gömülüyor");
+YAZDIR("LSB yöntemi: piksel başına 1 bit");
