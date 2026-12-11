@@ -1,83 +1,43 @@
-# 🔳 SylDamga — QR Code, Orkhon Transliteration & Steganography
+# 🔳 SylDamga v2 — Görsel İçine Gizle, Yüzle Aç
 
-[![License](https://img.shields.io/badge/license-MIT-green)](#) [![Python](https://img.shields.io/badge/python-3.11%2B-blue)](#) [![PWA](https://img.shields.io/badge/PWA-ready-purple)](#)
+[![License](https://img.shields.io/badge/license-MIT-green)](#{})
+[![Python](https://img.shields.io/badge/python-3.11%2B-blue)](#{})
+[![PWA](https://img.shields.io/badge/PWA-ready-purple)](#{})
 
-> **[🌐 Canlı Site / Live Site](https://mustafa-soylu-full-stack-developer.github.io/syldamga/)** · [GitHub](https://github.com/mustafa-soylu-full-stack-developer/syldamga) · [Issues](https://github.com/mustafa-soylu-full-stack-developer/syldamga/issues)
+> **[🌐 Canlı Site](https://mustafa-soylu-full-stack-developer.github.io/syldamga/)** · [GitHub](https://github.com/mustafa-soylu-full-stack-developer/syldamga)
 
----
+## Bu Ne İşe Yarar?
 
-## Türkçe
+Normal bir aile fotoğrafının, ürün görselinin ya da vesikalığın içine
+**gizli mesaj, link veya telefon numarası** gömin. Görsel dışarıdan
+sıradan görünür — içindeki sırı yalnızca şifreyi bilen açabilir.
+İsteğe bağlı olarak **yüz tanıma** ile kilitleyebilirsiniz.
 
-QR kod üretimi, Orhun (Eski Türkçe) transliterasyon, LSB steganografi ve URL güvenlik doğrulama aracı.
+## Özellikler
 
-### Özellikler
+- **LSB Steganografi**: piksel başına 1-2 bit gizleme, görsel fark yok
+- **AES-256-GCM Şifreleme**: gizlenmeden önce veri şifrelenir
+- **Çift Katmanlı Koruma**: iki ayrı şifre, iki katman AES
+- **Yüz Tanıma**: Face API.js ile gerçek zamanlı doğrulama
+- **Profil Sistemi**: her görsel için ayrı ayar
+- **dHash Parmak İzi**: telif hakkı / orijinallik tespiti
+- **Genişletilebilir**: `register_codec()` ile özel algoritma
 
-- QR kod üretimi (hata düzeltme seviyeleri L/M/Q/H)
-- Orhun alfabesi (MS 7. yüzyıl) Unicode transliterasyon
-- LSB steganografi: PNG görüntülere metin gömme
-- URL güvenlik denetimi: zararlı protokol engeli
-- Dijital imza ve görsel parmak izi (dHash)
-- SYL ekosisteminin güvenlik katmanı
-
-### Kurulum / Kullanım
+## Kurulum
 
 ```bash
-pip install -r requirements.txt
-from syl.syldamga import generate_qr_png, transliterate_old_turkic
+pip install Pillow cryptography
+from syl.syldamga_v2 import SylDamgaV2, DamgaPaketi
+
+motor = SylDamgaV2()
+paket = DamgaPaketi(mesaj="Gizli!", link="https://example.com")
+motor.gom("foto.png", paket, sifre="Gizli123!", cikti="damgali.png")
+paket2 = motor.cikart("damgali.png", sifre="Gizli123!")
+print(paket2.mesaj)
 ```
 
 ---
-
-## English
-
-QR code generation, Orkhon (Old Turkic) transliteration, LSB steganography and URL security validation tool.
-
-### Features
-
-- QR code generation (error correction levels L/M/Q/H)
-- Orkhon script (7th century AD) Unicode transliteration
-- LSB steganography: embed text in PNG images
-- URL security audit: blocks malicious protocols
-- Digital signature and visual fingerprint (dHash)
-- Security layer of the SYL ecosystem
-
-### Quick Start
-
-```bash
-pip install -r requirements.txt
-from syl.syldamga import generate_qr_png, transliterate_old_turkic
-```
-
----
-
-## 📱 PWA — Cihazına Yükle / Install on Device
-
-| Platform | Adımlar |
-|----------|---------|
-| 🤖 Android | Chrome → ⋮ → Ana ekrana ekle |
-| 🍎 iPhone/iPad | Safari → Paylaş ↑ → Ana Ekrana Ekle |
-| 💻 Windows/Mac | Chrome/Edge → ⊕ adres çubuğu → Yükle |
-
-İnternetsiz çalışır · Reklam yok · Veri toplanmaz · MIT lisansı
-
----
-
-## 🤝 Katkı / Contributing
-
-Öneri, hata bildirimi veya katkı için:
-
-- **[💡 Öneri Gönder / Suggest an improvement](https://github.com/mustafa-soylu-full-stack-developer/syldamga/issues/new?template=suggestion.md)**
-- **[🐛 Hata Bildir / Report a bug](https://github.com/mustafa-soylu-full-stack-developer/syldamga/issues/new?template=bug_report.md)**
-- Pull Request: `main` branch'ine gönderin, CI geçmeli
-
----
-
-## 📬 İletişim / Contact
-
-[![GitHub](https://img.shields.io/badge/GitHub-mustafa--soylu--full--stack--developer-black?logo=github)](https://github.com/mustafa-soylu-full-stack-developer)
+[![GitHub](https://img.shields.io/badge/GitHub-mustafa-soylu-full-stack-developer-black?logo=github)](https://github.com/mustafa-soylu-full-stack-developer)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Mustafa%20SOYLU-0077B5?logo=linkedin)](https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/)
-[![X](https://img.shields.io/badge/X-mustafasoylu-black?logo=x)](https://x.com/mustafasoylu)
 
----
-
-<sub>Mustafa SOYLU tarafından insanlık adına ücretsiz geliştirilmiştir. / Developed free of charge by Mustafa SOYLU for the benefit of everyone.</sub>
+<sub>Mustafa SOYLU tarafından insanlık adına ücretsiz. MIT lisansı.</sub>
