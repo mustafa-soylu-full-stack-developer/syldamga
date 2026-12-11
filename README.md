@@ -1,94 +1,83 @@
-# syldamga — Visual Identity Engine
+# 🔳 SylDamga — QR Code, Orkhon Transliteration & Steganography
 
-> PNG Stamps · QR Identity · dHash Camera Matching · Python · MIT
+[![License](https://img.shields.io/badge/license-MIT-green)](#) [![Python](https://img.shields.io/badge/python-3.11%2B-blue)](#) [![PWA](https://img.shields.io/badge/PWA-ready-purple)](#)
 
-Visual identity prototype with decorative PNG/QR generation and perceptual hash matching.
-
-## Live Site
-
-**[mustafa-soylu-full-stack-developer.github.io/syldamga](https://mustafa-soylu-full-stack-developer.github.io/syldamga/)**
-
-## Features
-
-| Feature | Description |
-|---------|-------------|
-| QR Generator | Canvas-based QR code generator — works in browser, no server |
-| Decorative Frames | Kilim / Göktürk / Minimal geometric frame patterns around QR |
-| dHash Demo | Upload 2 images → see 64-bit hashes + Hamming distance |
-| Offline | 100% offline PWA |
-
-## dHash Algorithm
-
-```
-Image → Resize 9×8 grayscale → Compare adjacent pixels → 64-bit hash → Hamming distance
-```
-
-| Distance | Meaning |
-|----------|---------|
-| 0 | Identical |
-| 1-5 | Very similar |
-| 6-10 | Possibly same subject |
-| 11+ | Different |
-
-## Developer
-
-**Mustafa SOYLU**
-[![GitHub](https://img.shields.io/badge/GitHub-mustafa-soylu-full-stack-developer-black?style=flat&logo=github)](https://github.com/mustafa-soylu-full-stack-developer)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Mustafa%20SOYLU-0077B5?style=flat&logo=linkedin)](https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/)
-[![X](https://img.shields.io/badge/X-mustafasoylu-000?style=flat&logo=x)](https://x.com/mustafasoylu)
-
-> Technology should serve people, not exploit them. Free forever.
-
-
-## Available in 10 Languages / 10 Dilde Mevcut
-
-| Language | Live Site |
-|----------|-----------|
-| English | [https://mustafa-soylu-full-stack-developer.github.io/syldamga/](https://mustafa-soylu-full-stack-developer.github.io/syldamga/) |
-| Türkçe | [https://mustafa-soylu-full-stack-developer.github.io/syldamga/](https://mustafa-soylu-full-stack-developer.github.io/syldamga/) |
-| العربية | [https://mustafa-soylu-full-stack-developer.github.io/syldamga/](https://mustafa-soylu-full-stack-developer.github.io/syldamga/) |
-| Español | [https://mustafa-soylu-full-stack-developer.github.io/syldamga/](https://mustafa-soylu-full-stack-developer.github.io/syldamga/) |
-| Português | [https://mustafa-soylu-full-stack-developer.github.io/syldamga/](https://mustafa-soylu-full-stack-developer.github.io/syldamga/) |
-| Русский | [https://mustafa-soylu-full-stack-developer.github.io/syldamga/](https://mustafa-soylu-full-stack-developer.github.io/syldamga/) |
-| 中文 | [https://mustafa-soylu-full-stack-developer.github.io/syldamga/](https://mustafa-soylu-full-stack-developer.github.io/syldamga/) |
-| Deutsch | [https://mustafa-soylu-full-stack-developer.github.io/syldamga/](https://mustafa-soylu-full-stack-developer.github.io/syldamga/) |
-| Français | [https://mustafa-soylu-full-stack-developer.github.io/syldamga/](https://mustafa-soylu-full-stack-developer.github.io/syldamga/) |
-| 日本語 | [https://mustafa-soylu-full-stack-developer.github.io/syldamga/](https://mustafa-soylu-full-stack-developer.github.io/syldamga/) |
-
-The site auto-detects your browser language. Click the language selector to switch manually.
+> **[🌐 Canlı Site / Live Site](https://mustafa-soylu-full-stack-developer.github.io/syldamga/)** · [GitHub](https://github.com/mustafa-soylu-full-stack-developer/syldamga) · [Issues](https://github.com/mustafa-soylu-full-stack-developer/syldamga/issues)
 
 ---
 
-**Türkçe:** Site tarayıcı dilinizi otomatik algılar. Dil değiştirici ile manuel olarak değiştirebilirsiniz.
+## Türkçe
 
-**العربية:** يكتشف الموقع لغة متصفحك تلقائيًا. استخدم محدد اللغة للتغيير يدويًا.
+QR kod üretimi, Orhun (Eski Türkçe) transliterasyon, LSB steganografi ve URL güvenlik doğrulama aracı.
 
-**Español:** El sitio detecta automáticamente el idioma de tu navegador.
+### Özellikler
 
-**Português:** O site detecta automaticamente o idioma do seu navegador.
+- QR kod üretimi (hata düzeltme seviyeleri L/M/Q/H)
+- Orhun alfabesi (MS 7. yüzyıl) Unicode transliterasyon
+- LSB steganografi: PNG görüntülere metin gömme
+- URL güvenlik denetimi: zararlı protokol engeli
+- Dijital imza ve görsel parmak izi (dHash)
+- SYL ekosisteminin güvenlik katmanı
 
-**Русский:** Сайт автоматически определяет язык браузера.
+### Kurulum / Kullanım
 
-**中文:** 网站自动检测您的浏览器语言。
+```bash
+pip install -r requirements.txt
+from syl.syldamga import generate_qr_png, transliterate_old_turkic
+```
 
-**Deutsch:** Die Website erkennt Ihre Browsersprache automatisch.
+---
 
-**Français:** Le site détecte automatiquement la langue de votre navigateur.
+## English
 
-**日本語:** サイトはブラウザの言語を自動的に検出します。
+QR code generation, Orkhon (Old Turkic) transliteration, LSB steganography and URL security validation tool.
 
-## Contribute
+### Features
 
-This project is open to contributions — improvements, translations, corrections, and new ideas are welcome.
+- QR code generation (error correction levels L/M/Q/H)
+- Orkhon script (7th century AD) Unicode transliteration
+- LSB steganography: embed text in PNG images
+- URL security audit: blocks malicious protocols
+- Digital signature and visual fingerprint (dHash)
+- Security layer of the SYL ecosystem
 
-**How it works:**
+### Quick Start
 
-1. Open a contribution proposal via GitHub Issues:
-   [Submit a proposal](https://github.com/mustafa-soylu-full-stack-developer/syldamga/issues/new?labels=contribution&title=%5BCONTRIBUTION%5D+&template=contribution.md&assignees=mustafa-soylu-full-stack-developer)
-2. Describe your idea clearly — what, why, and how
-3. We review and respond
-4. If approved, you can open a pull request
+```bash
+pip install -r requirements.txt
+from syl.syldamga import generate_qr_png, transliterate_old_turkic
+```
 
-All proposals are reviewed by **Mustafa SOYLU** before any changes go live.
+---
 
-> This project is built for humanity. Quality and accuracy matter more than speed.
+## 📱 PWA — Cihazına Yükle / Install on Device
+
+| Platform | Adımlar |
+|----------|---------|
+| 🤖 Android | Chrome → ⋮ → Ana ekrana ekle |
+| 🍎 iPhone/iPad | Safari → Paylaş ↑ → Ana Ekrana Ekle |
+| 💻 Windows/Mac | Chrome/Edge → ⊕ adres çubuğu → Yükle |
+
+İnternetsiz çalışır · Reklam yok · Veri toplanmaz · MIT lisansı
+
+---
+
+## 🤝 Katkı / Contributing
+
+Öneri, hata bildirimi veya katkı için:
+
+- **[💡 Öneri Gönder / Suggest an improvement](https://github.com/mustafa-soylu-full-stack-developer/syldamga/issues/new?template=suggestion.md)**
+- **[🐛 Hata Bildir / Report a bug](https://github.com/mustafa-soylu-full-stack-developer/syldamga/issues/new?template=bug_report.md)**
+- Pull Request: `main` branch'ine gönderin, CI geçmeli
+
+---
+
+## 📬 İletişim / Contact
+
+[![GitHub](https://img.shields.io/badge/GitHub-mustafa--soylu--full--stack--developer-black?logo=github)](https://github.com/mustafa-soylu-full-stack-developer)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Mustafa%20SOYLU-0077B5?logo=linkedin)](https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/)
+[![X](https://img.shields.io/badge/X-mustafasoylu-black?logo=x)](https://x.com/mustafasoylu)
+
+---
+
+<sub>Mustafa SOYLU tarafından insanlık adına ücretsiz geliştirilmiştir. / Developed free of charge by Mustafa SOYLU for the benefit of everyone.</sub>
