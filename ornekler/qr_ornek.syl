@@ -1,0 +1,4 @@
+# SylDamga QR kod uret
+# from syl.syldamga import generate_qr_png
+YAZDIR("QR kod uretiliyor...");
+YAZDIR("URL: https://mustafa-soylu-full-stack-developer.github.io/");
