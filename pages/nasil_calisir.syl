@@ -1,0 +1,26 @@
+SITE_ADI SylDamga — Bu Ne İşe Yarar?
+TEMA damga
+ICON 🔳
+DILLER tr, en
+
+BASLIK SylDamga — Basitçe Anlatım
+
+BOLUM Normal bir fotoğrafın içinde ne gizlenebilir?
+
+LANG_BASLA tr
+METIN Bir aile fotoğrafını, vesikalığı veya ürün görselini paylaşıyorsunuz. Dışarıdan sıradan görünüyor. Ama içinde gizli mesaj, link, telefon numarası var. Sadece şifreyi bilen açabilir. İsteğe bağlı olarak yüzünüzle kilitleyebilirsiniz.
+LANG_BITIS
+
+LANG_BASLA en
+METIN You share a family photo, ID photo or product image. It looks ordinary from the outside. But inside there is a hidden message, link, phone number. Only someone who knows the password can open it. Optionally lock it with your face.
+LANG_BITIS
+
+KART_GRID_BASI
+KART Gizli İletişim | Ürün fotoğrafının içine özel indirim linki göm — sadece alan bilsin | 🤫
+KART Yüz Tanımalı Kilit | Vesikalığınıza mesajı yüzünüzle kilitleyin — başkası açamaz | 🤳
+KART Dijital Telif Hakkı | Fotoğrafınıza görünmez damga — kopyalanırsa orijinali kanıtlarsınız | ©
+KART QR + Gizli Mesaj | QR kod içine Orhun sembollerinde gizli veri — iki katman | 🔳
+KART_GRID_SONU
+
+DUGME 🕵️ Steganografi Demosunu Dene | /syldamga/#demo | primary
+FOOTER
