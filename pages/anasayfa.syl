@@ -1,0 +1,80 @@
+SITE_ADI SylDamga — Dijital Mühür
+TEMA damga
+ICON 🔳
+DILLER tr, en, de, fr, ar, ja
+REPO_URL https://github.com/mustafa-soylu-full-stack-developer/syldamga
+
+NAV_ITEM QR Demo | #qr
+NAV_ITEM Steganografi | #stego
+NAV_ITEM Orhun | #orhun
+NAV_ITEM Güvenlik | #guvenlik
+
+BOLUM_BASI hero
+BASLIK QR, Steganografi & Orhun Alfabesi
+
+LANG_BASLA tr
+METIN Görsel içine gizli mesaj göm. QR kod üret. Orhun (Eski Türkçe) transliterasyon. Web bağlantısı güvenlik denetimi. Çift katmanlı şifre koruması.
+LANG_BITIS
+
+LANG_BASLA en
+METIN Embed hidden messages in images. Generate QR codes. Orkhon (Old Turkic) transliteration. Web link security audit. Two-layer password protection.
+LANG_BITIS
+
+STAT_GRID_BASI
+STAT LSB | Stegografi Yöntemi
+STAT 25×25 | QR Matrix
+STAT 7c. | Orhun Alfabesi
+STAT 🛡 | Güvenli URL
+STAT_GRID_SONU
+
+DUGME 🔳 QR Demo | #qr | primary
+DUGME 🕵️ Steganografi | #stego | secondary
+DUGME ⌨ GitHub | https://github.com/mustafa-soylu-full-stack-developer/syldamga | ghost
+PWA_YUKLE Cihazına Yükle
+
+BOLUM_SONU
+
+BOLUM_BASI stego
+ALT_BASLIK Stegografik Görsel Sistemi
+
+METIN Nasıl çalışır? Her pikselin kırmızı kanalının son biti (LSB) değiştirilir. İnsan gözü ±1 renk farkını göremez. Fakat bit okuyucu gizli mesajı çıkarır.
+
+TABLO Adım | İşlem | Sonuç
+SATIR 1 | Normal görsel yükle | Orijinal piksel verisi
+SATIR 2 | Gizlenecek veriyi hazırla | Mesaj + şifre + link
+SATIR 3 | AES-256-GCM ile şifrele | Şifreli baytlar
+SATIR 4 | LSB yöntemiyle görsele göm | Görünmez değişiklik
+SATIR 5 | PNG olarak kaydet | Gizli mesajlı görsel
+
+UYARI Stegografi tek başına güvenlik sağlamaz. SylSir şifreleme ile birlikte kullanın.
+
+BOLUM_SONU
+
+BOLUM_BASI orhun
+ALT_BASLIK Orhun (Eski Türkçe) Transliterasyon
+
+METIN MS 7-10. yüzyıldan kalma Orhun alfabesi, Türk dilinin bilinen en eski yazı sistemidir. Unicode U+10C00–U+10C4F aralığında tanımlıdır.
+
+KOD # Python kullanımı
+from syl.syldamga import transliterate_old_turkic
+sonuc = transliterate_old_turkic("syl tengri kagan")
+print(sonuc)  # Orhun sembollerinde
+
+BOLUM_SONU
+
+BOLUM_BASI guvenlik
+ALT_BASLIK URL Güvenlik Denetimi
+
+METIN Zararlı bağlantılar otomatik reddedilir.
+
+LISTE
+MADDE javascript:, data:, vbscript: protokolleri → REDDEDİLDİ
+MADDE Kimlik bilgisi içeren URL (user:pass@) → REDDEDİLDİ
+MADDE ftp://, file:// → REDDEDİLDİ
+MADDE https:// → ✓ GEÇERLİ
+MADDE http:// → ⚠ Uyarı (HTTPS önerilir)
+
+BOLUM_SONU
+
+PAYLAS https://mustafa-soylu-full-stack-developer.github.io/syldamga/
+FOOTER
