@@ -1,0 +1,4 @@
+# Orhun transliterasyon
+# from syl.syldamga import transliterate_old_turkic
+YAZDIR("Orhun: MS 7. yuzyil Turk alfabesi");
+YAZDIR("Unicode: U+10C00-U+10C4F");
