@@ -1,18 +1,17 @@
 {
-  "name": "SylDamga v2",
-  "short_name": "SylDamga",
-  "description": "Görsel içine gizli mesaj, link, yüz tanıma — LSB steganografi",
+  "name": "Syldamga",
+  "short_name": "Syldamga",
+  "description": "Syldamga — SYL Ekosistemi",
   "start_url": "/syldamga/",
   "scope": "/syldamga/",
   "display": "standalone",
   "background_color": "#0d0714",
   "theme_color": "#a855f7",
-  "lang": "tr",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230d0714'/%3E%3Ctext y='.9em' font-size='80'%3E🔳%3C/text%3E%3C/svg%3E",
+      "src": "logo.png",
       "sizes": "any",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
