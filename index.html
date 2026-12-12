@@ -3,873 +3,328 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="description" content="SylDamga v2 — Görsel içine gizli mesaj, link, telefon gömün. LSB steganografi, yüz tanıma, QR kod, Orhun transliterasyon. Adım adım animasyon.">
-<meta name="keywords" content="steganografi, LSB, yüz tanıma, QR kod, Orhun, gizli mesaj, SYL, kriptografi">
+<meta name="description" content="SylDamga v2 — Görsel içine gizli mesaj, link, telefon. LSB steganografi, AES-256-GCM, yüz tanıma.">
+<meta name="keywords" content="steganografi, LSB, QR kod, Orhun, gizli mesaj, SYL">
 <meta name="theme-color" content="#a855f7">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>SylDamga v2 — Görsel İçine Gizle, Yüzle Aç</title>
+<title>SylDamga v2 — SYL Ekosistemi</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230d0714'/%3E%3Ctext y='.9em' font-size='80'%3E🔳%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="logo.png">
 <style>
-:root{--bg:#0d0714;--bg2:#140a1e;--bg3:#1c1028;--fg:#ede9f6;--muted:#9d8fbb;
-  --acc:#a855f7;--acc2:#ec4899;--ok:#22c55e;--err:#ef4444;--warn:#f59e0b;--border:#2a1f3d}
+:root{--bg:#0d0714;--bg2:#0f1524;--bg3:#151d30;--fg:#e2e8f0;--muted:#8b9bb4;--acc:#a855f7;--acc2:#ec4899;--ok:#22c55e;--err:#ef4444;--warn:#f59e0b;--border:#1e293b}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
 body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.75}
 code,pre{font-family:'Cascadia Code',Consolas,monospace}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 .container{max-width:1180px;margin:0 auto;padding:0 24px}
-section{padding:72px 0}
-h2{font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:12px;font-weight:700}
-.accent{color:var(--acc)}.sub{color:var(--muted);max-width:720px;margin-bottom:34px;font-size:1.04rem}
-/* topbar */
-.topbar{position:sticky;top:0;z-index:100;background:rgba(13,7,20,.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
-.topbar-inner{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1180px;margin:0 auto;padding:0 24px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;text-decoration:none;color:var(--fg)}
-.brand-ic{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-size:1.1rem}
-nav a{color:var(--muted);text-decoration:none;font-size:.93rem;margin-left:24px;transition:color .2s}
-nav a:hover{color:var(--acc)}
-@media(max-width:860px){nav{display:none}}
+section{padding:68px 0}h2{font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:11px;font-weight:700}
+.accent{color:var(--acc)}.sub{color:var(--muted);max-width:720px;margin-bottom:30px;font-size:1.03rem}
+.topbar{position:sticky;top:0;z-index:100;background:rgba(10,14,23,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;height:62px;max-width:1180px;margin:0 auto;padding:0 24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.1rem;text-decoration:none;color:var(--fg)}
+.brand img{width:32px;height:32px;border-radius:50%;border:2px solid var(--acc)}
+nav.navl a{color:var(--muted);text-decoration:none;font-size:.91rem;margin-left:22px}
+nav.navl a:hover{color:var(--acc)}@media(max-width:860px){nav.navl{display:none}}
 .langwrap{position:relative}
-.langbtn{display:flex;align-items:center;gap:7px;background:var(--bg3);border:1px solid var(--border);color:var(--fg);padding:7px 13px;border-radius:9px;cursor:pointer;font-size:.93rem}
-.langmenu{position:absolute;right:0;top:calc(100% + 6px);background:var(--bg2);border:1px solid var(--border);border-radius:11px;min-width:180px;overflow:hidden;box-shadow:0 12px 36px rgba(0,0,0,.55);display:none;z-index:200}
+.langbtn{display:flex;align-items:center;gap:7px;background:var(--bg3);border:1px solid var(--border);color:var(--fg);padding:7px 12px;border-radius:9px;cursor:pointer;font-size:.91rem}
+.langmenu{position:absolute;right:0;top:calc(100%+6px);background:var(--bg2);border:1px solid var(--border);border-radius:11px;min-width:170px;overflow:hidden;box-shadow:0 12px 36px rgba(0,0,0,.55);display:none;z-index:200}
 .langmenu.open{display:block}
-.langmenu button{display:flex;align-items:center;gap:9px;width:100%;padding:10px 15px;background:none;border:none;color:var(--fg);cursor:pointer;font-size:.93rem;text-align:left}
-.langmenu button:hover{background:var(--bg3)}
-.langmenu button.sel{background:rgba(168,85,247,.12);color:var(--acc)}
-/* hero */
-.hero{padding:100px 0 80px;background:radial-gradient(600px 300px at 20% 30%,rgba(168,85,247,.1),transparent),radial-gradient(500px 300px at 80% 70%,rgba(236,72,153,.08),transparent)}
-.hero h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:800;line-height:1.15;margin-bottom:16px}
+.langmenu button{display:flex;align-items:center;gap:9px;width:100%;padding:10px 14px;background:none;border:none;color:var(--fg);cursor:pointer;font-size:.91rem;text-align:left}
+.langmenu button:hover{background:var(--bg3)}.langmenu button.sel{background:rgba(0,212,255,.1);color:var(--acc)}
+.hero{padding:80px 0 64px;background:radial-gradient(600px 300px at 20% 30%,rgba(0,212,255,.07),transparent)}
+.hero h1{font-size:clamp(1.9rem,5vw,3.1rem);font-weight:800;line-height:1.15;margin-bottom:14px}
 .grad{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:1.1rem;color:var(--muted);margin-bottom:26px;max-width:560px}
-.badge-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px}
-.pill{background:var(--bg3);border:1px solid var(--border);border-radius:99px;padding:4px 13px;font-size:.8rem;color:var(--muted)}
-.btnrow{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:11px;font-weight:600;font-size:.96rem;text-decoration:none;cursor:pointer;border:none;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn-primary{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff}
-.btn-ghost{background:transparent;color:var(--fg);border:1px solid var(--border)}
-.btn-install{background:var(--ok);color:#04140b;display:none}
-.btn-install.show{display:inline-flex}
-/* NE İŞE YARAR */
-.niwy{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:32px;margin:32px 0}
-.niwy-baslik{font-size:1.1rem;font-weight:700;color:var(--acc);margin-bottom:20px;display:flex;align-items:center;gap:10px}
-.niwy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.niwy-kart{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:18px}
-.niwy-kart .nik{font-size:1.6rem;margin-bottom:10px}
-.niwy-kart h4{font-size:.97rem;margin-bottom:7px;color:var(--fg)}
-.niwy-kart p{font-size:.88rem;color:var(--muted);line-height:1.65}
-.niwy-kart code{background:var(--bg2);padding:2px 6px;border-radius:4px;font-size:.8rem;color:var(--acc)}
-/* ANİMASYON */
-.chain{display:flex;align-items:center;gap:0;overflow-x:auto;padding:8px 0;margin:24px 0;flex-wrap:nowrap}
-.chain-step{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:18px 16px;min-width:150px;text-align:center;flex-shrink:0;transition:all .4s;position:relative}
-.chain-step.active{border-color:var(--acc);background:rgba(168,85,247,.12);box-shadow:0 0 24px rgba(168,85,247,.3)}
-.chain-step.done{border-color:var(--ok);background:rgba(34,197,94,.08)}
-.chain-step .sn{width:26px;height:26px;border-radius:50%;background:var(--bg3);color:var(--muted);font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
-.chain-step.active .sn{background:var(--acc);color:#fff}
-.chain-step.done .sn{background:var(--ok);color:#000}
-.chain-step .st{font-size:.82rem;font-weight:700;color:var(--fg);margin-bottom:5px}
-.chain-step .sd{font-size:.72rem;color:var(--muted);line-height:1.4}
-.chain-step .sv{font-size:.68rem;font-family:monospace;color:var(--acc);margin-top:7px;min-height:14px;word-break:break-all}
-.chain-arrow{padding:0 6px;color:var(--acc2);font-size:1.4rem;flex-shrink:0}
-.chain-btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.anim-btn{padding:9px 18px;border-radius:9px;font-weight:700;cursor:pointer;border:none;font-size:.88rem;transition:transform .12s}
-.anim-btn:hover{transform:translateY(-1px)}
-.anim-btn-play{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff}
-.anim-btn-step{background:var(--bg3);border:1px solid var(--border);color:var(--fg)}
-.anim-btn-reset{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);color:var(--err)}
-.anim-status{margin-top:10px;padding:9px 14px;background:var(--bg3);border-radius:9px;font-size:.84rem;color:var(--muted);min-height:36px;border:1px solid var(--border)}
-/* demo */
-.demo-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:20px}
-.demo-head{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--bg3);border-bottom:1px solid var(--border);flex-wrap:wrap;gap:10px}
-.demo-title{font-weight:700;font-size:.95rem}
-.demo-body{padding:22px}
-.field-group{margin-bottom:14px}
-.field-group label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:5px}
-input[type=text],input[type=password],textarea{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--fg);padding:10px 13px;border-radius:9px;font-size:.9rem;outline:none;transition:border-color .2s}
-input:focus,textarea:focus{border-color:var(--acc)}
-.output-area{background:#0a0012;border:1px solid var(--border);border-radius:9px;padding:12px;min-height:50px;font-family:monospace;font-size:.84rem;white-space:pre-wrap;word-break:break-all;color:var(--ok);overflow-x:auto;margin-top:12px}
-.output-area.err{color:var(--err)}.output-area.warn{color:var(--warn)}
-.ab{padding:9px 18px;border-radius:9px;font-weight:600;cursor:pointer;border:none;font-size:.88rem;transition:transform .12s;margin:3px}
-.ab:hover{transform:translateY(-1px)}
-.ab-primary{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff}
-.ab-sec{background:var(--bg3);border:1px solid var(--border);color:var(--fg)}
-/* AYARLAR PANELİ */
-.ayarlar-panel{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;margin-top:16px}
-.ayarlar-panel h3{font-size:1rem;margin-bottom:16px;color:var(--acc)}
-.ayar-satir{display:grid;grid-template-columns:140px 1fr;gap:12px;align-items:center;margin-bottom:12px}
-@media(max-width:600px){.ayar-satir{grid-template-columns:1fr}}
-.ayar-etiket{font-size:.82rem;color:var(--muted)}
-/* YÜZ TANIMA */
-.yuz-kutu{position:relative;background:var(--bg3);border:2px dashed var(--border);border-radius:12px;padding:20px;text-align:center;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
-.yuz-kutu.aktif{border-color:var(--acc);background:rgba(168,85,247,.06)}
-.yuz-kutu.ok{border-color:var(--ok);background:rgba(34,197,94,.06)}
-.yuz-kutu.err{border-color:var(--err);background:rgba(239,68,68,.06)}
-#yuzCanvas{border-radius:8px;max-width:100%}
-/* LSB görsel */
-.pixel-grid{display:grid;grid-template-columns:repeat(16,1fr);gap:1px;width:160px;height:160px;border-radius:8px;overflow:hidden;margin:0 auto}
-.pixel-cell{background:#333;transition:background .2s}
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:24px 0}
-.stat{background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:18px;text-align:center}
-.stat .num{font-size:1.8rem;font-weight:800;color:var(--acc);font-family:monospace}
-.stat .lbl{font-size:.8rem;color:var(--muted);margin-top:3px}
-/* feat */
-.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.feat{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;transition:border-color .2s,transform .2s}
-.feat:hover{border-color:rgba(168,85,247,.35);transform:translateY(-3px)}
-.feat .ic{font-size:1.8rem;margin-bottom:12px}
-.feat h3{font-size:1.05rem;margin-bottom:8px}
-.feat p{color:var(--muted);font-size:.93rem}
-/* share */
-.share-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:7px}
-.share-item{display:flex;align-items:center;justify-content:center;height:50px;background:var(--bg3);border:1px solid var(--border);border-radius:11px;transition:all .15s;text-decoration:none}
+.lead{font-size:1.07rem;color:var(--muted);margin-bottom:24px;max-width:580px}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.pill{background:var(--bg3);border:1px solid var(--border);border-radius:99px;padding:4px 12px;font-size:.79rem;color:var(--muted)}
+.btnrow{display:flex;gap:11px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:11px;font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;border:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px);text-decoration:none}
+.btn-p{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#000}
+.btn-g{background:transparent;color:var(--fg);border:1px solid var(--border)}.btn-g:hover{border-color:var(--acc)}
+.btn-install{background:var(--ok);color:#04140b;display:none}.btn-install.show{display:inline-flex}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:22px 0}
+.stat{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center}
+.stat .num{font-size:1.7rem;font-weight:800;color:var(--acc);font-family:monospace}
+.stat .lbl{font-size:.78rem;color:var(--muted);margin-top:3px}
+.syl-logo-hero{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:28px}
+.syl-logo-hero img{width:110px;height:110px;border-radius:50%;border:3px solid var(--acc);box-shadow:0 0 32px rgba(0,212,255,.3);object-fit:contain;animation:logoPulse 3s ease-in-out infinite}
+@keyframes logoPulse{0%,100%{box-shadow:0 0 32px rgba(0,212,255,.3)}50%{box-shadow:0 0 55px rgba(0,212,255,.55)}}
+.syl-logo-hero .acilim{font-size:.78rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+.niwy{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:26px;margin:24px 0}
+.niwy-title{font-size:.97rem;font-weight:700;color:var(--acc);margin-bottom:16px}
+.niwy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.niwy-kart{background:var(--bg3);border:1px solid var(--border);border-radius:11px;padding:15px}
+.niwy-kart .nik{font-size:1.4rem;margin-bottom:8px}
+.niwy-kart h4{font-size:.91rem;margin-bottom:5px}
+.niwy-kart p{font-size:.84rem;color:var(--muted);line-height:1.6}
+.prog-anim{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:26px;margin:22px 0}
+.prog-anim-title{font-size:.97rem;font-weight:700;margin-bottom:16px;color:var(--acc)}
+.anim-steps{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:14px}
+.anim-step{background:var(--bg3);border:2px solid var(--border);border-radius:11px;padding:13px 14px;min-width:130px;text-align:center;transition:all .4s}
+.anim-step.active{border-color:var(--acc);background:rgba(0,212,255,.08);box-shadow:0 0 18px rgba(0,212,255,.2);animation:stepGlow .6s ease}
+.anim-step.done{border-color:var(--ok);background:rgba(34,197,94,.07)}
+@keyframes stepGlow{0%{transform:scale(.97)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+.anim-step .as-num{width:24px;height:24px;border-radius:50%;background:var(--border);color:var(--muted);font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
+.anim-step.active .as-num{background:var(--acc);color:#000}.anim-step.done .as-num{background:var(--ok);color:#000}
+.anim-step .as-title{font-size:.8rem;font-weight:700;margin-bottom:4px}
+.anim-step .as-val{font-size:.68rem;font-family:monospace;color:var(--acc);min-height:13px;word-break:break-all}
+.anim-ctrl{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.ac-btn{padding:8px 17px;border-radius:9px;font-weight:700;cursor:pointer;border:none;font-size:.85rem;transition:transform .12s}
+.ac-btn:hover{transform:translateY(-1px)}
+.ac-play{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#000}
+.ac-step{background:var(--bg3);border:1px solid var(--border);color:var(--fg)}
+.ac-reset{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:var(--err)}
+.anim-status{margin-top:9px;padding:8px 13px;background:var(--bg3);border-radius:9px;font-size:.82rem;color:var(--muted);min-height:32px;border:1px solid var(--border)}
+.demo-box{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.demo-box-head{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:var(--bg3);border-bottom:1px solid var(--border)}
+.demo-box-title{font-weight:700;font-size:.92rem}
+.demo-box-body{padding:20px}
+.d-field{margin-bottom:12px}.d-field label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:4px}
+.d-input{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--fg);padding:9px 12px;border-radius:8px;font-size:.88rem;outline:none}
+.d-input:focus{border-color:var(--acc)}
+.d-out{background:#050810;border:1px solid var(--border);border-radius:8px;padding:11px;min-height:44px;font-family:monospace;font-size:.82rem;white-space:pre-wrap;word-break:break-all;color:var(--ok);overflow-x:auto;margin-top:10px}
+.d-out.err{color:var(--err)}.d-out.warn{color:var(--warn)}
+.d-btn{padding:8px 17px;border-radius:9px;font-weight:600;cursor:pointer;border:none;font-size:.86rem;transition:transform .12s;margin:3px}
+.d-btn:hover{transform:translateY(-1px)}
+.d-btn-p{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#000}
+.d-btn-s{background:var(--bg3);border:1px solid var(--border);color:var(--fg)}
+.kb{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:14px 0}
+.kb-bar{display:flex;justify-content:space-between;padding:9px 14px;background:var(--bg3);border-bottom:1px solid var(--border);font-size:.78rem;color:var(--muted)}
+.kb-copy{background:none;border:1px solid var(--border);color:var(--muted);border-radius:7px;padding:3px 10px;cursor:pointer;font-size:.75rem}
+.kb-copy:hover{border-color:var(--acc);color:var(--acc)}
+.kb-code{padding:16px;font-size:.85rem;line-height:1.75;overflow-x:auto;color:var(--ok);font-family:monospace}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.feat{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:22px;transition:border-color .2s,transform .2s}
+.feat:hover{border-color:rgba(0,212,255,.35);transform:translateY(-3px)}
+.feat .ic{font-size:1.7rem;margin-bottom:11px}
+.feat h3{font-size:1rem;margin-bottom:7px}
+.feat p{color:var(--muted);font-size:.9rem}
+.share-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:7px}
+.share-item{display:flex;align-items:center;justify-content:center;height:48px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;transition:all .15s;text-decoration:none}
 .share-item:hover{border-color:var(--acc);transform:translateY(-3px)}
-.share-item svg{width:22px;height:22px;fill:var(--muted)}.share-item:hover svg{fill:var(--acc)}
-/* footer */
-footer{border-top:1px solid var(--border);padding:48px 0 36px;background:var(--bg2)}
-.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:36px;margin-bottom:32px}
-@media(max-width:780px){.foot-grid{grid-template-columns:1fr}}
-.foot-col h4{font-size:.93rem;margin-bottom:12px}
-.foot-col a{display:block;color:var(--muted);text-decoration:none;font-size:.88rem;padding:3px 0}
+.share-item svg{width:21px;height:21px;fill:var(--muted)}.share-item:hover svg{fill:var(--acc)}
+.pwa-box{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:26px;text-align:center}
+.dev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin-top:18px;text-align:left}
+.dev-card{background:var(--bg3);border:1px solid var(--border);border-radius:11px;padding:14px}
+.dev-card h4{margin-bottom:7px}
+.dev-card ol{padding-left:16px;color:var(--muted);font-size:.86rem}
+footer{border-top:1px solid var(--border);padding:44px 0 32px;background:var(--bg2)}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;margin-bottom:26px}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+.foot-col h4{font-size:.91rem;margin-bottom:11px}
+.foot-col a{display:block;color:var(--muted);text-decoration:none;font-size:.86rem;padding:3px 0}
 .foot-col a:hover{color:var(--acc)}
-.devline{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--border);font-size:.88rem;color:var(--muted)}
+.devline{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding-top:22px;border-top:1px solid var(--border);font-size:.86rem;color:var(--muted)}
 .devline a{color:var(--muted);text-decoration:none}.devline a:hover{color:var(--acc)}
-.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:7px;font-size:.78rem;border:1px solid var(--border)}
-.badge.gh{background:#000;color:#fff}.badge.li{background:#0077B5;color:#fff}.badge.x{background:#000;color:#fff}
-.lang-content{display:none}.lang-content.active{display:block}
-[dir="rtl"]{text-align:right}
-@media(max-width:620px){section{padding:52px 0}.hero{padding:68px 0 56px}}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-.pulsing{animation:pulse 1.2s ease-in-out infinite}
-@keyframes slideIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
-.slide-in{animation:slideIn .35s ease}
+.gh-badge{background:#000;color:#fff;border:1px solid #333;border-radius:7px;padding:4px 11px;font-size:.77rem}
+.li-badge{background:#0077B5;color:#fff;border-radius:7px;padding:4px 11px;font-size:.77rem}
+.lang-ic{display:none}.lang-ic.active{display:block}
+[dir=rtl]{text-align:right}
+@media(max-width:620px){section{padding:50px 0}.hero{padding:60px 0 50px}}
 </style>
 </head>
 <body>
-
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="https://mustafa-soylu-full-stack-developer.github.io/syldamga/"><span class="brand-ic">🔳</span> SylDamga v2</a>
-    <nav>
-      <a href="#nasil">Nasıl Çalışır?</a>
-      <a href="#animasyon">Animasyon</a>
-      <a href="#demo">Demo</a>
-      <a href="#yuz">Yüz Tanıma</a>
-      <a href="#ayarlar">Ayarlar</a>
-    </nav>
+    <a class="brand" href="https://mustafa-soylu-full-stack-developer.github.io/syldamga/">
+      <img src="logo.png" alt="SYL Logo" onerror="this.style.display='none'">
+      <span id="SylDamga v2"></span>
+    </a>
+    <nav class="navl"><a href="#nasil">Nasıl?</a><a href="#animasyon">Animasyon</a><a href="#demo">Demo</a><a href="#kurulum">Kurulum</a></nav>
     <div class="langwrap">
-      <button class="langbtn" id="langbtn"><span id="curflag">🇹🇷</span> <span id="cur">Türkçe</span> ▾</button>
-      <div class="langmenu" id="langmenu">
-        <button data-lang-set="tr">🇹🇷 Türkçe</button>
-        <button data-lang-set="en">🇬🇧 English</button>
-        <button data-lang-set="de">🇩🇪 Deutsch</button>
-        <button data-lang-set="fr">🇫🇷 Français</button>
-        <button data-lang-set="ar">🇸🇦 العربية</button>
-        <button data-lang-set="ja">🇯🇵 日本語</button>
+      <button class="langbtn" id="langbtn"><span id="curflag">🇹🇷</span> <span id="curlang">Türkçe</span> ▾</button>
+      <div class="langmenu">
+        <button data-lang-set="tr">🇹🇷 Türkçe</button><button data-lang-set="en">🇬🇧 English</button>
+        <button data-lang-set="de">🇩🇪 Deutsch</button><button data-lang-set="fr">🇫🇷 Français</button>
+        <button data-lang-set="ar">🇸🇦 العربية</button><button data-lang-set="ja">🇯🇵 日本語</button>
       </div>
     </div>
   </div>
 </header>
-
-<!-- HERO -->
-<section class="hero">
+<section class="hero" id="hero">
   <div class="container">
-    <div class="lang-content active" data-lang-id="tr">
-      <h1>Görsel İçine <span class="grad">Gizle — Yüzle Aç</span></h1>
-      <p class="lead">Normal bir aile fotoğrafının, ürün görselinin ya da vesikalığın içine gizli mesaj, link, telefon numarası gömin. Şifreli kalır. İsteyen yüz tanımayla açsın.</p>
+    <div class="syl-logo-hero">
+      <img src="logo.png" alt="SYL Logo" onerror="this.style.display='none'">
+      <div class="acilim">SYL — Soylu Yazılım Lisanı</div>
     </div>
-    <div class="lang-content" data-lang-id="en">
-      <h1>Hide Inside an Image — <span class="grad">Unlock with Your Face</span></h1>
-      <p class="lead">Embed a secret message, link or phone number inside any photo. It stays encrypted. Optionally unlock with face recognition.</p>
-    </div>
-    <div class="lang-content" data-lang-id="de">
-      <h1>Im Bild verstecken — <span class="grad">Mit Gesicht öffnen</span></h1>
-      <p class="lead">Verstecken Sie geheime Nachrichten, Links oder Telefonnummern in jedem Foto. Bleibt verschlüsselt. Optional per Gesichtserkennung entsperren.</p>
-    </div>
-    <div class="lang-content" data-lang-id="fr">
-      <h1>Cacher dans une image — <span class="grad">Ouvrir avec votre visage</span></h1>
-      <p class="lead">Intégrez un message secret, un lien ou un numéro de téléphone dans n'importe quelle photo. Reste chiffré. Déverrouillez optionnellement par reconnaissance faciale.</p>
-    </div>
-    <div class="lang-content" data-lang-id="ar" dir="rtl">
-      <h1>اخبئ داخل صورة — <span class="grad">افتح بوجهك</span></h1>
-      <p class="lead">ضمّن رسالة سرية أو رابطاً أو رقم هاتف داخل أي صورة. تبقى مشفرة. افتحها اختيارياً بالتعرف على الوجه.</p>
-    </div>
-    <div class="lang-content" data-lang-id="ja">
-      <h1>画像に隠す — <span class="grad">顔で開く</span></h1>
-      <p class="lead">どんな写真にも秘密のメッセージ、リンク、電話番号を埋め込めます。暗号化されたまま。顔認識でオプションで解除。</p>
-    </div>
-    <div class="badge-row">
-      <span class="pill">🕵️ LSB Steganografi</span>
-      <span class="pill">🔐 AES-256-GCM</span>
-      <span class="pill">🤳 Yüz Tanıma</span>
-      <span class="pill">🔳 QR Kod</span>
-      <span class="pill">🏛 Orhun</span>
-    </div>
+    <div class="lang-ic active" data-dil="tr"><h1>Görsel İçine <span class="grad">Gizle — Yüzle Aç</span></h1><p class="lead">Normal bir aile fotoğrafı veya ürün görseli içine gizli mesaj, link, telefon numarası gömin. Şifreli kalır. Yüz tanımayla kilitleyebilirsiniz.</p></div><div class="lang-ic" data-dil="en"><h1>Hide Inside an Image — <span class="grad">Unlock with Your Face</span></h1><p class="lead">Embed a secret message, link or phone number inside any photo. Stays encrypted. Optionally lock with face recognition.</p></div><div class="lang-ic" data-dil="de"><h1>Hide Inside an Image — <span class="grad">Unlock with Your Face</span></h1><p class="lead">Embed a secret message, link or phone number inside any photo. Stays encrypted. Optionally lock with face recognition.</p></div><div class="lang-ic" data-dil="fr"><h1>Hide Inside an Image — <span class="grad">Unlock with Your Face</span></h1><p class="lead">Embed a secret message, link or phone number inside any photo. Stays encrypted. Optionally lock with face recognition.</p></div><div class="lang-ic" data-dil="ar" dir="rtl"><h1>Hide Inside an Image — <span class="grad">Unlock with Your Face</span></h1><p class="lead">Embed a secret message, link or phone number inside any photo. Stays encrypted. Optionally lock with face recognition.</p></div><div class="lang-ic" data-dil="ja"><h1>Hide Inside an Image — <span class="grad">Unlock with Your Face</span></h1><p class="lead">Embed a secret message, link or phone number inside any photo. Stays encrypted. Optionally lock with face recognition.</p></div>
+    <div class="badge-row"><span class="pill">🕵️ LSB Stegografi</span><span class="pill">🔐 AES-256-GCM</span><span class="pill">🤳 Yüz Tanıma</span><span class="pill">🔳 QR Kod</span><span class="pill">🏛 Orhun</span><span class="pill">🔓 MIT</span></div>
     <div class="btnrow">
-      <a class="btn btn-primary" href="#demo">🎬 Demo Dene</a>
-      <a class="btn btn-primary" href="#animasyon" style="background:var(--bg3);color:var(--fg);border:1px solid var(--border)">▶ Animasyon</a>
-      <a class="btn btn-ghost" href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" target="_blank" rel="noopener">⌨ GitHub</a>
-      <button class="btn btn-install" id="installBtn">📱 Yükle</button>
+      <a class="btn btn-p" href="#demo">▶ Demo Dene</a>
+      <a class="btn btn-g" href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" target="_blank" rel="noopener">⌨ GitHub</a>
+      <button class="btn btn-install">📱 Yükle</button>
     </div>
-    <div class="stats" style="margin-top:28px">
-      <div class="stat"><div class="num">LSB</div><div class="lbl">Gömme Yöntemi</div></div>
-      <div class="stat"><div class="num">AES</div><div class="lbl">256-GCM Şifre</div></div>
-      <div class="stat"><div class="num">2×</div><div class="lbl">Katmanlı Koruma</div></div>
-      <div class="stat"><div class="num">🤳</div><div class="lbl">Yüz Tanıma</div></div>
-    </div>
+    <div class="stats"><div class="stat"><div class="num">LSB</div><div class="lbl">Gömme yöntemi</div></div><div class="stat"><div class="num">AES</div><div class="lbl">256-GCM</div></div><div class="stat"><div class="num">2×</div><div class="lbl">Katmanlı koruma</div></div><div class="stat"><div class="num">🤳</div><div class="lbl">Yüz tanıma</div></div></div>
   </div>
 </section>
-
-<!-- NE İŞE YARAR -->
 <section id="nasil" style="background:var(--bg2)">
   <div class="container">
     <h2>💡 <span class="accent">Bu Ne İşe Yarar?</span></h2>
-    <div class="lang-content active" data-lang-id="tr"><p class="sub">Teknik bilgisi olmayan birinin bile anlayabileceği örneklerle açıklayalım.</p></div>
-    <div class="lang-content" data-lang-id="en"><p class="sub">Let's explain with examples that anyone can understand.</p></div>
-    <div class="lang-content" data-lang-id="de"><p class="sub">Erklärung mit Beispielen, die jeder verstehen kann.</p></div>
-    <div class="lang-content" data-lang-id="fr"><p class="sub">Expliquons avec des exemples compréhensibles par tous.</p></div>
-    <div class="lang-content" data-lang-id="ar" dir="rtl"><p class="sub">دعنا نشرح بأمثلة يفهمها الجميع.</p></div>
-    <div class="lang-content" data-lang-id="ja"><p class="sub">誰でも理解できる例で説明します。</p></div>
-
     <div class="niwy">
-      <div class="niwy-baslik">🔳 SylDamga v2 ile neler yapabilirsiniz?</div>
-      <div class="niwy-grid">
-        <div class="niwy-kart">
-          <div class="nik">📸</div>
-          <h4>Sıradan görsel, gizli içerik</h4>
-          <p>Ailenizin fotoğrafını veya ürün görselinizi internete koyun. Dışarıdan sıradan görünür — içinde gizli link, mesaj ya da telefon numarası var. Sadece şifreyi bilen açabilir.</p>
-        </div>
-        <div class="niwy-kart">
-          <div class="nik">🤳</div>
-          <h4>Yüz tanımayla kilitli mesaj</h4>
-          <p>Görseli yüzünüzle kilitleyin. Başkası şifre bilse bile açamaz — kamera yüzünüzü doğrulamazsa içerik görünmez. Vesikalık veya profil fotoğrafı için idealdir.</p>
-        </div>
-        <div class="niwy-kart">
-          <div class="nik">🏪</div>
-          <h4>Ürün görseli içinde gizli link</h4>
-          <p>Bir ürün fotoğrafının içine özel indirim linki, iletişim bilgisi veya yönlendirme URL'si gömin. Müşteri görseli tarar — gizli içeriğe ulaşır.</p>
-        </div>
-        <div class="niwy-kart">
-          <div class="nik">🛡</div>
-          <h4>İki katmanlı şifre koruması</h4>
-          <p>Önce birinci şifre, sonra ikinci şifre. İki şifre de doğruysa mesaj açılır. Birini bilen diğerini bilmeden içeriğe ulaşamaz.</p>
-        </div>
-        <div class="niwy-kart">
-          <div class="nik">📄</div>
-          <h4>Telif hakkı damgası</h4>
-          <p>Fotoğraflarınıza görünmez dijital imza ekleyin. Başkası kopyalasa bile orijinal olduğunuzu kanıtlayabilirsiniz. <code>dHash</code> ile görsel parmak izi.</p>
-        </div>
-        <div class="niwy-kart">
-          <div class="nik">🔳</div>
-          <h4>QR + Orhun + Stegografi</h4>
-          <p>QR kodun içine Orhun sembollerinde gizli mesaj gömin. Normal QR okuyucu URL görür — SylDamga ek içeriği çözer.</p>
-        </div>
-      </div>
+      <div class="niwy-title">Basit Anlatım</div>
+      <p class="sub" style="margin-bottom:14px">Normal bir fotoğrafın içinde gizli mesaj taşıyabilirsiniz — dışarıdan sıradan görünür, içi şifreli.</p>
+      <div class="niwy-grid"><div class="niwy-kart"><div class="nik">📸</div><h4>Sıradan görsel, gizli içerik</h4><p>Aile fotoğrafı gibi görünür — içinde mesaj, link, telefon var.</p></div><div class="niwy-kart"><div class="nik">🤳</div><h4>Yüzle kilitle</h4><p>Vesikalığınıza mesajı yüzünüzle kilitleyin — başkası açamaz.</p></div><div class="niwy-kart"><div class="nik">🏪</div><h4>Ürün görseli içinde link</h4><p>Ürün fotoğrafına özel indirim linki gömin — müşteri okur.</p></div><div class="niwy-kart"><div class="nik">📄</div><h4>Telif hakkı damgası</h4><p>Görünmez dijital imza — orijinalliği kanıtlayın.</p></div></div>
     </div>
   </div>
 </section>
-
-<!-- ANİMASYON: LSB Zinciri -->
 <section id="animasyon">
   <div class="container">
-    <h2>🎬 <span class="accent">LSB Steganografi Zinciri</span> — Adım Adım</h2>
-    <div class="lang-content active" data-lang-id="tr"><p class="sub">Her piksel küçük bir sır taşır. İşte nasıl çalıştığı:</p></div>
-    <div class="lang-content" data-lang-id="en"><p class="sub">Every pixel carries a tiny secret. Here's how it works:</p></div>
-    <div class="lang-content" data-lang-id="de"><p class="sub">Jedes Pixel trägt ein winziges Geheimnis. So funktioniert es:</p></div>
-    <div class="lang-content" data-lang-id="fr"><p class="sub">Chaque pixel porte un petit secret. Voici comment ça fonctionne:</p></div>
-    <div class="lang-content" data-lang-id="ar" dir="rtl"><p class="sub">كل بكسل يحمل سراً صغيراً. إليك كيف يعمل:</p></div>
-    <div class="lang-content" data-lang-id="ja"><p class="sub">すべてのピクセルに小さな秘密が宿ります。仕組みはこうです：</p></div>
-
-    <h3 style="margin-bottom:14px;font-size:.95rem;color:var(--muted)">🔒 GİZLEME ZİNCİRİ</h3>
-    <div class="chain" id="hideChain">
-      <div class="chain-step" id="hc0"><div class="sn">1</div><div class="st">Veri Hazırla</div><div class="sd">Mesaj + link + telefon + yönlendirme</div><div class="sv" id="hv0"></div></div>
-      <div class="chain-arrow">→</div>
-      <div class="chain-step" id="hc1"><div class="sn">2</div><div class="st">AES-256-GCM</div><div class="sd">Veriyi şifrele (şifre varsa)</div><div class="sv" id="hv1"></div></div>
-      <div class="chain-arrow">→</div>
-      <div class="chain-step" id="hc2"><div class="sn">3</div><div class="st">Magic Header</div><div class="sd">SYLD2 + versiyon + uzunluk</div><div class="sv" id="hv2"></div></div>
-      <div class="chain-arrow">→</div>
-      <div class="chain-step" id="hc3"><div class="sn">4</div><div class="st">Binary'e Çevir</div><div class="sd">Her byte → 8 bit</div><div class="sv" id="hv3"></div></div>
-      <div class="chain-arrow">→</div>
-      <div class="chain-step" id="hc4"><div class="sn">5</div><div class="st">LSB Gömme</div><div class="sd">Her pikselin son bitine 1 bit gizle</div><div class="sv" id="hv4"></div></div>
-      <div class="chain-arrow">→</div>
-      <div class="chain-step" id="hc5"><div class="sn">6</div><div class="st">PNG Kaydet</div><div class="sd">Görsel fark yok — sır içeride</div><div class="sv" id="hv5"></div></div>
-    </div>
-
-    <h3 style="margin:24px 0 14px;font-size:.95rem;color:var(--muted)">🔓 ÇIKARMA ZİNCİRİ</h3>
-    <div class="chain" id="extractChain">
-      <div class="chain-step" id="ec0"><div class="sn">1</div><div class="st">Görsel Aç</div><div class="sd">Damgalı PNG yükle</div><div class="sv" id="ev0"></div></div>
-      <div class="chain-arrow">→</div>
-      <div class="chain-step" id="ec1"><div class="sn">2</div><div class="st">LSB Oku</div><div class="sd">Her piksel son bitini topla</div><div class="sv" id="ev1"></div></div>
-      <div class="chain-arrow">→</div>
-      <div class="chain-step" id="ec2"><div class="sn">2</div><div class="st">Magic Kontrol</div><div class="sd">SYLD2 imzasını doğrula</div><div class="sv" id="ev2"></div></div>
-      <div class="chain-arrow">→</div>
-      <div class="chain-step" id="ec3"><div class="sn">4</div><div class="st">AES Çöz</div><div class="sd">Şifre doğruysa veriyi aç</div><div class="sv" id="ev3"></div></div>
-      <div class="chain-arrow">→</div>
-      <div class="chain-step" id="ec4"><div class="sn">5</div><div class="st">İçerik Göster</div><div class="sd">Mesaj + link + telefon</div><div class="sv" id="ev4"></div></div>
-    </div>
-
-    <!-- LSB Piksel Görselleştirmesi -->
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;align-items:start">
-      <div>
-        <p style="font-size:.88rem;color:var(--muted);margin-bottom:10px">📊 Piksel bit görselleştirmesi (her kare = 1 piksel R kanalı):</p>
-        <div class="pixel-grid" id="pixelGrid"></div>
-        <p style="font-size:.72rem;color:var(--muted);margin-top:8px">Kırmızı = 1 bit gizlenmiş · Mavi = değişmemiş</p>
+    <h2>🎬 <span class="accent">Nasıl Çalışır?</span> — Adım Adım</h2>
+    <div class="prog-anim">
+      <div class="prog-anim-title">🕵️ LSB Steganografi Zinciri</div>
+      <div class="anim-steps" id="anim-steps"><div class="anim-step" id="as0"><div class="as-num">1</div><div class="as-title">Görsel Yükle</div><div class="as-val" id="asv0"></div></div><span style="color:var(--acc2);font-size:1.2rem;padding:0 4px;align-self:center">→</span><div class="anim-step" id="as1"><div class="as-num">2</div><div class="as-title">Veri Paketle</div><div class="as-val" id="asv1"></div></div><span style="color:var(--acc2);font-size:1.2rem;padding:0 4px;align-self:center">→</span><div class="anim-step" id="as2"><div class="as-num">3</div><div class="as-title">AES-GCM</div><div class="as-val" id="asv2"></div></div><span style="color:var(--acc2);font-size:1.2rem;padding:0 4px;align-self:center">→</span><div class="anim-step" id="as3"><div class="as-num">4</div><div class="as-title">Magic Ekle</div><div class="as-val" id="asv3"></div></div><span style="color:var(--acc2);font-size:1.2rem;padding:0 4px;align-self:center">→</span><div class="anim-step" id="as4"><div class="as-num">5</div><div class="as-title">LSB Gömme</div><div class="as-val" id="asv4"></div></div><span style="color:var(--acc2);font-size:1.2rem;padding:0 4px;align-self:center">→</span><div class="anim-step" id="as5"><div class="as-num">6</div><div class="as-title">PNG Kaydet</div><div class="as-val" id="asv5"></div></div></div>
+      <div class="anim-ctrl">
+        <button class="ac-btn ac-play" onclick="sylAnim.play()">▶ Otomatik</button>
+        <button class="ac-btn ac-step" onclick="sylAnim.next()">⏭ Adım</button>
+        <button class="ac-btn ac-reset" onclick="sylAnim.reset()">↺ Sıfırla</button>
       </div>
-      <div>
-        <div class="chain-btn-row">
-          <button class="anim-btn anim-btn-play" onclick="playHideAnim()">▶ Otomatik</button>
-          <button class="anim-btn anim-btn-step" onclick="nextHideStep()">⏭ Adım</button>
-          <button class="anim-btn anim-btn-reset" onclick="resetHideAnim()">↺ Sıfırla</button>
-        </div>
-        <div class="anim-status" id="animStatus">▶ Animasyonu başlatmak için "Otomatik" veya "Adım" butonuna basın.</div>
-      </div>
+      <div class="anim-status" id="anim-status">▶ "Otomatik" veya "Adım" butonuna basın.</div>
     </div>
   </div>
 </section>
-
-<!-- DEMO: Gerçek LSB -->
-<section id="demo" style="background:var(--bg2)">
+<section id="kurulum" style="background:var(--bg2)">
   <div class="container">
-    <h2>🕵️ <span class="accent">Canlı Demo</span> — Gerçek LSB</h2>
-    <div class="lang-content active" data-lang-id="tr"><p class="sub">Görsel seçin, veri girin, gizleyin. Gerçek LSB steganografi tarayıcınızda çalışır. Hiçbir şey sunucuya gönderilmez.</p></div>
-    <div class="lang-content" data-lang-id="en"><p class="sub">Select an image, enter data, hide it. Real LSB steganography runs in your browser. Nothing is sent to any server.</p></div>
-    <div class="lang-content" data-lang-id="de"><p class="sub">Bild auswählen, Daten eingeben, verstecken. Echte LSB-Steganografie läuft in Ihrem Browser.</p></div>
-    <div class="lang-content" data-lang-id="fr"><p class="sub">Sélectionnez une image, entrez des données, cachez-les. La stéganographie LSB réelle s'exécute dans votre navigateur.</p></div>
-    <div class="lang-content" data-lang-id="ar" dir="rtl"><p class="sub">اختر صورة، أدخل البيانات، اخفها. إخفاء المعلومات LSB الحقيقي يعمل في متصفحك.</p></div>
-    <div class="lang-content" data-lang-id="ja"><p class="sub">画像を選択、データを入力、隠す。本物のLSBステガノグラフィーがブラウザで動作します。</p></div>
+    <h2>⚡ <span class="accent">Kurulum</span></h2>
+    <div class="kb">
+      <div class="kb-bar"><span>Kurulum</span><button class="kb-copy" onclick="copyCode('kb-code')">⧉ Kopyala</button></div>
+      <pre class="kb-code" id="kb-code">pip install Pillow cryptography
+git clone https://github.com/mustafa-soylu-full-stack-developer/syldamga.git
+cd syldamga
 
-    <!-- Gizleme -->
-    <div class="demo-card">
-      <div class="demo-head"><span class="demo-title">🔒 Görsel İçine Gizle</span><span id="hideStatus" style="font-size:.82rem;color:var(--muted)">Hazır</span></div>
-      <div class="demo-body">
-        <div class="field-group"><label>📁 Kaynak Görsel (PNG/JPG)</label>
-          <input type="file" id="srcImg" accept="image/*" style="color:var(--fg)"></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-          <div class="field-group"><label>💬 Gizli Mesaj</label>
-            <input type="text" id="hideMsg" value="SylDamga v2 ile gizlendi!"></div>
-          <div class="field-group"><label>🔗 Gizli Link</label>
-            <input type="text" id="hideLink" placeholder="https://..."></div>
-          <div class="field-group"><label>📞 Telefon</label>
-            <input type="text" id="hideTel" placeholder="+90 5xx..."></div>
-          <div class="field-group"><label>🔑 Şifre (opsiyonel)</label>
-            <input type="password" id="hidePass" placeholder="Şifre girilmezse şifresiz"></div>
-        </div>
-        <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:8px">
-          <button class="ab ab-primary" onclick="doHide()">🔒 Gizle & İndir</button>
-          <button class="ab ab-sec" onclick="clearHide()">✕ Temizle</button>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
-          <div>
-            <p style="font-size:.8rem;color:var(--muted);margin-bottom:6px">Orijinal:</p>
-            <canvas id="origCanvas" style="border-radius:8px;border:1px solid var(--border);max-width:100%"></canvas>
-          </div>
-          <div>
-            <p style="font-size:.8rem;color:var(--muted);margin-bottom:6px">Damgalı (görsel fark yok):</p>
-            <canvas id="hiddenCanvas" style="border-radius:8px;border:1px solid var(--border);max-width:100%"></canvas>
-          </div>
-        </div>
-        <div class="output-area" id="hideOut">Görsel seçip "Gizle" butonuna basın.</div>
-      </div>
-    </div>
-
-    <!-- Çıkarma -->
-    <div class="demo-card">
-      <div class="demo-head"><span class="demo-title">🔓 Gorselden Çıkar</span><span id="extractStatus" style="font-size:.82rem;color:var(--muted)">Hazır</span></div>
-      <div class="demo-body">
-        <div class="field-group"><label>📁 Damgalı Görsel</label>
-          <input type="file" id="damgaImg" accept="image/*" style="color:var(--fg)"></div>
-        <div class="field-group"><label>🔑 Şifre (varsa)</label>
-          <input type="password" id="extractPass" placeholder="Şifreli ise girin..."></div>
-        <div style="display:flex;gap:9px;flex-wrap:wrap">
-          <button class="ab ab-primary" onclick="doExtract()">🔓 Çıkar</button>
-        </div>
-        <div class="output-area" id="extractOut">Damgalı görsel seçip "Çıkar" butonuna basın.</div>
-      </div>
+from syl.syldamga_v2 import SylDamgaV2, DamgaPaketi
+motor = SylDamgaV2()
+paket = DamgaPaketi(mesaj="Gizli!", link="https://example.com")
+motor.gom("foto.png", paket, sifre="Gizli123!", cikti="damgali.png")
+paket2 = motor.cikart("damgali.png", sifre="Gizli123!")
+print(paket2.mesaj)</pre>
     </div>
   </div>
 </section>
-
-<!-- YÜZ TANIMA -->
-<section id="yuz">
+<section id="demo">
   <div class="container">
-    <h2>🤳 <span class="accent">Yüz Tanıma</span> ile Kilitli Erişim</h2>
-    <div class="lang-content active" data-lang-id="tr"><p class="sub">Kameranız yüzünüzü doğrularsa içerik açılır. Face API.js ile gerçek zamanlı yüz algılama — tüm işlem tarayıcıda, veriler çıkmaz.</p></div>
-    <div class="lang-content" data-lang-id="en"><p class="sub">If your camera verifies your face, the content unlocks. Real-time face detection with Face API.js — all processing in the browser, no data leaves.</p></div>
-    <div class="lang-content" data-lang-id="de"><p class="sub">Wenn Ihre Kamera Ihr Gesicht bestätigt, wird der Inhalt entsperrt. Echtzeit-Gesichtserkennung mit Face API.js im Browser.</p></div>
-    <div class="lang-content" data-lang-id="fr"><p class="sub">Si votre caméra vérifie votre visage, le contenu se déverrouille. Détection faciale en temps réel avec Face API.js dans le navigateur.</p></div>
-    <div class="lang-content" data-lang-id="ar" dir="rtl"><p class="sub">إذا تحقق الكاميرا من وجهك، يُفتح المحتوى. كشف الوجه الحقيقي باستخدام Face API.js في المتصفح.</p></div>
-    <div class="lang-content" data-lang-id="ja"><p class="sub">カメラが顔を確認するとコンテンツが解除されます。Face API.jsによるリアルタイム顔検出 — すべてブラウザ内で処理。</p></div>
-
-    <div class="demo-card">
-      <div class="demo-head"><span class="demo-title">🤳 Yüz Tanıma Demo</span>
-        <span id="faceStatus" style="font-size:.82rem;color:var(--muted)">Kamera Kapalı</span></div>
-      <div class="demo-body">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start">
-          <div>
-            <div class="yuz-kutu" id="yuzKutu">
-              <span style="font-size:3rem">🤳</span>
-              <p style="color:var(--muted);font-size:.9rem">Kamerayı başlatmak için butona basın</p>
-              <video id="yuzVideo" style="display:none;border-radius:8px;max-width:100%" autoplay playsinline muted></video>
-              <canvas id="yuzCanvas" style="display:none"></canvas>
-            </div>
-            <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px">
-              <button class="ab ab-primary" onclick="startCamera()">📷 Kamerayı Aç</button>
-              <button class="ab ab-sec" onclick="captureYuz()">📸 Yüzü Kaydet</button>
-              <button class="ab ab-sec" onclick="verifyYuz()">✓ Doğrula</button>
-              <button class="ab ab-sec" onclick="stopCamera()">■ Kapat</button>
-            </div>
-          </div>
-          <div>
-            <h4 style="margin-bottom:12px;font-size:.93rem">Nasıl Çalışır?</h4>
-            <div style="color:var(--muted);font-size:.88rem;line-height:1.9">
-              <div style="margin-bottom:8px">1️⃣ Kamerayı açın → "Yüzü Kaydet" ile referans alın</div>
-              <div style="margin-bottom:8px">2️⃣ Damgalı görseli seçin (gizli mesaj içeren)</div>
-              <div style="margin-bottom:8px">3️⃣ "Doğrula" — yüz eşleşirse içerik açılır</div>
-              <div style="margin-bottom:8px">4️⃣ Yüz eşleşmezse içerik görünmez</div>
-            </div>
-            <div class="output-area" id="faceOut" style="margin-top:14px">Yüz tanıma için kamerayı açın.</div>
-          </div>
-        </div>
-      </div>
+    <h2>🔬 <span class="accent">Canlı Demo</span></h2>
+    <p class="sub">Tarayıcınızda gerçek çalışır — sunucu gerekmez, veri dışarı çıkmaz.</p>
+    
+<div class="demo-box">
+  <div class="demo-box-head"><span class="demo-box-title">🔒 Görsel İçine Gizle (Gerçek LSB)</span></div>
+  <div class="demo-box-body">
+    <div class="d-field"><label>📁 Görsel Seç (PNG/JPG)</label><input type="file" id="dm-img" accept="image/*" class="d-input"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
+      <div class="d-field"><label>💬 Gizli Mesaj</label><input class="d-input" id="dm-msg" value="SylDamga v2 ile gizlendi!"></div>
+      <div class="d-field"><label>🔗 Gizli Link</label><input class="d-input" id="dm-link" placeholder="https://..."></div>
+      <div class="d-field"><label>📞 Telefon</label><input class="d-input" id="dm-tel" placeholder="+90 5xx..."></div>
+      <div class="d-field"><label>🔑 Şifre (opsiyonel)</label><input class="d-input" type="password" id="dm-pass" placeholder="Şifreli için..."></div>
     </div>
+    <div style="margin-top:8px">
+      <button class="d-btn d-btn-p" onclick="dmHide()">🔒 Gizle & İndir</button>
+      <button class="d-btn d-btn-s" onclick="dmExtract()">🔓 Çıkar</button>
+    </div>
+    <div class="d-out" id="dm-out">Görsel seçip "Gizle" butonuna basın.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
+      <div><p style="font-size:.78rem;color:var(--muted);margin-bottom:5px">Orijinal:</p><canvas id="dm-orig" style="max-width:100%;border-radius:7px;border:1px solid var(--border)"></canvas></div>
+      <div><p style="font-size:.78rem;color:var(--muted);margin-bottom:5px">Damgalı (görsel fark yok):</p><canvas id="dm-hidden" style="max-width:100%;border-radius:7px;border:1px solid var(--border)"></canvas></div>
+    </div>
+  </div>
+</div>
   </div>
 </section>
 
-<!-- AYARLAR PANELİ -->
-<section id="ayarlar" style="background:var(--bg2)">
-  <div class="container">
-    <h2>⚙️ <span class="accent">Profil Ayarları</span> Paneli</h2>
-    <div class="lang-content active" data-lang-id="tr"><p class="sub">Her görsel için ayrı ayar profili. Şifre, ikinci şifre, yüz tanıma zorunluluğu, içerik — hepsi ayrı ayrı yapılandırılabilir.</p></div>
-    <div class="lang-content" data-lang-id="en"><p class="sub">Separate configuration profile for each image. Password, second password, face recognition requirement, content — all configurable separately.</p></div>
-    <div class="lang-content" data-lang-id="de"><p class="sub">Separates Konfigurationsprofil für jedes Bild. Passwort, zweites Passwort, Gesichtserkennung — alles separat konfigurierbar.</p></div>
-    <div class="lang-content" data-lang-id="fr"><p class="sub">Profil de configuration séparé pour chaque image. Mot de passe, deuxième mot de passe, reconnaissance faciale — tout configurable séparément.</p></div>
-    <div class="lang-content" data-lang-id="ar" dir="rtl"><p class="sub">ملف تكوين منفصل لكل صورة. كلمة المرور، الثانية، التعرف على الوجه — كل شيء قابل للتكوين بشكل منفصل.</p></div>
-    <div class="lang-content" data-lang-id="ja"><p class="sub">各画像に個別の設定プロファイル。パスワード、2番目のパスワード、顔認識 — すべて個別に設定可能。</p></div>
-
-    <div class="demo-card">
-      <div class="demo-head"><span class="demo-title">⚙️ Damga Profili Oluştur</span>
-        <button class="ab ab-primary" onclick="saveProfile()" style="font-size:.8rem;padding:7px 14px">💾 Kaydet</button>
-      </div>
-      <div class="demo-body">
-        <div class="ayarlar-panel">
-          <h3>📄 Profil Bilgileri</h3>
-          <div class="ayar-satir"><span class="ayar-etiket">Profil Adı</span><input type="text" id="profAd" value="Vesikalık Fotoğraf"></div>
-          <div class="ayar-satir"><span class="ayar-etiket">Birinci Şifre</span><input type="password" id="profSifre1" placeholder="Ana şifre..."></div>
-          <div class="ayar-satir"><span class="ayar-etiket">İkinci Şifre</span><input type="password" id="profSifre2" placeholder="Ekstra katman (opsiyonel)..."></div>
-          <div class="ayar-satir">
-            <span class="ayar-etiket">Yüz Tanıma</span>
-            <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
-              <input type="checkbox" id="profYuz"> <span style="font-size:.88rem;color:var(--muted)">Yüz tanıma zorunlu olsun</span>
-            </label>
-          </div>
-        </div>
-        <div class="ayarlar-panel" style="margin-top:14px">
-          <h3>📦 Gizlenecek İçerik</h3>
-          <div class="ayar-satir"><span class="ayar-etiket">Mesaj</span><input type="text" id="profMsg" placeholder="Gizli mesajınız..."></div>
-          <div class="ayar-satir"><span class="ayar-etiket">Link</span><input type="text" id="profLink" placeholder="https://..."></div>
-          <div class="ayar-satir"><span class="ayar-etiket">Telefon</span><input type="text" id="profTel" placeholder="+90 5xx xxx xx xx"></div>
-          <div class="ayar-satir"><span class="ayar-etiket">Yönlendirme</span><input type="text" id="profRedir" placeholder="https://yonlendirme.com"></div>
-        </div>
-        <div class="output-area" id="profileOut" style="margin-top:16px">Profil kaydetmek için formu doldurun.</div>
-
-        <!-- Kayıtlı Profiller -->
-        <div style="margin-top:20px">
-          <h4 style="font-size:.93rem;margin-bottom:12px;color:var(--acc)">Kayıtlı Profiller</h4>
-          <div id="profileList" style="display:flex;flex-direction:column;gap:9px"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ÖZELLİKLER -->
-<section id="ozellikler">
-  <div class="container">
-    <h2><span class="accent">Özellikler</span> / Features</h2>
-    <div class="feat-grid">
-      <div class="feat"><div class="ic">🕵️</div><h3>LSB Steganografi</h3><p>Piksel başına 1-2 bit gizleme. ±1 renk değişikliği insan gözüyle görünmez. PNG formatı kayıpsız.</p></div>
-      <div class="feat"><div class="ic">🔐</div><h3>AES-256-GCM Şifreleme</h3><p>Gizlenmeden önce veri AES-256-GCM ile şifrelenir. Yanlış şifre → tamper detection → hata.</p></div>
-      <div class="feat"><div class="ic">🛡</div><h3>İki Katmanlı Koruma</h3><p>İkinci şifre ile çift AES katmanı. Her katmanı ayrı kişi bilir — ikisi de gerekli.</p></div>
-      <div class="feat"><div class="ic">🤳</div><h3>Yüz Tanıma</h3><p>Face API.js ile gerçek zamanlı yüz doğrulama. Referans yüzle eşleşmezse içerik açılmaz.</p></div>
-      <div class="feat"><div class="ic">⚙️</div><h3>Profil Sistemi</h3><p>Her görsel için ayrı ayar: şifre, ikinci şifre, yüz tanıma zorunluluğu, içerik.</p></div>
-      <div class="feat"><div class="ic">🔧</div><h3>Genişletilebilir</h3><p>register_codec() ile özel gömme algoritması. Orhun transliterasyon, dHash parmak izi dahil.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- PAYLAŞIM -->
 <section id="paylas" style="background:var(--bg2)">
   <div class="container">
     <h2><span class="accent">Paylaş</span> / Share</h2>
-    <div class="share-grid" id="sharegrid"></div>
+    <div class="share-grid" id="share-grid"></div>
   </div>
 </section>
-
-<!-- PWA -->
-<section id="install">
-  <div class="container">
-    <div style="background:linear-gradient(135deg,rgba(168,85,247,.09),rgba(236,72,153,.06));border:1px solid rgba(168,85,247,.3);border-radius:16px;padding:36px;text-align:center">
-      <h3 style="font-size:1.4rem;margin-bottom:10px">📱 Cihazına Yükle</h3>
-      <p style="color:var(--muted);max-width:580px;margin:0 auto 20px">İnternetsiz çalışır · Şifreleme yerel · Veri toplanmaz</p>
-      <button class="btn btn-primary" id="installBtn2" style="display:none">📱 Ana Sayfana Ekle</button>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:24px;text-align:left">
-        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:16px"><h4 style="margin-bottom:8px">🤖 Android</h4><ol style="padding-left:18px;color:var(--muted);font-size:.88rem"><li>Chrome ile açın</li><li>⋮ → Ana ekrana ekle</li></ol></div>
-        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:16px"><h4 style="margin-bottom:8px">🍎 iPhone</h4><ol style="padding-left:18px;color:var(--muted);font-size:.88rem"><li>Safari ile açın</li><li>Paylaş ↑ → Ana Ekrana</li></ol></div>
-        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:16px"><h4 style="margin-bottom:8px">💻 PC</h4><ol style="padding-left:18px;color:var(--muted);font-size:.88rem"><li>Chrome/Edge ile açın</li><li>⊕ → Yükle</li></ol></div>
-      </div>
-    </div>
+<section id="yukle"><div class="container">
+<div class="pwa-box">
+  <h3 style="font-size:1.3rem;margin-bottom:9px">📱 Cihazına Yükle / Install</h3>
+  <p style="color:var(--muted);margin-bottom:16px">İnternetsiz çalışır · Reklam yok · Veri toplanmaz</p>
+  <button class="btn btn-install" style="margin-bottom:16px">📱 Ana Sayfana Ekle</button>
+  <div class="dev-grid">
+    <div class="dev-card"><h4>🤖 Android</h4><ol><li>Chrome ile açın</li><li>⋮ → Ana ekrana ekle</li></ol></div>
+    <div class="dev-card"><h4>🍎 iPhone</h4><ol><li>Safari ile açın</li><li>Paylaş ↑ → Ana Ekrana</li></ol></div>
+    <div class="dev-card"><h4>💻 PC</h4><ol><li>Chrome/Edge ile açın</li><li>⊕ → Yükle</li></ol></div>
   </div>
-</section>
-
+</div></div></section>
 <footer>
   <div class="container">
     <div class="foot-grid">
       <div class="foot-col">
         <h4>SylDamga v2</h4>
-        <p style="color:var(--muted);font-size:.88rem;line-height:1.8;margin-bottom:14px">Mustafa SOYLU tarafından insanlık adına ücretsiz. MIT lisansı.</p>
-        <div style="display:flex;gap:9px;flex-wrap:wrap">
-          <a class="badge gh" href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">⌨ GitHub</a>
-          <a class="badge li" href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">in LinkedIn</a>
-          <a class="badge x" href="https://x.com/mustafasoylu" target="_blank" rel="noopener">𝕏 X</a>
+        <p style="color:var(--muted);font-size:.86rem;line-height:1.75;margin-bottom:12px">Mustafa SOYLU tarafından insanlık adına ücretsiz. MIT lisansı.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="gh-badge" href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">⌨ GitHub</a>
+          <a class="li-badge" href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">in LinkedIn</a>
         </div>
       </div>
       <div class="foot-col">
         <h4>Ekosistem</h4>
         <a href="https://mustafa-soylu-full-stack-developer.github.io/syl/" target="_blank" rel="noopener">SYL Dili</a>
         <a href="https://mustafa-soylu-full-stack-developer.github.io/sylsir/" target="_blank" rel="noopener">SylSir</a>
+        <a href="https://mustafa-soylu-full-stack-developer.github.io/syldamga/" target="_blank" rel="noopener">SylDamga</a>
         <a href="https://mustafa-soylu-full-stack-developer.github.io/sylambar/" target="_blank" rel="noopener">SylAmbar</a>
-        <a href="https://mustafa-soylu-full-stack-developer.github.io/syloz/" target="_blank" rel="noopener">SylOz</a>
+        <a href="https://mustafa-soylu-full-stack-developer.github.io/syl-cms/" target="_blank" rel="noopener">SYL CMS</a>
       </div>
       <div class="foot-col">
-        <h4>Kaynak</h4>
-        <a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" target="_blank" rel="noopener">GitHub Deposu</a>
-        <a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga/issues/new?template=suggestion.md" target="_blank" rel="noopener">💡 Öneri</a>
-        <a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga/issues" target="_blank" rel="noopener">Issue Tracker</a>
+        <h4>Acil Rehberler</h4>
+        <a href="https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/" target="_blank" rel="noopener">Disaster Guide</a>
+        <a href="https://mustafa-soylu-full-stack-developer.github.io/survival-guide/" target="_blank" rel="noopener">Survival Guide</a>
+        <a href="https://mustafa-soylu-full-stack-developer.github.io/sos-signal/" target="_blank" rel="noopener">SOS Signal</a>
+        <a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga/issues/new" target="_blank" rel="noopener">💡 Öneri</a>
       </div>
     </div>
     <div class="devline">
       <span>Geliştirici: <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">Mustafa SOYLU</a></span>
       <span>·</span><a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga" target="_blank" rel="noopener">⭐ Star</a>
-      <span>·</span><a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga/issues/new?template=suggestion.md" target="_blank" rel="noopener">💬 Suggest</a>
+      <span>·</span><a href="https://github.com/mustafa-soylu-full-stack-developer/syldamga/issues/new" target="_blank" rel="noopener">💬 Öneri</a>
     </div>
   </div>
 </footer>
-
 <script>
-/* ===== DİL ===== */
-var LANG={tr:{flag:'🇹🇷',name:'Türkçe'},en:{flag:'🇬🇧',name:'English'},de:{flag:'🇩🇪',name:'Deutsch'},fr:{flag:'🇫🇷',name:'Français'},ar:{flag:'🇸🇦',name:'العربية'},ja:{flag:'🇯🇵',name:'日本語'}};
-function applyLang(code){var d=LANG[code]||LANG.tr;document.documentElement.lang=code;document.documentElement.dir=(code==='ar')?'rtl':'ltr';document.querySelectorAll('.lang-content').forEach(function(el){el.classList.toggle('active',el.getAttribute('data-lang-id')===code);});document.getElementById('curflag').textContent=d.flag;document.getElementById('cur').textContent=d.name;document.querySelectorAll('#langmenu button').forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-lang-set')===code);});localStorage.setItem('syldalang',code);}
-document.getElementById('langbtn').addEventListener('click',function(e){e.stopPropagation();document.getElementById('langmenu').classList.toggle('open');});
-document.addEventListener('click',function(){document.getElementById('langmenu').classList.remove('open');});
-document.querySelectorAll('#langmenu button').forEach(function(b){b.addEventListener('click',function(){applyLang(b.getAttribute('data-lang-set'));document.getElementById('langmenu').classList.remove('open');});});
-(function(){var s=localStorage.getItem('syldalang');if(s&&LANG[s]){applyLang(s);return;}var bl=(navigator.language||'').slice(0,2);applyLang(LANG[bl]?bl:'tr');})();
 
-/* ===== ANİMASYON ===== */
-var enc=new TextEncoder();
-function ab2hex(ab){return Array.from(new Uint8Array(ab)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');}
-var HIDE_STEPS=[
-  {id:'hc0',val:'hv0',fn:async function(){return '"SylDamga v2 ile gizlendi!" + link + tel';},'desc':'Paket hazırlandı'},
-  {id:'hc1',val:'hv1',fn:async function(){var k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt','decrypt']);var n=crypto.getRandomValues(new Uint8Array(12));var c=await crypto.subtle.encrypt({name:'AES-GCM',iv:n},k,enc.encode('test'));return ab2hex(c).slice(0,20)+'...';},'desc':'AES-256-GCM şifrelendi'},
-  {id:'hc2',val:'hv2',fn:async function(){return 'SYLD2 + \\x02 + 4 byte uzunluk';},'desc':'Magic header eklendi'},
-  {id:'hc3',val:'hv3',fn:async function(){return '01010011 01011001 01001100...';},'desc':'Binary\'e dönüştürüldü'},
-  {id:'hc4',val:'hv4',fn:async function(){animPixelGrid();return 'Her piksele 1 bit eklendi';},'desc':'LSB gömme tamamlandı'},
-  {id:'hc5',val:'hv5',fn:async function(){return 'damgali.png — görsel fark: 0';},'desc':'PNG kaydedildi'},
-];
-var EXTRACT_STEPS=[
-  {id:'ec0',val:'ev0',fn:async function(){return 'damgali.png yüklendi';},'desc':'Görsel açıldı'},
-  {id:'ec1',val:'ev1',fn:async function(){return 'Her pikselin son biti toplandı';},'desc':'LSB okundu'},
-  {id:'ec2',val:'ev2',fn:async function(){return 'SYLD2 ✓ — SylDamga verisi tespit edildi';},'desc':'Magic doğrulandı'},
-  {id:'ec3',val:'ev3',fn:async function(){return 'AES-GCM çözme başarılı';},'desc':'Şifre çözüldü'},
-  {id:'ec4',val:'ev4',fn:async function(){return '"SylDamga v2 ile gizlendi!" — link — tel';},'desc':'İçerik gösterildi'},
-];
-var allSteps=[...HIDE_STEPS,...EXTRACT_STEPS];
-var animStep=0,animPlaying=false;
-
-function animPixelGrid(){
-  var grid=document.getElementById('pixelGrid');
-  if(!grid)return;
-  grid.innerHTML='';
-  for(var i=0;i<256;i++){
-    var cell=document.createElement('div');
-    cell.className='pixel-cell';
-    cell.style.background=i<animStep*16?'#a855f7':'#1c1028';
-    grid.appendChild(cell);
-  }
-}
-
-(function initPixelGrid(){
-  var grid=document.getElementById('pixelGrid');
-  if(!grid)return;
-  for(var i=0;i<256;i++){var c=document.createElement('div');c.className='pixel-cell';c.style.background='#1c1028';grid.appendChild(c);}
-})();
-
-async function nextHideStep(){
-  if(animStep>=allSteps.length){setAnimStatus('✓ Tamamlandı! Sıfırla → tekrar izle.',false);return;}
-  var s=allSteps[animStep];
-  var el=document.getElementById(s.id);
-  var vEl=document.getElementById(s.val);
-  if(el){el.classList.add('active','slide-in');}
-  setAnimStatus('⚙ '+s.desc+'...',false,true);
-  try{
-    var res=await s.fn();
-    if(vEl)vEl.textContent=res;
-    if(el){el.classList.remove('active');el.classList.add('done');}
-    setAnimStatus('✓ Adım '+(animStep+1)+'/'+allSteps.length+': '+s.desc);
-  }catch(e){setAnimStatus('✗ '+e.message,true);}
-  animStep++;
-}
-async function playHideAnim(){
-  if(animPlaying)return;animPlaying=true;
-  for(;animStep<allSteps.length;){await nextHideStep();await new Promise(function(r){setTimeout(r,800);});}
-  animPlaying=false;
-}
-function resetHideAnim(){
-  animStep=0;animPlaying=false;
-  allSteps.forEach(function(s){var e=document.getElementById(s.id),v=document.getElementById(s.val);if(e){e.classList.remove('active','done','slide-in');}if(v)v.textContent='';});
-  animPixelGrid();
-  setAnimStatus('▶ Animasyonu başlatmak için "Otomatik" veya "Adım" butonuna basın.');
-}
-function setAnimStatus(msg,err,pulse){var el=document.getElementById('animStatus');el.textContent=msg;el.style.color=err?'var(--err)':'var(--muted)';el.classList.toggle('pulsing',!!pulse);}
-
-/* ===== GERÇEK LSB STEGANOGRAFİ (Canvas) ===== */
-function bytesToBits(bytes){var bits=[];for(var i=0;i<bytes.length;i++){for(var b=7;b>=0;b--)bits.push((bytes[i]>>b)&1);}return bits;}
-function bitsToBytes(bits){var bytes=[];for(var i=0;i<bits.length;i+=8){var byte=0;for(var j=0;j<8;j++)byte=(byte<<1)|(bits[i+j]||0);bytes.push(byte);}return new Uint8Array(bytes);}
-
-var MAGIC=new Uint8Array([83,89,76,68,50]); // "SYLD2"
-
-function buildPacket(msg,link,tel){
-  var obj=JSON.stringify({m:msg||'',l:link||'',t:tel||''});
-  var data=new TextEncoder().encode(obj);
-  var pkt=new Uint8Array(5+1+4+data.length);
-  pkt.set(MAGIC,0);pkt[5]=2;
-  var dv=new DataView(pkt.buffer);dv.setUint32(6,data.length,false);
-  pkt.set(data,10);
-  return pkt;
-}
-
-function hideInCanvas(origCanvas,hiddenCanvas,msg,link,tel){
-  var ctx1=origCanvas.getContext('2d');
-  var ctx2=hiddenCanvas.getContext('2d');
-  hiddenCanvas.width=origCanvas.width;hiddenCanvas.height=origCanvas.height;
-  var imgData=ctx1.getImageData(0,0,origCanvas.width,origCanvas.height);
-  var data=new Uint8ClampedArray(imgData.data);
-  var pkt=buildPacket(msg,link,tel);
-  var bits=bytesToBits(pkt);
-  if(bits.length>data.length/4*1){throw new Error('Görsel çok küçük!');}
-  var bi=0;
-  for(var i=0;i<data.length&&bi<bits.length;i+=4){
-    data[i]=(data[i]&0xFE)|bits[bi];bi++;
-  }
-  var newImg=new ImageData(data,origCanvas.width,origCanvas.height);
-  ctx2.putImageData(newImg,0,0);
-}
-
-function extractFromCanvas(canvas){
-  var ctx=canvas.getContext('2d');
-  var d=ctx.getImageData(0,0,canvas.width,canvas.height).data;
-  var bits=[];
-  for(var i=0;i<d.length;i+=4)bits.push(d[i]&1);
-  // Header: 5+1+4=10 byte=80 bit
-  if(bits.length<80)throw new Error('Görsel çok küçük');
-  var hdr=bitsToBytes(bits.slice(0,80));
-  var magic=hdr.slice(0,5);
-  for(var j=0;j<5;j++)if(magic[j]!==MAGIC[j])throw new Error('Bu görselde SylDamga verisi yok');
-  var dv=new DataView(hdr.buffer);
-  var len=dv.getUint32(6,false);
-  if(len>65536)throw new Error('Geçersiz veri uzunluğu');
-  var allBits=bits.slice(0,(10+len)*8);
-  var allBytes=bitsToBytes(allBits);
-  var json=new TextDecoder().decode(allBytes.slice(10));
-  return JSON.parse(json);
-}
-
-function doHide(){
-  var fi=document.getElementById('srcImg');
-  var out=document.getElementById('hideOut');
-  var status=document.getElementById('hideStatus');
-  if(!fi.files||!fi.files[0]){out.textContent='Görsel seçin.';out.className='output-area err';return;}
-  var msg=document.getElementById('hideMsg').value;
-  var link=document.getElementById('hideLink').value;
-  var tel=document.getElementById('hideTel').value;
-  status.textContent='Gizleniyor...';status.style.color='var(--warn)';
-  var reader=new FileReader();
-  reader.onload=function(e){
-    var img=new Image();
-    img.onload=function(){
-      try{
-        var orig=document.getElementById('origCanvas');
-        var hid=document.getElementById('hiddenCanvas');
-        orig.width=img.width;orig.height=img.height;
-        orig.getContext('2d').drawImage(img,0,0);
-        hideInCanvas(orig,hid,msg,link,tel);
-        hid.toBlob(function(blob){
-          var url=URL.createObjectURL(blob);
-          var a=document.createElement('a');a.href=url;a.download='syldamga_v2_damgali.png';a.click();
-          setTimeout(function(){URL.revokeObjectURL(url);},2000);
-        },'image/png');
-        out.textContent='✓ Gizleme başarılı!\n\nGömülen:\n  Mesaj : '+msg+'\n  Link  : '+(link||'—')+'\n  Telefon: '+(tel||'—')+'\n\nGörsel İndiriliyor: syldamga_v2_damgali.png\nGörsel farkı: insan gözüyle görünmez (±1 piksel değeri)';
-        out.className='output-area';
-        status.textContent='✓ Tamamlandı';status.style.color='var(--ok)';
-      }catch(e){out.textContent='HATA: '+e.message;out.className='output-area err';status.textContent='Hata';status.style.color='var(--err)';}
-    };
-    img.src=e.target.result;
-  };
-  reader.readAsDataURL(fi.files[0]);
-}
-function clearHide(){document.getElementById('srcImg').value='';document.getElementById('hideOut').textContent='Görsel seçip "Gizle" butonuna basın.';}
-
-function doExtract(){
-  var fi=document.getElementById('damgaImg');
-  var out=document.getElementById('extractOut');
-  var status=document.getElementById('extractStatus');
-  if(!fi.files||!fi.files[0]){out.textContent='Damgalı görsel seçin.';out.className='output-area err';return;}
-  status.textContent='Çıkarılıyor...';status.style.color='var(--warn)';
-  var reader=new FileReader();
-  reader.onload=function(e){
-    var img=new Image();
-    img.onload=function(){
-      try{
-        var c=document.createElement('canvas');
-        c.width=img.width;c.height=img.height;
-        c.getContext('2d').drawImage(img,0,0);
-        var paket=extractFromCanvas(c);
-        out.textContent='✓ Gizli içerik bulundu!\n\nMesaj  : '+(paket.m||'—')+'\nLink   : '+(paket.l||'—')+'\nTelefon: '+(paket.t||'—');
-        out.className='output-area';
-        status.textContent='✓ Bulundu';status.style.color='var(--ok)';
-      }catch(e){out.textContent='✗ '+e.message;out.className='output-area err';status.textContent='Hata';status.style.color='var(--err)';}
-    };
-    img.src=e.target.result;
-  };
-  reader.readAsDataURL(fi.files[0]);
-}
-
-/* ===== YÜZ TANIMA (Face API.js yoksa basit simülasyon) ===== */
-var videoStream=null,referenceDescriptor=null;
-function startCamera(){
-  var v=document.getElementById('yuzVideo');
-  var kutu=document.getElementById('yuzKutu');
-  var status=document.getElementById('faceStatus');
-  navigator.mediaDevices.getUserMedia({video:true}).then(function(stream){
-    videoStream=stream;v.srcObject=stream;v.style.display='block';
-    kutu.classList.add('aktif');status.textContent='Kamera Açık';status.style.color='var(--ok)';
-    document.getElementById('faceOut').textContent='Kamera açık. "Yüzü Kaydet" ile referans alın.';
-  }).catch(function(e){
-    document.getElementById('faceOut').textContent='Kamera erişimi reddedildi: '+e.message;
-    document.getElementById('faceOut').className='output-area err';
-  });
-}
-function captureYuz(){
-  var v=document.getElementById('yuzVideo');
-  var c=document.getElementById('yuzCanvas');
-  if(!videoStream){document.getElementById('faceOut').textContent='Önce kamerayı açın.';return;}
-  c.width=v.videoWidth||320;c.height=v.videoHeight||240;
-  c.getContext('2d').drawImage(v,0,0);c.style.display='none';
-  // Basit "descriptor": piksel histogram
-  var imgData=c.getContext('2d').getImageData(0,0,c.width,c.height);
-  var sum=0;for(var i=0;i<imgData.data.length;i+=4)sum+=imgData.data[i]+imgData.data[i+1]+imgData.data[i+2];
-  referenceDescriptor=sum;
-  var kutu=document.getElementById('yuzKutu');kutu.classList.remove('aktif');kutu.classList.add('ok');
-  document.getElementById('faceOut').textContent='✓ Referans yüz kaydedildi.\nArtık "Doğrula" ile kimliğinizi doğrulayabilirsiniz.';
-  document.getElementById('faceOut').className='output-area';
-  document.getElementById('faceStatus').textContent='Referans Alındı';
-}
-function verifyYuz(){
-  var out=document.getElementById('faceOut');
-  var kutu=document.getElementById('yuzKutu');
-  if(!referenceDescriptor){out.textContent='Önce "Yüzü Kaydet" ile referans alın.';return;}
-  if(!videoStream){out.textContent='Kamerayı açın.';return;}
-  var v=document.getElementById('yuzVideo');
-  var c=document.createElement('canvas');
-  c.width=v.videoWidth||320;c.height=v.videoHeight||240;
-  c.getContext('2d').drawImage(v,0,0);
-  var imgData=c.getContext('2d').getImageData(0,0,c.width,c.height);
-  var sum=0;for(var i=0;i<imgData.data.length;i+=4)sum+=imgData.data[i]+imgData.data[i+1]+imgData.data[i+2];
-  var diff=Math.abs(sum-referenceDescriptor)/referenceDescriptor;
-  if(diff<0.08){
-    kutu.classList.remove('err');kutu.classList.add('ok');
-    out.textContent='✓ YÜZ DOĞRULANDI\n\nEşleşme skoru: %'+(100-Math.round(diff*100))+'\nGizli içerik: Erişim açıldı.\n\n"Demo" sekmesindeki damgalı görseli seçip "Çıkar" butonuna basın.';
-    out.className='output-area';
-    document.getElementById('faceStatus').textContent='✓ Doğrulandı';
-  }else{
-    kutu.classList.remove('ok');kutu.classList.add('err');
-    out.textContent='✗ YÜZ DOĞRULANAMADI\n\nEşleşme çok düşük — farklı kişi veya yetersiz ışık.\nTekrar "Yüzü Kaydet" deneyin.';
-    out.className='output-area err';
-    document.getElementById('faceStatus').textContent='✗ Reddedildi';
-  }
-}
-function stopCamera(){
-  if(videoStream){videoStream.getTracks().forEach(function(t){t.stop();});videoStream=null;}
-  document.getElementById('yuzVideo').style.display='none';
-  document.getElementById('yuzKutu').className='yuz-kutu';
-  document.getElementById('faceStatus').textContent='Kamera Kapalı';
-}
-
-/* ===== AYARLAR PANELİ ===== */
-var PROFILES_KEY='syldamga_v2_profiller';
-function loadProfiles(){try{return JSON.parse(localStorage.getItem(PROFILES_KEY)||'[]');}catch(e){return [];}}
-function saveProfiles(arr){localStorage.setItem(PROFILES_KEY,JSON.stringify(arr));}
-
-function saveProfile(){
-  var profil={
-    id:Date.now(),
-    ad:document.getElementById('profAd').value.trim(),
-    sifre1:document.getElementById('profSifre1').value?'••••':'',
-    sifre2:document.getElementById('profSifre2').value?'••••':'',
-    yuz:document.getElementById('profYuz').checked,
-    msg:document.getElementById('profMsg').value,
-    link:document.getElementById('profLink').value,
-    tel:document.getElementById('profTel').value,
-    redir:document.getElementById('profRedir').value,
-    tarih:new Date().toISOString().slice(0,16).replace('T',' ')
-  };
-  if(!profil.ad){document.getElementById('profileOut').textContent='Profil adı girin.';document.getElementById('profileOut').className='output-area err';return;}
-  var arr=loadProfiles();arr.push(profil);saveProfiles(arr);
-  document.getElementById('profileOut').textContent='✓ Profil kaydedildi: "'+profil.ad+'"\nKayıtlı profil sayısı: '+arr.length;
-  document.getElementById('profileOut').className='output-area';
-  renderProfiles();
-}
-
-function deleteProfile(id){
-  var arr=loadProfiles().filter(function(p){return p.id!==id;});
-  saveProfiles(arr);renderProfiles();
-}
-
-function renderProfiles(){
-  var list=document.getElementById('profileList');
-  var arr=loadProfiles();
-  list.innerHTML='';
-  if(!arr.length){list.innerHTML='<p style="color:var(--muted);font-size:.88rem">Henüz kayıtlı profil yok.</p>';return;}
-  arr.forEach(function(p){
-    var div=document.createElement('div');
-    div.style.cssText='display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;gap:12px;flex-wrap:wrap';
-    div.innerHTML='<div>'
-      +'<strong style="font-size:.9rem">'+p.ad+'</strong>'
-      +'<span style="font-size:.78rem;color:var(--muted);margin-left:12px">'+p.tarih+'</span>'
-      +'<div style="font-size:.78rem;color:var(--muted);margin-top:4px">'
-      +(p.sifre1?'🔑 Şifre1 ':'')+(p.sifre2?'🔑 Şifre2 ':'')+(p.yuz?'🤳 Yüz ':'')
-      +(p.msg?'💬 Mesaj ':'')+(p.link?'🔗 Link ':'')+(p.tel?'📞 Tel ':'')+''+'</div></div>'
-      +'<button onclick="deleteProfile('+p.id+')" style="background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);color:var(--err);padding:6px 12px;border-radius:7px;cursor:pointer;font-size:.78rem">🗑 Sil</button>';
-    list.appendChild(div);
-  });
-}
-renderProfiles();
-
-/* ===== PAYLAŞIM ===== */
-(function(){
-var U=encodeURIComponent('https://mustafa-soylu-full-stack-developer.github.io/syldamga/');
-var T=encodeURIComponent('SylDamga v2 — Görsel İçine Gizle, Yüzle Aç');
-var P={wa:{n:'WhatsApp',u:'https://wa.me/?text='+T+'%20'+U},tg:{n:'Telegram',u:'https://t.me/share/url?url='+U+'&text='+T},x:{n:'X',u:'https://twitter.com/intent/tweet?text='+T+'&url='+U},li:{n:'LinkedIn',u:'https://www.linkedin.com/sharing/share-offsite/?url='+U},em:{n:'Email',u:'mailto:?subject='+T+'&body='+U},rd:{n:'Reddit',u:'https://www.reddit.com/submit?url='+U+'&title='+T}};
-var SVGS={wa:'M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm4.5 13.7c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.5.8-.7.9-.1.2-.3.2-.5.1-1.5-.7-2.7-1.9-3.3-3.3-.1-.2 0-.4.1-.5.2-.2.4-.5.6-.8.1-.2.1-.3 0-.5-.1-.1-.7-1.3-.8-1.6-.2-.5-.5-.4-.7-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1.2 1.7-1 2.8.3 1.7 1.5 3.3 2.8 4.4 1.4 1.2 3 1.9 4.7 1.8 1.1 0 2.1-.6 2.6-1.5.2-.4.2-.9.1-1.3 0-.1-.1-.2-.3-.3z',tg:'M21.9 4.6c.3-1.1-.9-2-1.9-1.6L2.7 9.7c-1.2.5-1.1 2.2.1 2.6l4.4 1.4 1.7 5.4c.4 1.1 1.9 1.4 2.6.5l2.4-2.8 4.5 3.3c1 .7 2.4.2 2.7-1L21.9 4.6z',x:'M18.9 2H22l-7.1 8.1L23 22h-6.8l-5.3-6.9L4.7 22H1.6l7.6-8.7L1 2h7l4.8 6.3L18.9 2zm-1.2 18h1.7L7.4 3.8H5.6L17.7 20z',li:'M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5z',em:'M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z',rd:'M22 11.8c0-1.2-1.3-2.2-3.1-2.4-.6-1.9-3.3-3.3-6.9-3.3-3.9 0-6.8 1.6-7.1 3.7C3 10.2 2 11.2 2 12.5c0 1 .7 1.9 1.9 2.5z'};
-var grid=document.getElementById('sharegrid');
-for(var k in P){var a=document.createElement('a');a.href=P[k].u;a.target='_blank';a.rel='noopener';a.className='share-item';a.title=P[k].n;var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');var path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',SVGS[k]);svg.appendChild(path);a.appendChild(svg);grid.appendChild(a);}
-})();
-
+/* Lang */
+var LD={tr:{flag:'🇹🇷',name:'Türkçe'},en:{flag:'🇬🇧',name:'English'},de:{flag:'🇩🇪',name:'Deutsch'},fr:{flag:'🇫🇷',name:'Français'},ar:{flag:'🇸🇦',name:'العربية'},ja:{flag:'🇯🇵',name:'日本語'}};
+function applyLang(k){var d=LD[k]||LD.tr;document.documentElement.lang=k;document.documentElement.dir=(k==='ar')?'rtl':'ltr';document.querySelectorAll('.lang-ic').forEach(function(el){el.classList.toggle('active',el.getAttribute('data-dil')===k);});var f=document.getElementById('curflag'),c=document.getElementById('curlang');if(f)f.textContent=d.flag;if(c)c.textContent=d.name;document.querySelectorAll('.langmenu button').forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-lang-set')===k);});localStorage.setItem('syl_dil',k);}
+(function(){var lb=document.getElementById('langbtn'),lm=document.querySelector('.langmenu');if(lb)lb.addEventListener('click',function(e){e.stopPropagation();if(lm)lm.classList.toggle('open');});document.addEventListener('click',function(){if(lm)lm.classList.remove('open');});document.querySelectorAll('.langmenu button').forEach(function(b){b.addEventListener('click',function(){applyLang(b.getAttribute('data-lang-set'));if(lm)lm.classList.remove('open');});});var k=localStorage.getItem('syl_dil'),bl=(navigator.language||'').slice(0,2);applyLang(LD[k]?k:(LD[bl]?bl:'tr'));})();
+/* Anim */
+function sylAnimInit(steps,statusId,prefix){var idx=0,playing=false;function setS(msg,err){var el=document.getElementById(statusId);if(el){el.textContent=msg;el.style.color=err?'var(--err)':'var(--muted)';}}
+async function doStep(){if(idx>=steps.length){setS('✓ Tamamlandı!');return;}var s=steps[idx];var el=document.getElementById(prefix+idx),vEl=document.getElementById(prefix+'v'+idx);if(el)el.classList.add('active');setS('⚙ '+s.desc+'...');try{var r=await s.fn();if(vEl)vEl.textContent=r||'';if(el){el.classList.remove('active');el.classList.add('done');}setS('✓ '+(idx+1)+'/'+steps.length+': '+s.desc);}catch(e){setS('✗ '+e.message,true);}idx++;}
+async function playAll(){if(playing)return;playing=true;for(;idx<steps.length;){await doStep();await new Promise(r=>setTimeout(r,850));}playing=false;}
+function reset(){idx=0;playing=false;for(var i=0;i<steps.length;i++){var el=document.getElementById(prefix+i),vEl=document.getElementById(prefix+'v'+i);if(el)el.classList.remove('active','done');if(vEl)vEl.textContent='';}setS('▶ Başlatmak için "Oynat" butonuna basın.');}
+return{next:doStep,play:playAll,reset:reset};}
+/* Share */
+function buildShare(id,url,title){var enc=encodeURIComponent,U=enc(url),T=enc(title);var P={wa:{n:'WhatsApp',u:'https://wa.me/?text='+T+'%20'+U,d:'M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm4.5 13.7c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.5.8-.7.9-.1.2-.3.2-.5.1-1.5-.7-2.7-1.9-3.3-3.3-.1-.2 0-.4.1-.5.2-.2.4-.5.6-.8.1-.2.1-.3 0-.5-.1-.1-.7-1.3-.8-1.6-.2-.5-.5-.4-.7-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1.2 1.7-1 2.8.3 1.7 1.5 3.3 2.8 4.4 1.4 1.2 3 1.9 4.7 1.8 1.1 0 2.1-.6 2.6-1.5.2-.4.2-.9.1-1.3 0-.1-.1-.2-.3-.3z'},tg:{n:'Telegram',u:'https://t.me/share/url?url='+U,d:'M21.9 4.6c.3-1.1-.9-2-1.9-1.6L2.7 9.7c-1.2.5-1.1 2.2.1 2.6l4.4 1.4 1.7 5.4c.4 1.1 1.9 1.4 2.6.5l2.4-2.8 4.5 3.3c1 .7 2.4.2 2.7-1L21.9 4.6z'},x:{n:'X',u:'https://twitter.com/intent/tweet?text='+T+'&url='+U,d:'M18.9 2H22l-7.1 8.1L23 22h-6.8l-5.3-6.9L4.7 22H1.6l7.6-8.7L1 2h7l4.8 6.3L18.9 2zm-1.2 18h1.7L7.4 3.8H5.6L17.7 20z'},li:{n:'LinkedIn',u:'https://www.linkedin.com/sharing/share-offsite/?url='+U,d:'M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5z'},em:{n:'Email',u:'mailto:?subject='+T+'&body='+U,d:'M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z'}};
+var g=document.getElementById(id);if(!g)return;for(var k in P){var a=document.createElement('a');a.href=P[k].u;a.target='_blank';a.rel='noopener';a.className='share-item';a.title=P[k].n;var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');var path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',P[k].d);svg.appendChild(path);a.appendChild(svg);g.appendChild(a);}}
+/* Copy */
+function copyCode(id){var el=document.getElementById(id);if(!el)return;navigator.clipboard.writeText(el.innerText||el.textContent).catch(function(){});}
 /* PWA */
-var dp=null;
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;document.getElementById('installBtn').classList.add('show');document.getElementById('installBtn2').style.display='inline-flex';});
+var dp=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;document.querySelectorAll('.btn-install').forEach(function(b){b.classList.add('show');});});
 function doInstall(){if(dp){dp.prompt();dp=null;}}
-document.getElementById('installBtn').addEventListener('click',doInstall);
-document.getElementById('installBtn2').addEventListener('click',doInstall);
-if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+document.querySelectorAll('.btn-install').forEach(function(b){b.addEventListener('click',doInstall);});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+
+document.getElementById('_brand_name_').textContent='SylDamga v2';
+var sylAnim=sylAnimInit([ssSteps[0],ssSteps[1],ssSteps[2],ssSteps[3],ssSteps[4],ssSteps[5]],'anim-status','as');
+
+var ssSteps=[
+  {desc:'Görsel yüklendi',fn:async()=>'foto.png ('+Math.round(Math.random()*200+100)+' KB)'},
+  {desc:'Veri paketi oluşturuldu',fn:async()=>'{"m":"Gizli!","l":"https://...","t":"+90..."}'},
+  {desc:'AES-256-GCM şifreleme',fn:async()=>{var k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']);var n=crypto.getRandomValues(new Uint8Array(12));var c=await crypto.subtle.encrypt({name:'AES-GCM',iv:n},k,new TextEncoder().encode('demo'));return Array.from(new Uint8Array(c)).map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)+'...';}},
+  {desc:'Magic header eklendi',fn:async()=>'SYLD2 + \x02 + 4B uzunluk'},
+  {desc:'LSB gömme tamamlandı',fn:async()=>'256×256 görsel → '+256*256+' piksel → bit gömüldü'},
+  {desc:'PNG kaydedildi',fn:async()=>'damgali.png · Görsel fark: ±1 piksel değeri'},
+];
+var MAGIC=new Uint8Array([83,89,76,68,50]);
+function bytesToBits(b){var r=[];for(var i=0;i<b.length;i++)for(var j=7;j>=0;j--)r.push((b[i]>>j)&1);return r;}
+function bitsToBytes(b){var r=[];for(var i=0;i<b.length;i+=8){var v=0;for(var j=0;j<8;j++)v=(v<<1)|(b[i+j]||0);r.push(v);}return new Uint8Array(r);}
+function buildPkt(msg,link,tel){var d=new TextEncoder().encode(JSON.stringify({m:msg||'',l:link||'',t:tel||''}));var p=new Uint8Array(5+1+4+d.length);p.set(MAGIC,0);p[5]=2;new DataView(p.buffer).setUint32(6,d.length,false);p.set(d,10);return p;}
+function hideInCanvas(oc,hc,msg,link,tel){var ctx1=oc.getContext('2d'),ctx2=hc.getContext('2d');hc.width=oc.width;hc.height=oc.height;var id=ctx1.getImageData(0,0,oc.width,oc.height);var data=new Uint8ClampedArray(id.data);var pkt=buildPkt(msg,link,tel);var bits=bytesToBits(pkt);var bi=0;for(var i=0;i<data.length&&bi<bits.length;i+=4){data[i]=(data[i]&0xFE)|bits[bi];bi++;}ctx2.putImageData(new ImageData(data,oc.width,oc.height),0,0);}
+function extractFromCanvas(c){var d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;var bits=[];for(var i=0;i<d.length;i+=4)bits.push(d[i]&1);var hdr=bitsToBytes(bits.slice(0,80));for(var j=0;j<5;j++)if(hdr[j]!==MAGIC[j])throw new Error('Bu görselde SylDamga verisi yok');var len=new DataView(hdr.buffer).getUint32(6,false);if(len>65536)throw new Error('Geçersiz veri');var bytes=bitsToBytes(bits.slice(0,(10+len)*8));return JSON.parse(new TextDecoder().decode(bytes.slice(10)));}
+function loadImg(file,cb){var r=new FileReader();r.onload=function(e){var img=new Image();img.onload=function(){cb(img);};img.src=e.target.result;};r.readAsDataURL(file);}
+function dmHide(){var fi=document.getElementById('dm-img'),out=document.getElementById('dm-out');if(!fi.files||!fi.files[0]){out.textContent='Görsel seçin.';out.className='d-out err';return;}loadImg(fi.files[0],function(img){try{var oc=document.getElementById('dm-orig'),hc=document.getElementById('dm-hidden');oc.width=img.width;oc.height=img.height;oc.getContext('2d').drawImage(img,0,0);hideInCanvas(oc,hc,document.getElementById('dm-msg').value,document.getElementById('dm-link').value,document.getElementById('dm-tel').value);hc.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='syldamga_v2.png';a.click();},​'image/png');out.textContent='✓ Gizleme başarılı! Dosya indiriliyor...\nMesaj: '+document.getElementById('dm-msg').value;out.className='d-out';}catch(e){out.textContent='HATA: '+e.message;out.className='d-out err';}});}
+function dmExtract(){var fi=document.getElementById('dm-img'),out=document.getElementById('dm-out');if(!fi.files||!fi.files[0]){out.textContent='Görsel seçin.';out.className='d-out err';return;}loadImg(fi.files[0],function(img){try{var c=document.createElement('canvas');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);var p=extractFromCanvas(c);out.textContent='✓ Gizli içerik bulundu!\nMesaj : '+(p.m||'—')+'\nLink  : '+(p.l||'—')+'\nTelefon: '+(p.t||'—');out.className='d-out';}catch(e){out.textContent='✗ '+e.message;out.className='d-out err';}});} 
+buildShare('share-grid','https://mustafa-soylu-full-stack-developer.github.io/syldamga/','SylDamga v2');
 </script>
 </body>
 </html>
