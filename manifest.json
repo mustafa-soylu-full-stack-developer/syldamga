@@ -1,18 +1,19 @@
 {
-  "name": "Syldamga",
-  "short_name": "Syldamga",
-  "description": "Syldamga — SYL Ekosistemi",
+  "name": "SylDamga v2",
+  "short_name": "SylDamgav2",
+  "description": "QR kod, steganografi, Orhun transliterasyon",
   "start_url": "/syldamga/",
   "scope": "/syldamga/",
   "display": "standalone",
   "background_color": "#0d0714",
   "theme_color": "#a855f7",
+  "lang": "tr",
   "icons": [
     {
       "src": "logo.png",
       "sizes": "any",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
