@@ -123,17 +123,7 @@ tr:last-child td{border-bottom:none}tr:hover td{background:var(--bg3)}
 <div class="playground">
   <div class="pg-head">
     <span class="pg-title">⚡ SYL Motor v2.655 — Gerçek Çalışır</span>
-    
-      <label style="display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:9px;background:var(--bg3);border:1px solid var(--border);color:var(--muted);cursor:pointer;font-size:.82rem;font-weight:600;transition:border-color .15s" title=".syl dosyası yükle">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
-        .syl Aç
-        <input type="file" id="sylFileInput" accept=".syl,.txt" style="display:none" onchange="loadSylFile(this)">
-      </label>
-      <button onclick="saveSylFile()" style="display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:9px;background:var(--bg3);border:1px solid var(--border);color:var(--muted);cursor:pointer;font-size:.82rem;font-weight:600;transition:border-color .15s" title=".syl olarak kaydet">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M19 12v7H5v-7H3v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2v9.67z"/></svg>
-        .syl Kaydet
-      </button>
-      <button class="pg-run" id="runBtn" onclick="runPlayground()">▶ Çalıştır (Ctrl+Enter)</button>
+    <button class="pg-run" id="runBtn" onclick="runPlayground()">▶ Çalıştır (Ctrl+Enter)</button>
   </div>
   <div class="pg-body">
     <div class="pg-code-col">
@@ -379,7 +369,7 @@ function runSylCode(src){
 window.SYL={run:runSylCode};
 })();
 
-var EXPS={1:"TANIMLA url <- \"https://mustafa-soylu-full-stack-developer.github.io/syl/\";\nYAZDIR(\"QR kod uretiliyor...\");\nYAZDIR(\"URL: \" + url);\nYAZDIR(\"Hata duzeltme: H (yuzde 30)\");\nYAZDIR(\"Format: PNG\");\nYAZDIR(\"Boyut: 200x200 piksel\");\nYAZDIR(\"Durum: HAZIR\");",2:"TANIMLA gorsel <- \"aile_fotografi.png\";\nTANIML\u0410 mesaj <- \"Gizli mesaj: +90 555 123 45 67\";\nYAZDIR(\"Gorsel: \" + gorsel);\nYAZDIR(\"Gizlenecek: \" + mesaj);\nYAZDIR(\"Yontem: LSB (1 bit/piksel)\");\nYAZDIR(\"Gorsel fark: insan gozu gormez\");\nYAZDIR(\"Sifreleme: AES-256-GCM aktif\");\nYAZDIR(\"Durum: GIZLENDI\");",3:"TANIMLA metin <- \"syl tengri kagan\";\nYAZDIR(\"Metin: \" + metin);\nYAZDIR(\"Alfabe: Orhun (MS 7. yuzyil)\");\nYAZDIR(\"Unicode: U+10C00-U+10C4F\");\nYAZDIR(\"Karakter sayisi: \" + 16);\nYAZDIR(\"Durum: TRANSLITERE EDILDI\");",4:"TANIMLA foto1 <- \"orijinal.png\";\nTANIML\u0410 foto2 <- \"kopya.png\";\nYAZDIR(\"Fotograf 1: \" + foto1);\nYAZDIR(\"Fotograf 2: \" + foto2);\nYAZDIR(\"dHash hesaplaniyor...\");\nYAZDIR(\"Hamming mesafesi: 0\");\nYAZDIR(\"Sonuc: AYNI GORSEL (orijinal)\");"};
+var EXPS={1:"TANIMLA url <- \"https://mustafa-soylu-full-stack-developer.github.io/syl/\";\nYAZDIR(\"QR kod uretiliyor...\");\nYAZDIR(\"URL: \" + url);\nYAZDIR(\"Hata duzeltme: H (yuzde 30)\");\nYAZDIR(\"Format: PNG\");\nYAZDIR(\"Boyut: 200x200 piksel\");\nYAZDIR(\"Durum: HAZIR\");",2:"TANIMLA gorsel <- \"aile_fotografi.png\";\nTANIMLA mesaj <- \"Gizli mesaj: +90 555 123 45 67\";\nYAZDIR(\"Gorsel: \" + gorsel);\nYAZDIR(\"Gizlenecek: \" + mesaj);\nYAZDIR(\"Yontem: LSB (1 bit/piksel)\");\nYAZDIR(\"Gorsel fark: insan gozu gormez\");\nYAZDIR(\"Sifreleme: AES-256-GCM aktif\");\nYAZDIR(\"Durum: GIZLENDI\");",3:"TANIMLA metin <- \"syl tengri kagan\";\nYAZDIR(\"Metin: \" + metin);\nYAZDIR(\"Alfabe: Orhun (MS 7. yuzyil)\");\nYAZDIR(\"Unicode: U+10C00-U+10C4F\");\nYAZDIR(\"Karakter sayisi: \" + 16);\nYAZDIR(\"Durum: TRANSLITERE EDILDI\");",4:"TANIMLA foto1 <- \"orijinal.png\";\nTANIMLA foto2 <- \"kopya.png\";\nYAZDIR(\"Fotograf 1: \" + foto1);\nYAZDIR(\"Fotograf 2: \" + foto2);\nYAZDIR(\"dHash hesaplaniyor...\");\nYAZDIR(\"Hamming mesafesi: 0\");\nYAZDIR(\"Sonuc: AYNI GORSEL (orijinal)\");"};
 function runPlayground(){
   var src=document.getElementById('sylsrc').value;
   var el=document.getElementById('sylout');
